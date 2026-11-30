@@ -13,8 +13,8 @@
   <meta name="apple-mobile-web-app-title" content="Grafik" />
   <meta name="theme-color" content="#131722" />
   <script>document.documentElement.dataset.tema = localStorage.getItem('grafik.tema') || 'koyu';</script>
-  <script type="module" crossorigin src="./assets/index-B4dBRl72.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-hM5iJL6Y.css">
+  <script type="module" crossorigin src="./assets/index-DC7mu441.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-0POoDTI1.css">
 </head>
 <body>
   <div id="girisEkrani" class="giris-ekrani" hidden>
@@ -34,6 +34,7 @@
         <button data-sayfa="sinyal" title="Al/sat şartı oluşan varlıklar">⚡ Sinyaller <b id="sinyalRozet" class="rozet" hidden></b></button>
         <button data-sayfa="oneri" title="Büyük şirketler ve kriptolar için AL / AL TUT / BEKLE / SAT">🎯 AL/SAT</button>
         <button data-sayfa="etf" title="ABD'de işlem gören, en çok 3 kat kaldıraçlı yükseliş / düşüş ETF çiftleri">📊 ETF</button>
+        <button data-sayfa="strateji" title="Bu uygulamaya özgü üç strateji: kurallar, 15 yıllık sınama ve bugünkü sinyaller">🧠 Stratejiler</button>
         <button data-sayfa="piyasa" title="S&amp;P 500, Nasdaq, NYSE, BIST ve Binance'te işlem görenler">🌐 Piyasalar</button>
       </div>
       <div class="arama">
@@ -108,6 +109,11 @@
         </div>
         <div id="otoIcerik"></div>
         <small class="oto-not">Geçmiş fiyatlardan otomatik hesaplanır; yatırım tavsiyesi değildir.</small>
+      </div>
+      <div id="canliKutu" class="canli-kutu" hidden title="Açık grafiğin sembolü ve son fiyatı (canlı akış varsa her işlemde güncellenir)">
+        <div class="ck-ust"><b id="ckSembol"></b><i id="ckNokta" class="ck-nokta"></i></div>
+        <small id="ckAd"></small>
+        <div class="ck-fiyat"><span id="ckFiyat"></span><span id="ckDeg"></span></div>
       </div>
     </main>
     <!-- 2. sayfa: Sinyaller (al/sat şartı oluşan varlıklar, gerekçeleriyle) -->
@@ -199,6 +205,15 @@
           <p class="fav-aciklama"><b>AL:</b> bütün şartlar bugün (ya da dün) ilk kez birlikte sağlandı · <b>AL TUT:</b> pozisyon sürüyor, ne hedef ne stop geldi · <b>SAT:</b> stop, hedef (kâr al), tepe-dip yapısı aşağı döndü ya da 50 günlük ortalamanın altına inildi; pozisyon yokken düşüş trendi (uzak dur) · <b>BEKLE:</b> şartlar tamam değil. Günlük, kapanmış mumlarla hesaplanır; ABD ve BIST verisi 15 dk gecikmeli. "Geçmiş": aynı kurallarla son yıllarda bu varlıktaki işlemler (komisyon sonrası). <b>Yatırım tavsiyesi değildir.</b></p>
         </aside>
       </div>
+    </section>
+    <section id="stratejiSayfa" class="sinyal-sayfa strateji-sayfa" hidden>
+      <div class="sg-ust">
+        <h2>🧠 Stratejiler <small>bu uygulamaya özgü · günlük · yalnız alım</small></h2>
+        <button id="stHesapla2" class="asil">Şimdi tara</button>
+      </div>
+      <p id="stDurum2" class="soluk-yazi sg-durum"></p>
+      <div id="stKartlar" class="st-kartlar"></div>
+      <p class="fav-aciklama">Üç strateji 15 yıllık günlük veride (55 varlık: büyük ABD hisseleri, endeks ve sektör ETF'leri, kaldıraçlı ETF'ler, Bitcoin, Ethereum, BIST'ten 3 pay, altın) sınandı. Ayarlar 2011–2018'de seçildi, 2019–2026'da hiç görmediği veride denendi ve aynı süre rastgele tutmakla karşılaştırıldı. Sinyal kapanışta oluşur, işlem ertesi açılışta; komisyon %0,2 düşüldü. Denenip elenen: "Akış Kırılımı" (sıkışma + para girişiyle kırılım) rastgeleden farksız çıktı, para akışı süzgeci bu üçüne katkı vermedi. Geçmiş sonuç geleceği garanti etmez; yatırım tavsiyesi değildir.</p>
     </section>
     <section id="etfSayfa" class="sinyal-sayfa etf-sayfa" hidden>
       <div class="sg-ust">
