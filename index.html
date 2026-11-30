@@ -13,8 +13,8 @@
   <meta name="apple-mobile-web-app-title" content="Grafik" />
   <meta name="theme-color" content="#131722" />
   <script>document.documentElement.dataset.tema = localStorage.getItem('grafik.tema') || 'koyu';</script>
-  <script type="module" crossorigin src="./assets/index-CJJSyNii.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-BXePzvcX.css">
+  <script type="module" crossorigin src="./assets/index-D6YnoNJ5.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-D7yiyKc-.css">
 </head>
 <body>
   <div id="girisEkrani" class="giris-ekrani" hidden>
@@ -33,6 +33,7 @@
         <button data-sayfa="grafik" class="secili" title="Grafik">Grafik</button>
         <button data-sayfa="sinyal" title="Al/sat şartı oluşan varlıklar">⚡ Sinyaller <b id="sinyalRozet" class="rozet" hidden></b></button>
         <button data-sayfa="oneri" title="Büyük şirketler ve kriptolar için AL / AL TUT / BEKLE / SAT">🎯 AL/SAT</button>
+        <button data-sayfa="etf" title="ABD'de işlem gören, en çok 3 kat kaldıraçlı yükseliş / düşüş ETF çiftleri">📊 ETF</button>
         <button data-sayfa="piyasa" title="S&amp;P 500, Nasdaq, NYSE, BIST ve Binance'te işlem görenler">🌐 Piyasalar</button>
       </div>
       <div class="arama">
@@ -58,7 +59,8 @@
       <button id="stDugme" class="ac-kapa" title="Strateji testi: bir al/sat kuralını açık grafiğin geçmişinde komisyonla dener">Strateji testi</button>
       <button id="alarmDugme" class="ac-kapa alarm-dugme" title="Fiyat alarmları"><svg viewBox="0 0 20 20" width="15" height="15"><path d="M10 3a5 5 0 0 0-5 5v3l-1.5 3h13L15 11V8a5 5 0 0 0-5-5zM8 16a2 2 0 0 0 4 0" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg> Alarm <b id="alarmSayisi" class="rozet" hidden></b></button>
       <button id="otoUst" class="ac-kapa" aria-pressed="true" title="Otomatik çizim ve hedefleme: trend çizgileri, Fibonacci, destek/direnç, yön, hedef ve stop">Oto analiz</button>
-      <button id="hacimDugme" class="ac-kapa" aria-pressed="true" title="Hacim çubuklarını göster / gizle">Hacim</button>
+      <select id="grafikTuru" class="grafik-turu" title="Grafik türü: mum, içi boş mum, Heikin Ashi, çubuk, çizgi, alan…" aria-label="Grafik türü"></select>
+      <button id="hacimDugme" class="ac-kapa" aria-pressed="true" title="Para akışı (hacim yerine): −100…+100. Yeşil: para girişi, alıcılar baskın · Kırmızı: para çıkışı, satıcılar baskın. Son 20 mumda kapanışın mum içindeki yeri hacimle ağırlıklanır (hacim yoksa mum boyuyla).">Para akışı</button>
       <span id="fiyat" class="fiyat"></span>
       <button id="temaDugme" class="ikincil sag" title="Açık / koyu tema" aria-label="Tema değiştir"></button>
       <button id="anahtarDugme" class="ikincil"><span class="uzun">Veri anahtarı</span><span class="kisa">Anahtar</span></button>
@@ -198,6 +200,18 @@
         </aside>
       </div>
     </section>
+    <section id="etfSayfa" class="sinyal-sayfa etf-sayfa" hidden>
+      <div class="sg-ust">
+        <h2>📊 ETF çiftleri <small>ABD · en çok 3x · yükseliş ↔ düşüş</small></h2>
+        <div id="etfTurler" class="on-filtre"></div>
+        <label class="etf-yalniz"><input type="checkbox" id="etfYalniz" /> Yalnız AL sinyali olanlar</label>
+        <select id="etfSira" aria-label="Sıralama"><option value="liste">Liste sırası</option><option value="guc">En güçlü sinyal önce</option></select>
+        <button id="etfHesapla" class="asil">Şimdi hesapla</button>
+      </div>
+      <p id="etfDurum" class="soluk-yazi sg-durum"></p>
+      <div id="etfListe" class="etf-liste"></div>
+      <p class="fav-aciklama">Her kartta bir çift: solda yükseliş (long), sağda düşüş (short) ETF'i. <b>Karar</b>, yükseliş ETF'inin dört zaman dilimindeki (1S, 4S, Gün, Hafta) yönü ve günlük AL/SAT motorundan çıkar: yön yukarıysa yükseliş ETF'i, aşağıysa düşüş ETF'i AL. Her dilimde bakılanlar: otomatik analiz (tepe-dip, trend, destek/direnç), 50'lik ortalama, MACD, RSI, para akışı, TD Sequential. Dilimin üstüne gelince ayrıntısı görünür. Günlük motor her ETF için ayrı (ETF'ler için optimize edilmiş ayar: RSI 50–70, stop 3 ATR en çok %20, hedef 3R). Kaldıraçlı ETF'ler günlük kaldıraçlıdır, uzun tutulunca değer kaybeder. ETF adına tıklayınca grafiği açılır. Yatırım tavsiyesi değildir.</p>
+    </section>
     <section id="piyasaSayfa" class="sinyal-sayfa piyasa-sayfa" hidden>
       <div class="pz-ust">
         <h2>🌐 Piyasalar</h2>
@@ -242,6 +256,7 @@
       <button data-bolum="favoriler"><svg viewBox="0 0 20 20"><path d="M10 2.5l2.3 4.8 5.2.7-3.8 3.6.9 5.2L10 14.3l-4.6 2.5.9-5.2L2.5 8l5.2-.7z" class="c"/></svg>Favoriler</button>
       <button data-bolum="sinyal"><svg viewBox="0 0 20 20"><path d="M11 2L4 11h5l-1 7 7-9h-5z" class="c"/></svg>Sinyaller</button>
       <button data-bolum="oneri"><svg viewBox="0 0 20 20"><circle cx="10" cy="10" r="7.5" class="c"/><circle cx="10" cy="10" r="4" class="c"/><circle cx="10" cy="10" r="1" class="c"/></svg>AL/SAT</button>
+      <button data-bolum="etf"><svg viewBox="0 0 20 20"><path d="M4 16V9M8 16V5M12 16v-5M16 16V3" class="c"/></svg>ETF</button>
       <button data-bolum="piyasa"><svg viewBox="0 0 20 20"><circle cx="10" cy="10" r="7.5" class="c"/><path d="M2.5 10h15M10 2.5c2.5 2.6 2.5 12.4 0 15M10 2.5c-2.5 2.6-2.5 12.4 0 15" class="c"/></svg>Piyasalar</button>
       <button data-bolum="kodlar"><svg viewBox="0 0 20 20"><path d="M7 5L2 10l5 5M13 5l5 5-5 5" class="c"/></svg>Kodlar</button>
     </nav>
