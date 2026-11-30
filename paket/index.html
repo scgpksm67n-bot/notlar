@@ -13,8 +13,8 @@
   <meta name="apple-mobile-web-app-title" content="Grafik" />
   <meta name="theme-color" content="#131722" />
   <script>document.documentElement.dataset.tema = localStorage.getItem('grafik.tema') || 'koyu';</script>
-  <script type="module" crossorigin src="./assets/index-BFUc1Fxo.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-BLDYs0-D.css">
+  <script type="module" crossorigin src="./assets/index-CzLr1vOm.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-BXePzvcX.css">
 </head>
 <body>
   <div id="girisEkrani" class="giris-ekrani" hidden>
@@ -81,6 +81,9 @@
       <div id="otoKart" class="oto-kart" hidden>
         <div class="oto-bas">
           <b id="otoBaslik" title="Küçült / büyüt">Otomatik analiz <span class="ok"></span></b>
+          <button id="otoAyarDugme" class="kapat" type="button" title="Analiz ayarları">⚙</button>
+          <button id="otoKapat" class="kapat" title="Analizi kapat">×</button>
+          <div id="otoAyarlar" class="oto-ayarlar" hidden>
           <select id="otoHassas" title="Tepe/dip hassasiyeti: yüksek daha çok, küçük dalga bulur">
             <option value="dusuk">Büyük dalgalar</option>
             <option value="orta">Orta dalgalar</option>
@@ -99,10 +102,10 @@
             <option value="atr">Hedef 2 ATR / stop 1 ATR</option>
             <option value="yapi">Hedef destek/direnç</option>
           </select>
-          <button id="otoKapat" class="kapat" title="Analizi kapat">×</button>
+          </div>
         </div>
         <div id="otoIcerik"></div>
-        <small class="oto-not">Kırmızı/yeşil kalın çizgi: son tepeleri/dipleri birleştiren trend. Turuncu kesikli: son dalganın Fibonacci geri çekilmesi. Geçmiş fiyatlardan otomatik hesaplanır; yatırım tavsiyesi değildir.</small>
+        <small class="oto-not">Geçmiş fiyatlardan otomatik hesaplanır; yatırım tavsiyesi değildir.</small>
       </div>
     </main>
     <!-- 2. sayfa: Sinyaller (al/sat şartı oluşan varlıklar, gerekçeleriyle) -->
