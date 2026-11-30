@@ -13,8 +13,8 @@
   <meta name="apple-mobile-web-app-title" content="Grafik" />
   <meta name="theme-color" content="#131722" />
   <script>document.documentElement.dataset.tema = localStorage.getItem('grafik.tema') || 'koyu';</script>
-  <script type="module" crossorigin src="./assets/index-DWsI029o.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-MkoDvqMq.css">
+  <script type="module" crossorigin src="./assets/index-CquwLATm.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-BLDYs0-D.css">
 </head>
 <body>
   <div id="girisEkrani" class="giris-ekrani" hidden>
@@ -223,10 +223,6 @@
             <div class="tv-kunye">Bu fiyatlar <a href="https://tr.tradingview.com/" target="_blank" rel="noopener">TradingView</a>'ın ücretsiz kutucuğundan gelir.</div>
           </div>
         </div>
-      </section>
-      <section class="bolum sik">
-        <div class="panel-bas"><span>Sık açılanlar</span></div>
-        <ul id="sikListe" class="sik-liste"></ul>
       </section>
       <section class="bolum kodlar">
         <div class="panel-bas">
@@ -450,6 +446,12 @@
         <label><input type="checkbox" id="tgT_oneri" /> 🎯 AL / SAT listesindeki durum değişiklikleri</label>
         <label><input type="checkbox" id="tgT_yapi" /> 📐 Tepe-dip (YT/YD/AT/AD) dönüşleri · günlük, AL/SAT listesi + izleme listem</label>
         <label><input type="checkbox" id="tgT_birlesik" /> ⚡ NW + SMC + Elliott güçlü sinyalleri · günlük, aynı varlıklar</label>
+        <b>Günlük raporlar (Türkiye saati):</b>
+        <label><input type="checkbox" id="tgR_izleme" /> 📋 İzleme listem: AL, AL TUT, ala hazır, sata hazır, SAT · <b>10:30 ve 15:30</b></label>
+        <label><input type="checkbox" id="tgR_evren" /> 🔎 Geniş tarama (S&P 500 + kripto ilk 100 + BIST 30): alım fırsatları, nedenleriyle · <b>15:00</b>, hafta içi</label>
+        <label><input type="checkbox" id="tgR_isabet" /> 🎯 Grafikteki parametrelerin isabet istatistikleri · <b>11:00</b></label>
+        <small class="soluk-yazi">Raporlarda piyasa havası (S&P, Nasdaq, VIX, dolar, faiz, altın, BTC) ve günün ekonomi haber başlıkları da yer alır. Hepsi kurallara dayalı otomatik özettir.</small>
+        <div><button type="button" id="tgRaporDene" class="ikincil kucuk">📨 İzleme raporunu şimdi gönder</button> <span id="tgRaporDurum" class="soluk-yazi"></span></div>
       </div>
       <p class="fav-aciklama">Bağlanınca alarmlarındaki <b>📱</b> düğmesiyle hangilerinin Telegram'a gideceğini seçersin (yenileri kendiliğinden açık). Sunucu 5 dakikada bir bakar: fiyat alarmları ile RSI, EMA ve otomatik analiz alarmları çalışır; Pine kodu alarmları yalnız uygulama açıkken çalışır. Bot anahtarı bu cihazda saklanmaz, yalnız senin Netlify sitene kaydedilir; ABD hisse ve döviz alarmları için veri anahtarların da oraya gönderilir. Bu bölüm yalnız linkteki uygulamada çalışır.</p>
     </details>
