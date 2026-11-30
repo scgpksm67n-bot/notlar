@@ -1,0 +1,490 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Grafik</title>
+  <!-- Telefonda ana ekrana eklenince uygulama gibi tam ekran açılsın -->
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="apple-touch-icon" href="ikon-180.png" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Grafik" />
+  <meta name="theme-color" content="#131722" />
+  <script>document.documentElement.dataset.tema = localStorage.getItem('grafik.tema') || 'koyu';</script>
+  <script type="module" crossorigin src="./assets/index-byc61Ndh.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-MkoDvqMq.css">
+</head>
+<body>
+  <div id="girisEkrani" class="giris-ekrani" hidden>
+    <form id="girisForm" class="giris-kutu">
+      <div class="giris-logo">📈</div>
+      <h1>Grafik</h1>
+      <p>Bu uygulama yalnız izin verilen kişiler içindir. Sana verilen şifreyi gir.</p>
+      <input id="girisSifre" type="password" autocomplete="current-password" placeholder="Şifre" spellcheck="false" />
+      <button id="girisDugme" class="asil">Giriş</button>
+      <p id="girisHata" class="giris-hata"></p>
+    </form>
+  </div>
+  <div class="uygulama">
+    <header class="ust">
+      <div class="sayfa-sekme" role="tablist" aria-label="Sayfa">
+        <button data-sayfa="grafik" class="secili" title="Grafik">Grafik</button>
+        <button data-sayfa="sinyal" title="Al/sat şartı oluşan varlıklar">⚡ Sinyaller <b id="sinyalRozet" class="rozet" hidden></b></button>
+        <button data-sayfa="oneri" title="Büyük şirketler ve kriptolar için AL / AL TUT / BEKLE / SAT">🎯 AL/SAT</button>
+        <button data-sayfa="piyasa" title="S&amp;P 500, Nasdaq, NYSE, BIST ve Binance'te işlem görenler">🌐 Piyasalar</button>
+      </div>
+      <div class="arama">
+        <input id="sembol" class="sembol" value="AAPL" spellcheck="false" autocomplete="off" aria-label="Sembol ara" placeholder="Hisse, ETF, döviz, kripto" />
+        <ul id="oneriler" class="oneriler" hidden></ul>
+      </div>
+      <button id="favDugme" class="yildiz" aria-pressed="false" title="Favorilere ekle"><svg viewBox="0 0 20 20" width="18" height="18"><path d="M10 2.5l2.3 4.8 5.2.7-3.8 3.6.9 5.2L10 14.3l-4.6 2.5.9-5.2L2.5 8l5.2-.7z"/></svg></button>
+      <button id="indDugme" class="ac-kapa" title="Hazır indikatör kütüphanesi">İndikatörler</button>
+      <div class="araliklar" role="group" aria-label="Zaman aralığı">
+        <button data-aralik="1min" title="1 dakika">1dk</button>
+        <button data-aralik="5min" title="5 dakika">5dk</button>
+        <button data-aralik="15min" title="15 dakika">15dk</button>
+        <button data-aralik="30min" title="30 dakika">30dk</button>
+        <button data-aralik="45min" title="45 dakika">45dk</button>
+        <button data-aralik="1h" title="1 saat">1S</button>
+        <button data-aralik="2h" title="2 saat">2S</button>
+        <button data-aralik="4h" title="4 saat">4S</button>
+        <button data-aralik="1day" title="1 gün" class="secili">G</button>
+        <button data-aralik="1week" title="1 hafta">H</button>
+        <button data-aralik="1month" title="1 ay">A</button>
+      </div>
+      <button id="portDugme" class="ac-kapa" title="Portföy: varlıkların, maliyetin ve anlık kâr/zararın">Portföy</button>
+      <button id="stDugme" class="ac-kapa" title="Strateji testi: bir al/sat kuralını açık grafiğin geçmişinde komisyonla dener">Strateji testi</button>
+      <button id="alarmDugme" class="ac-kapa alarm-dugme" title="Fiyat alarmları"><svg viewBox="0 0 20 20" width="15" height="15"><path d="M10 3a5 5 0 0 0-5 5v3l-1.5 3h13L15 11V8a5 5 0 0 0-5-5zM8 16a2 2 0 0 0 4 0" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg> Alarm <b id="alarmSayisi" class="rozet" hidden></b></button>
+      <button id="otoUst" class="ac-kapa" aria-pressed="true" title="Otomatik çizim ve hedefleme: trend çizgileri, Fibonacci, destek/direnç, yön, hedef ve stop">Oto analiz</button>
+      <button id="hacimDugme" class="ac-kapa" aria-pressed="true" title="Hacim çubuklarını göster / gizle">Hacim</button>
+      <span id="fiyat" class="fiyat"></span>
+      <button id="temaDugme" class="ikincil sag" title="Açık / koyu tema" aria-label="Tema değiştir"></button>
+      <button id="anahtarDugme" class="ikincil"><span class="uzun">Veri anahtarı</span><span class="kisa">Anahtar</span></button>
+    </header>
+    <nav class="araclar" id="araclar" aria-label="Çizim araçları">
+      <button data-arac="sec" title="Seç ve taşı (Esc)"><svg viewBox="0 0 20 20"><path d="M5 3l10 7-4.5 1 2.5 5-2 1-2.5-5L5 15z"/></svg></button>
+      <button data-arac="trend" title="Trend çizgisi: iki noktaya tıkla"><svg viewBox="0 0 20 20"><path d="M4 16L16 4" class="c"/><circle cx="4" cy="16" r="1.8"/><circle cx="16" cy="4" r="1.8"/></svg></button>
+      <button data-arac="yatay" title="Yatay çizgi: bir kez tıkla"><svg viewBox="0 0 20 20"><path d="M2 10h16" class="c"/><circle cx="10" cy="10" r="1.8"/></svg></button>
+      <button data-arac="fib" title="Fibonacci: dipten tepeye iki tıkla"><svg viewBox="0 0 20 20"><path d="M3 4h14M3 8h14M3 12h14M3 16h14" class="c"/></svg></button>
+      <button data-arac="kutu" title="Dikdörtgen: iki köşeye tıkla"><svg viewBox="0 0 20 20"><rect x="4" y="5" width="12" height="10" class="c"/></svg></button>
+      <button data-arac="metin" title="Metin notu: tıkla, yaz, Enter"><svg viewBox="0 0 20 20"><path d="M4 5h12M10 5v11" class="c"/></svg></button>
+      <span class="ayrac"></span>
+      <button id="otoDugme" class="oto" aria-pressed="false" title="Otomatik analiz: tepe/dip, destek/direnç, trend kanalı, yön ve hedef"><svg viewBox="0 0 20 20"><path d="M3 16l4-5 3 2 4-6" class="c"/><path d="M14 7l3-3M15.5 2.5v2M18.5 5.5h-2" class="c"/><circle cx="14" cy="7" r="1.6"/></svg></button>
+      <span class="ayrac"></span>
+      <button id="cizimSil" title="Seçili çizimi sil (Delete)" disabled><svg viewBox="0 0 20 20"><path d="M5 6h10M8 6V4h4v2M6 6l1 10h6l1-10" class="c"/></svg></button>
+    </nav>
+    <main class="orta">
+      <div id="grafik" class="grafik"></div>
+      <div id="grafikMesaj" class="grafik-mesaj" hidden></div>
+      <div id="otoKart" class="oto-kart" hidden>
+        <div class="oto-bas">
+          <b id="otoBaslik" title="Küçült / büyüt">Otomatik analiz <span class="ok"></span></b>
+          <select id="otoHassas" title="Tepe/dip hassasiyeti: yüksek daha çok, küçük dalga bulur">
+            <option value="dusuk">Büyük dalgalar</option>
+            <option value="orta">Orta dalgalar</option>
+            <option value="yuksek">Küçük dalgalar</option>
+          </select>
+          <select id="otoEsik" title="Yön sinyali için en az güç. Altındakiler yatay/zayıf sayılır, hedef verilmez.">
+            <option value="20">Güç 20+</option>
+            <option value="60">Güç 60+</option>
+            <option value="70">Güç 70+</option>
+          </select>
+          <select id="otoUyum" title="Üst zaman onayı: sinyal, daha büyük zaman dilimlerinden en az biri aynı yöndeyse verilir">
+            <option value="bir">Üst zaman onaylı</option>
+            <option value="yok">Üst zaman onayı yok</option>
+          </select>
+          <select id="otoYontem" title="Hedef ve stop nasıl belirlensin">
+            <option value="atr">Hedef 2 ATR / stop 1 ATR</option>
+            <option value="yapi">Hedef destek/direnç</option>
+          </select>
+          <button id="otoKapat" class="kapat" title="Analizi kapat">×</button>
+        </div>
+        <div id="otoIcerik"></div>
+        <small class="oto-not">Kırmızı/yeşil kalın çizgi: son tepeleri/dipleri birleştiren trend. Turuncu kesikli: son dalganın Fibonacci geri çekilmesi. Geçmiş fiyatlardan otomatik hesaplanır; yatırım tavsiyesi değildir.</small>
+      </div>
+    </main>
+    <!-- 2. sayfa: Sinyaller (al/sat şartı oluşan varlıklar, gerekçeleriyle) -->
+    <section id="sinyalSayfa" class="sinyal-sayfa" hidden>
+      <div class="sg-ust">
+        <h2>⚡ Sinyaller <small><span id="sgSayi">0</span> aktif</small></h2>
+        <div class="sg-araliklar" role="group" aria-label="Zaman dilimleri (dokunarak kıs / aç)">
+          <button data-sg-aralik="30min">30dk</button><button data-sg-aralik="1h">1S</button><button data-sg-aralik="2h">2S</button>
+          <button data-sg-aralik="4h">4S</button><button data-sg-aralik="1day">Gün</button><button data-sg-aralik="1week">Hafta</button>
+        </div>
+        <select id="sgTur" title="Sinyal türü"><option value="hepsi">Bütün sinyaller</option><option value="yapi">Tepe-dip yapısı (YT/YD/AT/AD)</option><option value="oto">Otomatik analiz</option></select>
+        <select id="sgYon" title="Gösterilen sinyaller"><option value="hepsi">Al ve sat</option><option value="al">Yalnız AL</option><option value="sat">Yalnız SAT</option></select>
+        <select id="sgGuc" title="En az sinyal gücü (gösterim ve alarm)"><option value="20">Güç 20+</option><option value="40">Güç 40+</option><option value="60">Güç 60+</option><option value="80">Güç 80+</option></select>
+        <select id="sgKapsam" title="Taranan varlıklar">
+          <option value="genis">Geniş: favoriler + 50 kripto + emtia + 40 hisse</option>
+          <option value="cok">Çok geniş: + 100 kripto + 230 hisse</option>
+          <option value="favori">Yalnız izleme listem</option>
+        </select>
+        <button id="sgRejim" class="ac-kapa" title="Açıkken ana yöne (200 günlük ortalama; altcoinlerde Bitcoin) ters sinyaller gösterilmez ve alarm çalmaz">🧭 Ana yön filtresi</button>
+        <button id="sgSes" class="ac-kapa" title="Yeni sinyalde ses, bildirim ve Telegram">🔔 Sesli</button>
+        <button id="sgTelegram" class="ac-kapa">📱 Telegram</button>
+        <button id="sgTara" class="asil">Şimdi tara</button>
+      </div>
+      <p id="sgDurum" class="soluk-yazi sg-durum"></p>
+      <div class="sg-govde-alan">
+        <ul id="sgListe" class="sg-liste"></ul>
+        <aside class="sg-yan">
+          <h3>Son olaylar</h3>
+          <ul id="sgGecmis" class="sg-gecmis"></ul>
+          <p class="fav-aciklama">Sinyal: otomatik analiz o zaman diliminde güçlü bir yön görüyor ve bir üst zaman dilimi aynı yönde (kartın üstündeki ayarlar kullanılır). Yalnız kapanmış mumlara bakılır. 🧭 Ana yön filtresi açıkken 200 günlük ortalamaya (altcoinlerde Bitcoin'e) ters sinyaller gizlenir. Zaman dilimi düğmelerine dokunarak kısabilir/açabilirsin; 🔔 düğmesi alarmı susturur. Uygulama açıkken kendiliğinden tarar. <b>Yatırım tavsiyesi değildir</b>.</p>
+        </aside>
+      </div>
+      <section class="sg-karne-alan">
+        <div class="sg-karne-bas">
+          <h3>📊 Sinyal karnesi</h3>
+          <button id="sgKarneTest" class="ikincil" title="Taranan varlıkların (en çok 40) geçmişinde aynı kurallarla sinyalleri sınar; birkaç dakika sürer">Geçmişte dene</button>
+          <span id="sgKarneDurum" class="soluk-yazi"></span>
+        </div>
+        <p id="sgKarneOzet" class="soluk-yazi"></p>
+        <div id="sgKarne" class="sg-karne"></div>
+        <div class="sg-karne-bas sg-form-bas">
+          <h3>📐 Formasyon ölçümü</h3>
+          <button id="sgFormOlc" class="ikincil" title="Taranan varlıkların (en çok 20) 30dk, 1S, 4S, Gün ve Hafta grafiklerinde 17 formasyonu bulur ve kırılım sonrası sonuçlarını ölçer; birkaç dakika sürer">Formasyonları ölç (tüm zaman dilimleri)</button>
+          <span id="sgFormDurum" class="soluk-yazi"></span>
+        </div>
+        <div id="sgForm" class="sg-karne"></div>
+        <p class="fav-aciklama"><b>Canlı takip:</b> yeni oluşan her sinyal (filtreye takılanlar dahil) giriş, Hedef 1 ve Stop'uyla kaydedilir; sonraki taramalarda önce hedefe mi stopa mı gittiği işlenir, süre dolarsa o anki fiyattan kapanır. Uygulama açık kaldıkça dolar; gerçek sonuç budur. <b>Geçmiş testi:</b> aynı kurallar geçmiş mumlarda, her noktada yalnız o güne kadarki veriyle çalıştırılır. Rakamlar işlem başına ortalama getiridir, alım-satım komisyonu (%0,1 + %0,1) düşülmüştür. 20 işlemden az olan satırlar soluk: o kadar az veriyle sonuç şans olabilir. Bir satır iki sütunda da artıdaysa o tür sinyal umut verir; geçmişteki sonuç geleceği garanti etmez.</p>
+      </section>
+    </section>
+    <section id="oneriSayfa" class="sinyal-sayfa oneri-sayfa" hidden>
+      <div class="sg-ust">
+        <h2>🎯 AL / SAT</h2>
+        <div class="on-filtre">
+          <button data-on-filtre="hepsi">Hepsi <i></i></button><button data-on-filtre="AL" class="al">AL <i></i></button><button data-on-filtre="AL TUT" class="tut">AL TUT <i></i></button><button data-on-filtre="SAT" class="sat">SAT <i></i></button><button data-on-filtre="BEKLE">BEKLE <i></i></button>
+        </div>
+        <button id="onSuzgecDugme" class="ikincil">⚙ Süzgeç ve kapsam</button>
+        <button id="onHesapla" class="asil">Şimdi hesapla</button>
+      </div>
+      <form id="onSuzgec" class="on-suzgec" hidden onsubmit="return false">
+        <fieldset><legend>AL şartları (hepsi aynı gün)</legend>
+          <label><input type="checkbox" id="onS_trend" /> Ana trend yukarı (fiyat ve 50 günlük ort. 200 günlüğün üstünde)</label>
+          <label><input type="checkbox" id="onS_yapi" /> Tepe-dip yapısı yükselişte</label>
+          <label><input type="checkbox" id="onS_nw" /> Aşırı uzamamış (NW üst bandının altında)</label>
+          <label>RSI <input id="onS_rsiMin" inputmode="numeric" /> – <input id="onS_rsiMax" inputmode="numeric" /></label>
+          <label>En az ADX <input id="onS_adxMin" inputmode="numeric" /></label>
+          <label>Hacim (5 gün / 20 gün) en az <input id="onS_hacimKat" inputmode="decimal" /> kat</label>
+          <label><input type="checkbox" id="onS_gecmis" /> Geçmiş süzgeci: geçmişte bu varlıkta kazandırmadıysa AL verme</label>
+        </fieldset>
+        <fieldset><legend>Hedef, stop, çıkış</legend>
+          <label>Stop <input id="onS_stopAtr" inputmode="decimal" /> ATR, en çok %<input id="onS_enCokStop" inputmode="numeric" /> (0: sınırsız)</label>
+          <label>Hedef riskin <input id="onS_rr" inputmode="decimal" /> katı</label>
+          <label>En uzun tutma <input id="onS_enCokGun" inputmode="numeric" /> gün</label>
+          <label><input type="checkbox" id="onS_ema50Cikis" /> 50 günlük ortalamanın altında kapanınca SAT</label>
+        </fieldset>
+        <fieldset><legend>Kapsam</legend>
+          <label>ABD en büyük <select id="onAbd"><option value="0">yok</option><option value="25">25</option><option value="50">50</option><option value="100">100</option></select></label>
+          <label>BIST en çok işlem gören <select id="onBist"><option value="0">yok</option><option value="10">10</option><option value="30">30</option></select></label>
+          <label>Kripto en büyük <select id="onKripto"><option value="0">yok</option><option value="10">10</option><option value="20">20</option></select></label>
+        </fieldset>
+        <div class="on-dugmeler"><button id="onUygula" class="asil" type="button">Uygula ve yeniden hesapla</button><button id="onVarsayilan" class="ikincil" type="button">Varsayılana dön</button></div>
+      </form>
+      <div id="onCiftler" class="on-ciftler" hidden></div>
+      <p id="onDurum" class="soluk-yazi sg-durum"></p>
+      <div class="sg-govde-alan">
+        <div id="onListe" class="on-liste"></div>
+        <aside class="sg-yan">
+          <h3>Son değişiklikler</h3>
+          <ul id="onOlaylar" class="sg-gecmis on-olaylar"></ul>
+          <p class="fav-aciklama"><b>AL:</b> bütün şartlar bugün (ya da dün) ilk kez birlikte sağlandı · <b>AL TUT:</b> pozisyon sürüyor, ne hedef ne stop geldi · <b>SAT:</b> stop, hedef (kâr al), tepe-dip yapısı aşağı döndü ya da 50 günlük ortalamanın altına inildi; pozisyon yokken düşüş trendi (uzak dur) · <b>BEKLE:</b> şartlar tamam değil. Günlük, kapanmış mumlarla hesaplanır; ABD ve BIST verisi 15 dk gecikmeli. "Geçmiş": aynı kurallarla son yıllarda bu varlıktaki işlemler (komisyon sonrası). <b>Yatırım tavsiyesi değildir.</b></p>
+        </aside>
+      </div>
+    </section>
+    <section id="piyasaSayfa" class="sinyal-sayfa piyasa-sayfa" hidden>
+      <div class="pz-ust">
+        <h2>🌐 Piyasalar</h2>
+        <div id="pzAtla" class="pz-atla"></div>
+        <input id="pzAra" type="search" placeholder="Sembol ya da şirket ara…" autocomplete="off" spellcheck="false" />
+        <select id="pzSirala" title="Sıralama">
+          <option value="buyuk">En büyükler (piyasa değeri / hacim)</option>
+          <option value="artan">En çok yükselenler</option>
+          <option value="azalan">En çok düşenler</option>
+          <option value="harf">A → Z</option>
+        </select>
+      </div>
+      <p id="pzDurum" class="soluk-yazi sg-durum"></p>
+      <div id="pzBolumler"></div>
+      <p class="fav-aciklama">Satıra tıklayınca grafiği açılır, ☆ ile izleme listene eklenir. ABD fiyatları Nasdaq'ın ücretsiz listesinden dakikada bir gelir (borsa kapalıyken son kapanış). BIST fiyat ve grafikleri Yahoo Finance'ten 15 dakika gecikmeli gelir. ABD ve BIST listeleri yalnız linkteki uygulamada gelir. Yatırım tavsiyesi değildir.</p>
+    </section>
+    <aside class="panel">
+      <section class="bolum favoriler">
+        <div class="panel-bas"><span>İzleme listesi · <b id="favSayisi">0</b>/300</span><button id="favEkle" class="ikincil">+ Ekle</button></div>
+        <div class="fav-kaydir">
+          <p id="favBos" class="fav-bos">Kripto, altın, petrol, hisse, döviz… 300 sembole kadar ekle. <button id="favBosEkle" class="ikincil">Favori ekle</button></p>
+          <ul id="favListe" class="fav-liste"></ul>
+          <div id="tvFiyatlar" class="tv-fiyatlar" hidden>
+            <div class="tv-bas">Emtia, endeks ve diğer borsalar</div>
+            <div id="tvKutular"></div>
+            <div class="tv-kunye">Bu fiyatlar <a href="https://tr.tradingview.com/" target="_blank" rel="noopener">TradingView</a>'ın ücretsiz kutucuğundan gelir.</div>
+          </div>
+        </div>
+      </section>
+      <section class="bolum sik">
+        <div class="panel-bas"><span>Sık açılanlar</span></div>
+        <ul id="sikListe" class="sik-liste"></ul>
+      </section>
+      <section class="bolum kodlar">
+        <div class="panel-bas">
+          <button id="kodlarDugme" class="bas-dugme" aria-expanded="false">Kodlarım · <b id="kodSayisi">0</b> <span class="ok"></span></button>
+          <button id="yeniKod" class="ikincil">Yeni kod</button>
+        </div>
+        <ul id="kodListesi" class="kod-listesi"></ul>
+      </section>
+      <div class="kunye">Grafik altyapısı: <a href="https://www.tradingview.com/lightweight-charts/" target="_blank" rel="noopener">TradingView Lightweight Charts™</a> · Veri: Twelve Data, Binance, Finnhub</div>
+    </aside>
+    <!-- Yalnız telefonda görünür: grafik ile listeler arasında geçiş -->
+    <nav class="alt-menu" aria-label="Bölümler">
+      <button data-bolum="grafik" class="secili"><svg viewBox="0 0 20 20"><path d="M3 15l4-5 3 3 6-8" class="c"/></svg>Grafik</button>
+      <button data-bolum="favoriler"><svg viewBox="0 0 20 20"><path d="M10 2.5l2.3 4.8 5.2.7-3.8 3.6.9 5.2L10 14.3l-4.6 2.5.9-5.2L2.5 8l5.2-.7z" class="c"/></svg>Favoriler</button>
+      <button data-bolum="sinyal"><svg viewBox="0 0 20 20"><path d="M11 2L4 11h5l-1 7 7-9h-5z" class="c"/></svg>Sinyaller</button>
+      <button data-bolum="oneri"><svg viewBox="0 0 20 20"><circle cx="10" cy="10" r="7.5" class="c"/><circle cx="10" cy="10" r="4" class="c"/><circle cx="10" cy="10" r="1" class="c"/></svg>AL/SAT</button>
+      <button data-bolum="piyasa"><svg viewBox="0 0 20 20"><circle cx="10" cy="10" r="7.5" class="c"/><path d="M2.5 10h15M10 2.5c2.5 2.6 2.5 12.4 0 15M10 2.5c-2.5 2.6-2.5 12.4 0 15" class="c"/></svg>Piyasalar</button>
+      <button data-bolum="kodlar"><svg viewBox="0 0 20 20"><path d="M7 5L2 10l5 5M13 5l5 5-5 5" class="c"/></svg>Kodlar</button>
+    </nav>
+  </div>
+
+  <dialog id="kodPencere" class="kod-pencere">
+    <div class="editor">
+      <div class="editor-bas">
+        <input id="kodAdi" class="kod-adi" placeholder="Kodun adı" spellcheck="false" />
+        <button id="kodKapat" class="ikincil" aria-label="Kapat">Kapat</button>
+      </div>
+      <textarea id="kodMetni" spellcheck="false" placeholder="Pine kodunu buraya yapıştır"></textarea>
+      <div id="kodHata" class="kod-hata" hidden></div>
+      <div class="editor-alt">
+        <button id="kodSil" class="ikincil tehlike sol">Kodu sil</button>
+        <button id="kaydet" class="ikincil">Kaydet</button>
+        <button id="grafigeEkle" class="asil">Kaydet ve grafiğe ekle</button>
+      </div>
+    </div>
+  </dialog>
+
+  <dialog id="ayarPencere" class="ayar-pencere">
+    <form method="dialog">
+      <h2 id="ayarBaslik"></h2>
+      <div id="ayarAlanlar" class="ayar-alanlar"></div>
+      <div class="ayar-alt">
+        <button type="button" id="ayarVarsayilan" class="ikincil sol">Varsayılana dön</button>
+        <button type="button" id="ayarVazgec" class="ikincil">Vazgeç</button>
+        <button value="tamam" class="asil">Tamam</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="favPencere" class="fav-pencere">
+    <div class="fav-pbas">
+      <h2>Favoriler <small id="favSayac"></small></h2>
+      <button id="favKapat" class="ikincil">Kapat</button>
+    </div>
+    <input id="favAra" spellcheck="false" autocomplete="off" placeholder="Ara: BTC, altın, petrol, Apple, DAX, dolar…" />
+    <div id="favUyari" class="fav-uyari" hidden></div>
+    <ul id="favSonuc" class="fav-sonuc"></ul>
+    <h3>Hazır listeler</h3>
+    <div id="favHazir" class="fav-hazir"></div>
+    <h3>Listen <button id="favTemizle" class="ikincil tehlike kucuk">Hepsini çıkar</button></h3>
+    <div id="favMevcut" class="fav-mevcut"></div>
+    <p class="fav-aciklama"><b>Kripto</b> (Binance) saniye saniye canlıdır, grafiği açılır. <b>ABD hisse ve döviz</b> ücretsiz veri sınırı yüzünden birkaç dakikada bir güncellenir, grafiği açılır. <b>Emtia, endeks ve Avrupa gibi diğer borsalar</b> TradingView'ın ücretsiz fiyat kutucuğuyla gösterilir; bunların grafiği bu uygulamada açılmaz. <b>Borsa İstanbul</b> fiyatını hiçbir ücretsiz kaynak tarayıcıya vermiyor.</p>
+  </dialog>
+
+  <dialog id="indPencere" class="ind-pencere">
+    <div class="fav-pbas">
+      <h2>İndikatörler <small id="indSayac"></small></h2>
+      <button id="indKapat" class="ikincil">Kapat</button>
+    </div>
+    <input id="indAra" spellcheck="false" autocomplete="off" placeholder="Ara: RSI, ortalama, hacim, kanal…" />
+    <div id="indKategori" class="ind-kategori"></div>
+    <ul id="indListe" class="ind-liste"></ul>
+    <p class="fav-aciklama">Tıklayınca grafiğe eklenir ve "Kodlarım"a kaydedilir; ayarlarını oradaki ayar düğmesinden değiştirirsin.</p>
+  </dialog>
+
+  <dialog id="portPencere" class="port-pencere">
+    <div class="fav-pbas">
+      <h2>Portföy</h2>
+      <button id="portKapat" class="ikincil">Kapat</button>
+    </div>
+    <div id="portToplam" class="st-ozet port-toplam"></div>
+    <div class="port-kaydir">
+      <table class="port-tablo">
+        <thead><tr><th>Varlık</th><th>Adet</th><th>Alış</th><th>Fiyat</th><th>Değer</th><th>Kâr / zarar</th><th></th></tr></thead>
+        <tbody id="portSatirlar"></tbody>
+      </table>
+    </div>
+    <p id="portNot" class="soluk-yazi"></p>
+    <h3>Varlık ekle</h3>
+    <form id="portForm" class="alarm-form">
+      <label>Sembol <input id="portSembol" spellcheck="false" autocomplete="off" placeholder="BTCUSDT, AAPL, USD/TRY" /></label>
+      <label>Adet <input id="portAdet" inputmode="decimal" autocomplete="off" placeholder="ör. 0,5" /></label>
+      <label>Alış fiyatı (birim) <input id="portMaliyet" inputmode="decimal" autocomplete="off" /></label>
+      <button class="asil">Ekle</button>
+    </form>
+    <div id="portHata" class="fav-uyari" hidden></div>
+    <p class="fav-aciklama">Aynı varlığı yeniden eklersen ortalama maliyet hesaplanır. Fiyatlar kriptoda canlı, ABD hissede Finnhub anahtarıyla canlı (yoksa birkaç dakikada bir). Toplamlar TL ve dolar olarak gösterilir; kur Binance USDT/TRY. Emtia ve endeksler eklenemez. Kayıtlar yalnız bu cihazda durur.</p>
+  </dialog>
+
+  <dialog id="stPencere" class="st-pencere">
+    <div class="fav-pbas">
+      <h2>Strateji testi <small id="stBaslik"></small></h2>
+      <button id="stKapat" class="ikincil">Kapat</button>
+    </div>
+    <div class="st-ayar">
+      <label class="genis">Giriş kuralı
+        <select id="stKural">
+          <option value="oto">Otomatik analiz sinyali (şu anki ayarlarıyla)</option>
+          <option value="formasyon">Formasyon kırılımı</option>
+          <option value="rsi">RSI aşırı alım / satımdan dönüş</option>
+          <option value="ema">EMA kesişimi</option>
+          <option value="kod">Kodlarım'daki bir kodun al/sat işaretleri</option>
+        </select>
+      </label>
+      <label data-kural="rsi" hidden>RSI uzunluğu <input id="stRsiUz" value="14" inputmode="numeric" /></label>
+      <label data-kural="rsi" hidden>Al: yukarı keserse <input id="stRsiAlt" value="30" inputmode="numeric" /></label>
+      <label data-kural="rsi" hidden>Sat: aşağı keserse <input id="stRsiUst" value="70" inputmode="numeric" /></label>
+      <label data-kural="ema" hidden>Hızlı EMA <input id="stEmaHizli" value="20" inputmode="numeric" /></label>
+      <label data-kural="ema" hidden>Yavaş EMA <input id="stEmaYavas" value="50" inputmode="numeric" /></label>
+      <label data-kural="kod" class="genis" hidden>Kod <select id="stKod"></select></label>
+      <label>Yön
+        <select id="stYon"><option value="iki">Al ve sat</option><option value="al">Yalnız al</option><option value="sat">Yalnız sat</option></select>
+      </label>
+      <label>Hedef (ATR, 0 = yok) <input id="stHedef" value="2" inputmode="decimal" /></label>
+      <label>Stop (ATR, 0 = yok) <input id="stStop" value="1" inputmode="decimal" /></label>
+      <label>En çok mum <input id="stSure" value="50" inputmode="numeric" /></label>
+      <label>Komisyon % (her işlem) <input id="stKomisyon" value="0.1" inputmode="decimal" /></label>
+      <label class="kutucuk"><input type="checkbox" id="stTers" checked /> Ters sinyalde çık</label>
+      <button id="stCalistir" class="asil">Testi çalıştır</button>
+    </div>
+    <p id="stDurum" class="soluk-yazi"></p>
+    <div id="stSonuc" hidden>
+      <div id="stOzet" class="st-ozet"></div>
+      <canvas id="stEgri" class="st-egri"></canvas>
+      <p class="st-lejant"><i class="nokta h"></i>Strateji bakiyesi <i class="nokta d"></i>Al ve tut</p>
+      <p id="stYorum" class="soluk-yazi"></p>
+      <label class="basari-sec"><input type="checkbox" id="stGoster" checked /> İşlemleri grafikte göster</label>
+      <h3>İşlemler (son 100)</h3>
+      <ul id="stIslemler" class="st-islemler"></ul>
+    </div>
+    <p class="fav-aciklama">Test açık grafiğin mumlarında yapılır; her mumda yalnız o ana kadarki veri kullanılır. Giriş sinyal mumunun kapanışından; aynı mumda stop ve hedefe değerse stop sayılır. Her işlemde sermayenin tamamı kullanılır, kaldıraç yok. Yatırım tavsiyesi değildir.</p>
+  </dialog>
+
+  <dialog id="alarmPencere" class="alarm-pencere">
+    <div class="fav-pbas">
+      <h2>Alarmlar</h2>
+      <button id="alarmKapat" class="ikincil">Kapat</button>
+    </div>
+    <div class="alarm-sekme" role="tablist">
+      <button type="button" data-alarm-sekme="fiyat" class="secili">Fiyat alarmı</button>
+      <button type="button" data-alarm-sekme="kosul">Koşul alarmı (indikatör)</button>
+    </div>
+    <form id="alarmKosulForm" class="alarm-form kosul-form" hidden>
+      <label>Sembol <input id="akSembol" spellcheck="false" autocomplete="off" /></label>
+      <label>Aralık
+        <select id="akAralik">
+          <option value="1min">1dk</option><option value="5min">5dk</option><option value="15min">15dk</option><option value="30min">30dk</option>
+          <option value="1h">1S</option><option value="2h">2S</option><option value="4h">4S</option><option value="1day">Gün</option><option value="1week">Hafta</option>
+        </select>
+      </label>
+      <label>Koşul
+        <select id="akTip">
+          <option value="rsi">RSI bir seviyeyi kesince</option>
+          <option value="ema">İki EMA kesişince</option>
+          <option value="yapi">Tepe-dip yapısı (YT/YD/AT/AD) kırılınca: giriş / çıkış</option>
+          <option value="oto">Otomatik analiz yeni sinyal verince</option>
+          <option value="kodIsaret">Bir kodum al/sat işareti koyunca</option>
+          <option value="kodCizgi">Bir kodumun çizgisi seviyeyi kesince</option>
+        </select>
+      </label>
+      <label data-ak="rsi">RSI uzunluğu <input id="akRsiUz" value="14" inputmode="numeric" /></label>
+      <label data-ak="kodIsaret kodCizgi" class="genis">Kod <select id="akKod"></select></label>
+      <label data-ak="kodCizgi">Çizgi <select id="akCizgi"></select></label>
+      <label data-ak="rsi kodCizgi">Seviye <input id="akSeviye" value="30" inputmode="decimal" /></label>
+      <label data-ak="rsi ema kodCizgi">Yön
+        <select id="akYonKes"><option value="yukari">Yukarı keserse</option><option value="asagi">Aşağı keserse</option></select>
+      </label>
+      <label data-ak="ema">Hızlı EMA <input id="akHizli" value="20" inputmode="numeric" /></label>
+      <label data-ak="ema">Yavaş EMA <input id="akYavas" value="50" inputmode="numeric" /></label>
+      <label data-ak="yapi">Hangi kırılım
+        <select id="akYapiTur"><option value="donus">Yalnız dönüşler (trend değişince)</option><option value="hepsi">Dönüş ve devam (her yeni tepe/dip kırılımı)</option></select>
+      </label>
+      <label data-ak="oto kodIsaret yapi">Hangi sinyal
+        <select id="akSinyalYon"><option value="iki">Al ya da sat</option><option value="al">Yalnız al</option><option value="sat">Yalnız sat</option></select>
+      </label>
+      <label class="genis">Not (isteğe bağlı) <input id="akNot" autocomplete="off" /></label>
+      <label class="kutucuk"><input type="checkbox" id="akTekrar" /> Her seferinde çalsın</label>
+      <button class="asil">Alarm kur</button>
+    </form>
+    <form id="alarmForm" class="alarm-form">
+      <label>Sembol <input id="alarmSembol" spellcheck="false" autocomplete="off" /></label>
+      <label>Fiyat <input id="alarmFiyat" inputmode="decimal" autocomplete="off" /></label>
+      <label>Ne zaman
+        <select id="alarmYon">
+          <option value="oto">Fiyat bu seviyeye gelince</option>
+          <option value="yukari">Üstüne çıkınca</option>
+          <option value="asagi">Altına inince</option>
+        </select>
+      </label>
+      <label class="genis">Not (isteğe bağlı) <input id="alarmNot" autocomplete="off" placeholder="ör. direnç kırılımı" /></label>
+      <small id="alarmSimdi" class="alarm-simdi"></small>
+      <button class="asil">Alarm kur</button>
+    </form>
+    <div id="alarmHata" class="fav-uyari" hidden></div>
+    <h3>Kurulu alarmlar</h3>
+    <ul id="alarmListe" class="alarm-liste"></ul>
+    <details class="tg-bolum">
+      <summary>📱 Telegram: uygulama kapalıyken de haber al</summary>
+      <div id="tgKur">
+        <ol>
+          <li>Telegram'da <b>@BotFather</b>'ı aç, <b>/newbot</b> yaz; botuna bir ad ver. Sana uzun bir <b>bot anahtarı</b> verecek.</li>
+          <li>BotFather'ın verdiği bağlantıdan kendi botunu aç, <b>Başlat</b>'a (Start) bas ve ona <b>"merhaba"</b> yaz.</li>
+          <li>Bot anahtarını aşağıya yapıştır ve <b>Bağla</b>'ya bas. Telegram'a deneme mesajı gelir.</li>
+        </ol>
+        <div class="tg-satir"><input id="tgToken" type="password" autocomplete="off" spellcheck="false" placeholder="Bot anahtarı (123456:ABC…)" /><button id="tgBagla" type="button" class="asil">Bağla</button></div>
+      </div>
+      <p id="tgDurum" class="soluk-yazi"></p>
+      <button id="tgKaldir" type="button" class="ikincil kucuk" hidden>Telegram bağlantısını kaldır</button>
+      <div class="tg-tarama">
+        <b>Saatlik tarama (uygulama kapalıyken de):</b>
+        <label><input type="checkbox" id="tgT_oneri" /> 🎯 AL / SAT listesindeki durum değişiklikleri</label>
+        <label><input type="checkbox" id="tgT_yapi" /> 📐 Tepe-dip (YT/YD/AT/AD) dönüşleri · günlük, AL/SAT listesi + izleme listem</label>
+        <label><input type="checkbox" id="tgT_birlesik" /> ⚡ NW + SMC + Elliott güçlü sinyalleri · günlük, aynı varlıklar</label>
+      </div>
+      <p class="fav-aciklama">Bağlanınca alarmlarındaki <b>📱</b> düğmesiyle hangilerinin Telegram'a gideceğini seçersin (yenileri kendiliğinden açık). Sunucu 5 dakikada bir bakar: fiyat alarmları ile RSI, EMA ve otomatik analiz alarmları çalışır; Pine kodu alarmları yalnız uygulama açıkken çalışır. Bot anahtarı bu cihazda saklanmaz, yalnız senin Netlify sitene kaydedilir; ABD hisse ve döviz alarmları için veri anahtarların da oraya gönderilir. Bu bölüm yalnız linkteki uygulamada çalışır.</p>
+    </details>
+    <p class="fav-aciklama">Alarm çalınca ses çıkar, ekranda kutu açılır, sekme başlığı yanıp söner; izin verirsen Windows bildirimi de gelir. Alarmlar <b>uygulama açıkken</b> çalışır (başka sekmedeyken de). Kripto saniye saniye, ABD hisse ve döviz dakikada bir kontrol edilir. Emtia ve endekslerin fiyatı TradingView kutucuğundan geldiği için onlara alarm kurulamaz. Grafikte sağ tıklayıp da o fiyata alarm kurabilirsin. <b>Koşul alarmları</b> yalnız kapanmış mumda kontrol edilir (mum içinde gidip gelen yanlış alarm çalmaz); kurulduğu andaki mum sayılmaz, sonraki kapanıştan itibaren izlenir. ABD hisse ve dövizde her kontrol 1 veri hakkı harcar, en sık 5 dakikada bir bakılır.</p>
+  </dialog>
+  <div id="alarmKutulari" class="alarm-kutulari"></div>
+
+  <dialog id="anahtarPencere">
+    <form method="dialog">
+      <div id="sifreAlan" hidden>
+        <h2>Giriş</h2>
+        <p><span id="girenAd"></span> <button type="button" id="cikisYap" class="ikincil kucuk">Çıkış yap</button></p>
+        <div id="kisiAlan" hidden>
+          <h2>👥 İzinli kişiler</h2>
+          <p>Eklediğin her kişiye sunucu ayrı bir şifre üretir (yalnız bir kez gösterilir; kopyalayıp kişiye ilet). Kişinin Telegram'ı, alarmları ve taraması kendine aittir; seninkileri göremez. Sildiğin kişinin şifresi hemen geçersiz olur.</p>
+          <ul id="kisiListe" class="kisi-liste"></ul>
+          <div class="kisi-ekle"><input id="kisiAd" placeholder="Ad (ör. Ayşe)" autocomplete="off" /><button type="button" id="kisiEkle" class="ikincil">+ Kişi ekle</button></div>
+          <div id="kisiYeni" class="kisi-yeni" hidden><b id="kisiYeniMetin"></b> <button type="button" id="kisiKopyala" class="ikincil kucuk">Adresi ve şifreyi kopyala</button></div>
+        </div>
+      </div>
+      <h2>Twelve Data anahtarı <small class="soluk-yazi">(artık gerekmiyor)</small></h2>
+      <p>ABD hisse, ETF, endeks ve döviz verisi artık sunucudan anahtarsız geliyor. Bu anahtar yalnız sunucuya ulaşılamazsa yedek olarak kullanılır; boş bırakabilirsin.</p>
+      <input id="anahtar" spellcheck="false" autocomplete="off" />
+      <h2>Finnhub anahtarı <small class="soluk-yazi">(isteğe bağlı)</small></h2>
+      <p>ABD hisse ve ETF fiyatlarının <b>saniye saniye canlı</b> akması için. finnhub.io'da ücretsiz hesap açınca panelde "API Key" olarak görünür. Boş bırakırsan açık hisse grafiği 30 saniyede bir güncellenir. Anahtar yalnız bu bilgisayarda saklanır.</p>
+      <input id="finnhubAnahtar" spellcheck="false" autocomplete="off" />
+      <p id="finnhubDurum" class="soluk-yazi"></p>
+      <h2>Yedek</h2>
+      <p>İzleme listen, alarmların, kodların, çizimlerin ve ayarların tek bir dosyaya kaydedilir; başka bir adreste ya da bilgisayarda "Geri yükle" ile aynen gelir. (Anahtarlar ve şifre de dosyaya girer: dosyayı kimseyle paylaşma.)</p>
+      <div class="yedek-dugmeler"><button type="button" id="yedekAl" class="ikincil">⬇ Yedekle (dosya indir)</button><button type="button" id="yedekYukle" class="ikincil">⬆ Geri yükle</button><input type="file" id="yedekDosya" accept=".json,application/json" hidden /></div>
+      <div class="editor-alt">
+        <button value="iptal" class="ikincil">Vazgeç</button>
+        <button value="kaydet" class="asil">Kaydet</button>
+      </div>
+    </form>
+  </dialog>
+</body>
+</html>
