@@ -13,7 +13,7 @@
   <meta name="apple-mobile-web-app-title" content="Grafik" />
   <meta name="theme-color" content="#131722" />
   <script>document.documentElement.dataset.tema = localStorage.getItem('grafik.tema') || 'koyu';</script>
-  <script type="module" crossorigin src="./assets/index-byc61Ndh.js"></script>
+  <script type="module" crossorigin src="./assets/index-DWsI029o.js"></script>
   <link rel="stylesheet" crossorigin href="./assets/index-MkoDvqMq.css">
 </head>
 <body>
@@ -235,7 +235,7 @@
         </div>
         <ul id="kodListesi" class="kod-listesi"></ul>
       </section>
-      <div class="kunye">Grafik altyapısı: <a href="https://www.tradingview.com/lightweight-charts/" target="_blank" rel="noopener">TradingView Lightweight Charts™</a> · Veri: Twelve Data, Binance, Finnhub</div>
+      <div class="kunye">Grafik altyapısı: <a href="https://www.tradingview.com/lightweight-charts/" target="_blank" rel="noopener">TradingView Lightweight Charts™</a> · Veri: Yahoo Finance, Binance, Alpaca (IEX), Finnhub, Twelve Data</div>
     </aside>
     <!-- Yalnız telefonda görünür: grafik ile listeler arasında geçiş -->
     <nav class="alt-menu" aria-label="Bölümler">
@@ -473,8 +473,13 @@
       <h2>Twelve Data anahtarı <small class="soluk-yazi">(artık gerekmiyor)</small></h2>
       <p>ABD hisse, ETF, endeks ve döviz verisi artık sunucudan anahtarsız geliyor. Bu anahtar yalnız sunucuya ulaşılamazsa yedek olarak kullanılır; boş bırakabilirsin.</p>
       <input id="anahtar" spellcheck="false" autocomplete="off" />
-      <h2>Finnhub anahtarı <small class="soluk-yazi">(isteğe bağlı)</small></h2>
-      <p>ABD hisse ve ETF fiyatlarının <b>saniye saniye canlı</b> akması için. finnhub.io'da ücretsiz hesap açınca panelde "API Key" olarak görünür. Boş bırakırsan açık hisse grafiği 30 saniyede bir güncellenir. Anahtar yalnız bu bilgisayarda saklanır.</p>
+      <h2>📡 Canlı veri: Alpaca <small class="soluk-yazi">(ücretsiz aracı kurum, önerilen)</small></h2>
+      <p>ABD hisse ve ETF'lerinin (SOXL, TQQQ, SPXL… dahil) fiyatı <b>her işlemde, saniye saniye</b> gelir: açık grafik, radar ve izleme listesi. alpaca.markets'te ücretsiz hesap aç (para yatırmak gerekmez) → panelde <b>Paper Trading</b> → sağda <b>API Keys</b> → <b>Generate New Keys</b>. Çıkan iki değeri aşağıya yapıştır. Ücretsiz planda en çok 30 sembol ve aynı anda tek sekme canlı akar; boş bırakırsan fiyatlar 30 saniyede bir gelir. Anahtarlar yalnız bu tarayıcıda saklanır.</p>
+      <input id="alpacaId" spellcheck="false" autocomplete="off" placeholder="API Key ID (PK… ile başlar)" />
+      <input id="alpacaGizli" type="password" spellcheck="false" autocomplete="off" placeholder="Secret Key" style="margin-top:6px" />
+      <p id="alpacaDurum" class="soluk-yazi"></p>
+      <h2>Finnhub anahtarı <small class="soluk-yazi">(isteğe bağlı, Alpaca yoksa)</small></h2>
+      <p>Alpaca yerine Finnhub da kullanılabilir. finnhub.io'da ücretsiz hesap açınca panelde "API Key" olarak görünür. Anahtar yalnız bu bilgisayarda saklanır.</p>
       <input id="finnhubAnahtar" spellcheck="false" autocomplete="off" />
       <p id="finnhubDurum" class="soluk-yazi"></p>
       <h2>Yedek</h2>
