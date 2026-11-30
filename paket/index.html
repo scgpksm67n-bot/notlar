@@ -13,8 +13,8 @@
   <meta name="apple-mobile-web-app-title" content="Grafik" />
   <meta name="theme-color" content="#131722" />
   <script>document.documentElement.dataset.tema = localStorage.getItem('grafik.tema') || 'koyu';</script>
-  <script type="module" crossorigin src="./assets/index-C-2hmedf.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-Cv_dB7Q1.css">
+  <script type="module" crossorigin src="./assets/index-BFzSCDrq.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-C-GaLssb.css">
 </head>
 <body>
   <div id="girisEkrani" class="giris-ekrani" hidden>
@@ -31,11 +31,11 @@
     <header class="ust">
       <div class="sayfa-sekme" role="tablist" aria-label="Sayfa">
         <button data-sayfa="grafik" class="secili" title="Grafik">Grafik</button>
-        <button data-sayfa="sinyal" title="Al/sat şartı oluşan varlıklar">⚡ Sinyaller <b id="sinyalRozet" class="rozet" hidden></b></button>
-        <button data-sayfa="oneri" title="Büyük şirketler ve kriptolar için AL / AL TUT / BEKLE / SAT">🎯 AL/SAT</button>
-        <button data-sayfa="etf" title="ABD'de işlem gören, en çok 3 kat kaldıraçlı yükseliş / düşüş ETF çiftleri">📊 ETF</button>
-        <button data-sayfa="strateji" title="Bu uygulamaya özgü üç strateji: kurallar, 15 yıllık sınama ve bugünkü sinyaller">🧠 Stratejiler</button>
-        <button data-sayfa="piyasa" title="S&amp;P 500, Nasdaq, NYSE, BIST ve Binance'te işlem görenler">🌐 Piyasalar</button>
+        <button data-sayfa="sinyal" title="Sinyaller: al/sat şartı oluşan varlıklar">Sinyal <b id="sinyalRozet" class="rozet" hidden></b></button>
+        <button data-sayfa="oneri" title="Büyük şirketler ve kriptolar için AL / AL TUT / BEKLE / SAT">AL/SAT</button>
+        <button data-sayfa="etf" title="ABD'de işlem gören, en çok 3 kat kaldıraçlı yükseliş / düşüş ETF çiftleri">ETF</button>
+        <button data-sayfa="strateji" title="Stratejiler: bu uygulamaya özgü üç strateji, kurallar, 15 yıllık sınama ve bugünkü sinyaller">Strateji</button>
+        <button data-sayfa="piyasa" title="Piyasalar: S&amp;P 500, Nasdaq, NYSE, BIST ve Binance'te işlem görenler">Piyasa</button>
       </div>
       <div class="arama">
         <input id="sembol" class="sembol" value="AAPL" spellcheck="false" autocomplete="off" aria-label="Sembol ara" placeholder="Hisse, ETF, döviz, kripto" />
@@ -43,7 +43,7 @@
       </div>
       <button id="zilDugme" type="button" class="zil ust" title="Telegram bildirimi">🔕</button>
       <button id="favDugme" class="yildiz" aria-pressed="false" title="Favorilere ekle"><svg viewBox="0 0 20 20" width="18" height="18"><path d="M10 2.5l2.3 4.8 5.2.7-3.8 3.6.9 5.2L10 14.3l-4.6 2.5.9-5.2L2.5 8l5.2-.7z"/></svg></button>
-      <button id="indDugme" class="ac-kapa" title="Hazır indikatör kütüphanesi">İndikatörler</button>
+      <button id="indDugme" class="ac-kapa" title="Hazır indikatör kütüphanesi">İndikatör</button>
       <div class="araliklar" role="group" aria-label="Zaman aralığı">
         <button data-aralik="1min" title="1 dakika">1dk</button>
         <button data-aralik="5min" title="5 dakika">5dk</button>
@@ -58,14 +58,14 @@
         <button data-aralik="1month" title="1 ay">A</button>
       </div>
       <button id="portDugme" class="ac-kapa" title="Portföy: varlıkların, maliyetin ve anlık kâr/zararın">Portföy</button>
-      <button id="stDugme" class="ac-kapa" title="Strateji testi: bir al/sat kuralını açık grafiğin geçmişinde komisyonla dener">Strateji testi</button>
+      <button id="stDugme" class="ac-kapa" title="Strateji testi: bir al/sat kuralını açık grafiğin geçmişinde komisyonla dener">Test</button>
       <button id="alarmDugme" class="ac-kapa alarm-dugme" title="Fiyat alarmları"><svg viewBox="0 0 20 20" width="15" height="15"><path d="M10 3a5 5 0 0 0-5 5v3l-1.5 3h13L15 11V8a5 5 0 0 0-5-5zM8 16a2 2 0 0 0 4 0" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg> Alarm <b id="alarmSayisi" class="rozet" hidden></b></button>
-      <button id="otoUst" class="ac-kapa" aria-pressed="true" title="Otomatik çizim ve hedefleme: trend çizgileri, Fibonacci, destek/direnç, yön, hedef ve stop">Oto analiz</button>
+      <button id="otoUst" class="ac-kapa" aria-pressed="true" title="Otomatik çizim ve hedefleme: trend çizgileri, Fibonacci, destek/direnç, yön, hedef ve stop">Analiz</button>
       <select id="grafikTuru" class="grafik-turu" title="Grafik türü: mum, içi boş mum, Heikin Ashi, çubuk, çizgi, alan…" aria-label="Grafik türü"></select>
-      <button id="hacimDugme" class="ac-kapa" aria-pressed="true" title="Para akışı (hacim yerine): −100…+100. Yeşil: para girişi, alıcılar baskın · Kırmızı: para çıkışı, satıcılar baskın. Son 20 mumda kapanışın mum içindeki yeri hacimle ağırlıklanır (hacim yoksa mum boyuyla).">Para akışı</button>
+      <button id="hacimDugme" class="ac-kapa" aria-pressed="true" title="Para akışı (hacim yerine): −100…+100. Yeşil: para girişi, alıcılar baskın · Kırmızı: para çıkışı, satıcılar baskın. Son 20 mumda kapanışın mum içindeki yeri hacimle ağırlıklanır (hacim yoksa mum boyuyla).">Akış</button>
       <span id="fiyat" class="fiyat"></span>
       <button id="temaDugme" class="ikincil sag" title="Açık / koyu tema" aria-label="Tema değiştir"></button>
-      <button id="anahtarDugme" class="ikincil"><span class="uzun">Veri anahtarı</span><span class="kisa">Anahtar</span></button>
+      <button id="anahtarDugme" class="ikincil" title="Anahtarlar, giriş, kişiler, yedek"><span class="uzun">🔑</span><span class="kisa">Anahtar</span></button>
     </header>
     <nav class="araclar" id="araclar" aria-label="Çizim araçları">
       <button data-arac="sec" title="Seç ve taşı (Esc)"><svg viewBox="0 0 20 20"><path d="M5 3l10 7-4.5 1 2.5 5-2 1-2.5-5L5 15z"/></svg></button>
