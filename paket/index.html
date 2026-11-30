@@ -13,8 +13,8 @@
   <meta name="apple-mobile-web-app-title" content="Grafik" />
   <meta name="theme-color" content="#131722" />
   <script>document.documentElement.dataset.tema = localStorage.getItem('grafik.tema') || 'koyu';</script>
-  <script type="module" crossorigin src="./assets/index-BCpeq2Xe.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-0POoDTI1.css">
+  <script type="module" crossorigin src="./assets/index-Bs8Brnp5.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-BHIzg9lA.css">
 </head>
 <body>
   <div id="girisEkrani" class="giris-ekrani" hidden>
@@ -41,6 +41,7 @@
         <input id="sembol" class="sembol" value="AAPL" spellcheck="false" autocomplete="off" aria-label="Sembol ara" placeholder="Hisse, ETF, döviz, kripto" />
         <ul id="oneriler" class="oneriler" hidden></ul>
       </div>
+      <button id="zilDugme" type="button" class="zil ust" title="Telegram bildirimi">🔕</button>
       <button id="favDugme" class="yildiz" aria-pressed="false" title="Favorilere ekle"><svg viewBox="0 0 20 20" width="18" height="18"><path d="M10 2.5l2.3 4.8 5.2.7-3.8 3.6.9 5.2L10 14.3l-4.6 2.5.9-5.2L2.5 8l5.2-.7z"/></svg></button>
       <button id="indDugme" class="ac-kapa" title="Hazır indikatör kütüphanesi">İndikatörler</button>
       <div class="araliklar" role="group" aria-label="Zaman aralığı">
@@ -114,6 +115,7 @@
         <div class="ck-ust"><b id="ckSembol"></b><i id="ckNokta" class="ck-nokta"></i></div>
         <small id="ckAd"></small>
         <div class="ck-fiyat"><span id="ckFiyat"></span><span id="ckDeg"></span></div>
+        <small id="ckEk" class="ck-ek" hidden></small>
       </div>
     </main>
     <!-- 2. sayfa: Sinyaller (al/sat şartı oluşan varlıklar, gerekçeleriyle) -->
