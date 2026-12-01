@@ -12,9 +12,9 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="Grafik" />
   <meta name="theme-color" content="#131722" />
-  <script>document.documentElement.dataset.tema = localStorage.getItem(('1' === '1' ? 'paket:' : '%VITE_DENEME%' === '1' ? 'deneme:' : '') + 'grafik.tema') || 'koyu';</script>
-  <script type="module" crossorigin src="./assets/index-D_jZjePK.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-CzlKYzyM.css">
+  <script>document.documentElement.dataset.tema = localStorage.getItem(('1' === '1' ? 'paket:' : '%VITE_DENEME%' === '1' ? ('%VITE_DENEME_ONEK%'.startsWith('%') ? 'deneme:' : '%VITE_DENEME_ONEK%') : '') + 'grafik.tema') || 'koyu';</script>
+  <script type="module" crossorigin src="./assets/index-DbwgiHMt.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-FxufNZS8.css">
 </head>
 <body>
   <div id="girisEkrani" class="giris-ekrani" hidden>
@@ -34,7 +34,7 @@
         <button data-sayfa="sinyal" title="Sinyaller: al/sat şartı oluşan varlıklar">Sinyal <b id="sinyalRozet" class="rozet" hidden></b></button>
         <button data-sayfa="oneri" title="Büyük şirketler ve kriptolar için AL / AL TUT / BEKLE / SAT">AL/SAT</button>
         <button data-sayfa="etf" title="ABD'de işlem gören, en çok 3 kat kaldıraçlı yükseliş / düşüş ETF çiftleri">ETF</button>
-        <button data-sayfa="strateji" title="Stratejiler: bu uygulamaya özgü üç strateji, kurallar, 15 yıllık sınama ve bugünkü sinyaller">Strateji</button>
+        <button data-sayfa="strateji" class="agent-sekme" title="Agent: izleme listesi kararları, canlı karne ve stratejiler"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="5" cy="6" r="2"/><circle cx="5" cy="18" r="2"/><circle cx="19" cy="12" r="2"/><path d="M7 6h4l4 6M7 18h4l4-6M10 9l1 1M10 15l1-1"/></svg>Agent</button>
         <button data-sayfa="piyasa" title="Piyasalar: S&amp;P 500, Nasdaq, NYSE, BIST ve Binance'te işlem görenler">Piyasa</button>
       </div>
       <div class="arama">
@@ -64,16 +64,28 @@
       <select id="grafikTuru" class="grafik-turu" title="Grafik türü: mum, içi boş mum, Heikin Ashi, çubuk, çizgi, alan…" aria-label="Grafik türü"></select>
       <button id="hacimDugme" class="ac-kapa" aria-pressed="true" title="Para akışı (hacim yerine): −100…+100. Yeşil: para girişi, alıcılar baskın · Kırmızı: para çıkışı, satıcılar baskın. Son 20 mumda kapanışın mum içindeki yeri hacimle ağırlıklanır (hacim yoksa mum boyuyla).">Akış</button>
       <span id="fiyat" class="fiyat"></span>
-      <button id="temaDugme" class="ikincil sag" title="Açık / koyu tema" aria-label="Tema değiştir"></button>
+      <button id="panelUst" class="ikincil ust-simge sag" type="button" title="İzleme listesini gizle / göster"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M15 4v16"/></svg></button>
+      <button id="ekranGoruntusu" class="ikincil ust-simge" type="button" title="Grafiğin ekran görüntüsünü indir"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="13" rx="2"/><circle cx="12" cy="13.5" r="3.5"/><path d="M8 7l1.5-3h5L16 7"/></svg></button>
+      <button id="tamEkran" class="ikincil ust-simge" type="button" title="Tam ekran (Esc ile çık)"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg></button>
+      <button id="temaDugme" class="ikincil" title="Açık / koyu tema" aria-label="Tema değiştir"></button>
       <button id="anahtarDugme" class="ikincil" title="Anahtarlar, giriş, kişiler, yedek"><span class="uzun">🔑</span><span class="kisa">Anahtar</span></button>
     </header>
     <nav class="araclar" id="araclar" aria-label="Çizim araçları">
+      <button id="turDugme" type="button" title="Grafik türü: mum, içi boş mum, Heikin Ashi, çubuk, çizgi, alan…"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3v4M7 17v4M17 6v3M17 15v4"/><rect x="5" y="7" width="4" height="10" rx="1"/><rect x="15" y="9" width="4" height="6" rx="1"/></svg></button>
+      <div id="turMenu" class="tur-menu" hidden></div>
+      <span class="ayrac"></span>
       <button data-arac="sec" title="Seç ve taşı (Esc)"><svg viewBox="0 0 20 20"><path d="M5 3l10 7-4.5 1 2.5 5-2 1-2.5-5L5 15z"/></svg></button>
       <button data-arac="trend" title="Trend çizgisi: iki noktaya tıkla"><svg viewBox="0 0 20 20"><path d="M4 16L16 4" class="c"/><circle cx="4" cy="16" r="1.8"/><circle cx="16" cy="4" r="1.8"/></svg></button>
       <button data-arac="yatay" title="Yatay çizgi: bir kez tıkla"><svg viewBox="0 0 20 20"><path d="M2 10h16" class="c"/><circle cx="10" cy="10" r="1.8"/></svg></button>
       <button data-arac="fib" title="Fibonacci: dipten tepeye iki tıkla"><svg viewBox="0 0 20 20"><path d="M3 4h14M3 8h14M3 12h14M3 16h14" class="c"/></svg></button>
       <button data-arac="kutu" title="Dikdörtgen: iki köşeye tıkla"><svg viewBox="0 0 20 20"><rect x="4" y="5" width="12" height="10" class="c"/></svg></button>
       <button data-arac="metin" title="Metin notu: tıkla, yaz, Enter"><svg viewBox="0 0 20 20"><path d="M4 5h12M10 5v11" class="c"/></svg></button>
+      <button data-arac="olcum" title="Fiyat ölçümü: iki noktaya tıkla (fark, yüzde, mum sayısı, süre)"><svg viewBox="0 0 20 20"><path d="M10 3v14M6.5 6.5L10 3l3.5 3.5M6.5 13.5L10 17l3.5-3.5" class="c"/><text x="15.5" y="9" font-size="6" font-weight="700" fill="currentColor">%</text></svg></button>
+      <button id="cizimStilDugme" class="stil-dugme" title="Çizim rengi ve kalınlığı (seçili çizime ve yeni çizimlere)"><span id="cizimStilOrnek" class="stil-ornek"></span></button>
+      <div id="cizimStilKutu" class="cizim-stil-kutu" hidden>
+        <div class="csk-baslik">Renk</div><div id="cizimRenkler" class="csk-renkler"></div>
+        <div class="csk-baslik">Kalınlık</div><div id="cizimKalinliklar" class="csk-kalin"></div>
+      </div>
       <span class="ayrac"></span>
       <button id="otoDugme" class="oto" aria-pressed="false" title="Otomatik analiz: tepe/dip, destek/direnç, trend kanalı, yön ve hedef"><svg viewBox="0 0 20 20"><path d="M3 16l4-5 3 2 4-6" class="c"/><path d="M14 7l3-3M15.5 2.5v2M18.5 5.5h-2" class="c"/><circle cx="14" cy="7" r="1.6"/></svg></button>
       <span class="ayrac"></span>
@@ -81,37 +93,10 @@
     </nav>
     <main class="orta">
       <div id="grafik" class="grafik"></div>
+      <!-- Grafiğin sol üstü: sembol başlığı ve grafikteki indikatörler (göz: gizle / göster, ×: kaldır) -->
+      <div id="grafikBaslik" class="grafik-baslik"></div>
       <div id="pineTablolar" class="pine-tablolar"></div>
       <div id="grafikMesaj" class="grafik-mesaj" hidden></div>
-      <div id="otoKart" class="oto-kart" hidden>
-        <div class="oto-bas">
-          <b id="otoBaslik" title="Küçült / büyüt">Otomatik analiz <span class="ok"></span></b>
-          <button id="otoAyarDugme" class="kapat" type="button" title="Analiz ayarları">⚙</button>
-          <button id="otoKapat" class="kapat" title="Analizi kapat">×</button>
-          <div id="otoAyarlar" class="oto-ayarlar" hidden>
-          <select id="otoHassas" title="Tepe/dip hassasiyeti: yüksek daha çok, küçük dalga bulur">
-            <option value="dusuk">Büyük dalgalar</option>
-            <option value="orta">Orta dalgalar</option>
-            <option value="yuksek">Küçük dalgalar</option>
-          </select>
-          <select id="otoEsik" title="Yön sinyali için en az güç. Altındakiler yatay/zayıf sayılır, hedef verilmez.">
-            <option value="20">Güç 20+</option>
-            <option value="60">Güç 60+</option>
-            <option value="70">Güç 70+</option>
-          </select>
-          <select id="otoUyum" title="Üst zaman onayı: sinyal, daha büyük zaman dilimlerinden en az biri aynı yöndeyse verilir">
-            <option value="bir">Üst zaman onaylı</option>
-            <option value="yok">Üst zaman onayı yok</option>
-          </select>
-          <select id="otoYontem" title="Hedef ve stop nasıl belirlensin">
-            <option value="atr">Hedef 2 ATR / stop 1 ATR</option>
-            <option value="yapi">Hedef destek/direnç</option>
-          </select>
-          </div>
-        </div>
-        <div id="otoIcerik"></div>
-        <small class="oto-not">Geçmiş fiyatlardan otomatik hesaplanır; yatırım tavsiyesi değildir.</small>
-      </div>
       <div id="canliKutu" class="canli-kutu" hidden title="Açık grafiğin sembolü ve son fiyatı (canlı akış varsa her işlemde güncellenir)">
         <div class="ck-ust"><b id="ckSembol"></b><i id="ckNokta" class="ck-nokta"></i></div>
         <small id="ckAd"></small>
@@ -210,6 +195,19 @@
       </div>
     </section>
     <section id="stratejiSayfa" class="sinyal-sayfa strateji-sayfa" hidden>
+      <div id="agentAlan" class="agent-alan">
+        <div class="sg-ust ag-ust">
+          <h2>🤖 Agent <small>yalnız izleme listen · kendi kurallarını seçer · karar verir, sana ne yapacağını söyler</small></h2>
+          <button id="agentTara" class="asil" title="Kurallarını hemen yeniden seç ve karar ver (normalde ABD borsası kapalıyken günde bir yapar)">Şimdi öğren ve karar ver</button>
+        </div>
+        <p id="agentDurum" class="soluk-yazi sg-durum"></p>
+        <div id="agentOzet" class="ag-ozet"></div>
+        <div id="agentKartlar" class="ag-kartlar"></div>
+        <div id="agentBekle"></div>
+        <details id="agentKarne" class="ag-gecmis ag-karne-alan"></details>
+        <details class="ag-gecmis"><summary>Son Agent bildirimleri</summary><ul id="agentOlaylar"></ul></details>
+        <details class="ag-nasil"><summary>Agent nasıl çalışır?</summary><p>Agent izleme listendeki her varlık için yedi kural ailesini (trend kesişimi, zirve/dip kırılımı, aşırılıktan dönüş, tepe-dip yapısı, sessiz kırılım, para akışı dönüşü, ani kırılım) farklı parametreler ve çıkışlarla (stop, kazanç/risk, en çok gün) dener. Geçmişin ilk %70'inde en iyi olan ayarı seçer, son %30'unda (hiç görmediği dönemde) sınar; sınamada artıda kalmayan kuralı kullanmaz. Karar her gün kapanmış mumlarla verilir, işlem ertesi açılışta varsayılır; komisyon %0,2 düşülür. Olasılık sınama dönemindeki kazanma oranıdır; işlem sayısı azsa güven "düşük" yazar. Projeksiyon son iki yılın günlük oynaklığından 400 olası yol çizer (%10 / orta / %90), yönü yalnız Agent'ın kararından alır. Gün içinde canlı fiyat sert kırılım yaparsa hemen uyarır. ABD borsası kapalıyken (pasif zaman) kurallarını günde bir yeniden seçer. Agent işlem yapmaz; yatırım tavsiyesi değildir, kararı sen verirsin.</p></details>
+      </div>
       <div class="sg-ust">
         <h2>🧠 Stratejiler <small>bu uygulamaya özgü · günlük · yalnız alım</small></h2>
         <button id="stHesapla2" class="asil">Şimdi tara</button>
@@ -259,16 +257,64 @@
           </div>
         </div>
       </section>
-      <section class="bolum kodlar">
-        <div class="panel-bas">
-          <button id="kodlarDugme" class="bas-dugme" aria-expanded="false">Kodlarım · <b id="kodSayisi">0</b> <span class="ok"></span></button>
-          <button id="yumusakDugme" class="ikincil yumusak-dugme" type="button"></button>
-          <button id="yeniKod" class="ikincil">Yeni kod</button>
+      <div id="otoKart" class="oto-kart panel-oto" hidden>
+        <div class="oto-bas">
+          <b id="otoBaslik" title="Küçült / büyüt">🤖 Agent analizi <span class="ok"></span></b>
+          <button id="otoAyarDugme" class="kapat" type="button" title="Analiz ayarları">⚙</button>
+          <button id="otoKapat" class="kapat" title="Analizi kapat">×</button>
+          <div id="otoAyarlar" class="oto-ayarlar" hidden>
+          <select id="otoHassas" title="Tepe/dip hassasiyeti: yüksek daha çok, küçük dalga bulur">
+            <option value="dusuk">Büyük dalgalar</option>
+            <option value="orta">Orta dalgalar</option>
+            <option value="yuksek">Küçük dalgalar</option>
+          </select>
+          <select id="otoEsik" title="Yön sinyali için en az güç. Altındakiler yatay/zayıf sayılır, hedef verilmez.">
+            <option value="20">Güç 20+</option>
+            <option value="60">Güç 60+</option>
+            <option value="70">Güç 70+</option>
+          </select>
+          <select id="otoUyum" title="Üst zaman onayı: sinyal, daha büyük zaman dilimlerinden en az biri aynı yöndeyse verilir">
+            <option value="bir">Üst zaman onaylı</option>
+            <option value="yok">Üst zaman onayı yok</option>
+          </select>
+          <select id="otoYontem" title="Hedef ve stop nasıl belirlensin">
+            <option value="atr">Hedef 2 ATR / stop 1 ATR</option>
+            <option value="yapi">Hedef destek/direnç</option>
+          </select>
+          </div>
         </div>
-        <ul id="kodListesi" class="kod-listesi"></ul>
-      </section>
+        <div id="otoIcerik"></div>
+        <small class="oto-not">Geçmiş fiyatlardan otomatik hesaplanır; yatırım tavsiyesi değildir.</small>
+      </div>
+      <!-- Seçili sembolün ayrıntısı: ad, borsa, tür, büyük fiyat, değişim, piyasa durumu -->
+      <section id="sembolAyrinti" class="bolum sembol-ayrinti" hidden></section>
       <div class="kunye">Grafik altyapısı: <a href="https://www.tradingview.com/lightweight-charts/" target="_blank" rel="noopener">TradingView Lightweight Charts™</a> · Veri: Yahoo Finance, Binance, Alpaca (IEX), Finnhub, Twelve Data</div>
     </aside>
+    <!-- Masaüstü: sağdaki simge şeridi (sayfalar ve paneller) ve grafiğin altındaki zaman aralığı çubuğu -->
+    <nav id="sagSerit" class="sag-serit" aria-label="Sayfalar">
+      <button data-sayfa="grafik" class="secili" title="Grafik ve izleme listesi"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 18l5-6 4 3 7-9"/><path d="M4 4v16h16"/></svg></button>
+      <button id="panelDugme" type="button" title="İzleme listesini gizle / göster"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
+      <span class="serit-ayrac"></span>
+      <button data-sayfa="sinyal" title="Sinyaller"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M13 3L5 13h6l-1 8 8-10h-6z"/></svg><b id="sinyalRozet2" class="rozet" hidden></b></button>
+      <button data-sayfa="oneri" title="AL / SAT"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r="1"/></svg></button>
+      <button data-sayfa="etf" title="ETF çiftleri"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19v-8M10 19V6M15 19v-5M20 19V4"/></svg></button>
+      <button data-sayfa="strateji" title="Strateji ve Agent"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="8" width="14" height="11" rx="3"/><path d="M12 4v4M9 13h.01M15 13h.01M9.5 16h5"/></svg></button>
+      <button data-sayfa="piyasa" title="Piyasalar"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"/><path d="M4 12h16M12 4c3 3 3 13 0 16M12 4c-3 3-3 13 0 16"/></svg></button>
+      <span class="serit-ayrac"></span>
+      <button id="seritAlarm" type="button" title="Alarmlar"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4a6 6 0 0 0-6 6v4l-2 3h16l-2-3v-4a6 6 0 0 0-6-6zM10 20a2 2 0 0 0 4 0"/></svg></button>
+      <button id="seritPortfoy" type="button" title="Portföy"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5h8v2M3 12h18"/></svg></button>
+      <button id="seritAyar" type="button" class="serit-alt" title="Anahtarlar, giriş, kişiler, yedek"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/></svg></button>
+    </nav>
+    <div id="altCubuk" class="alt-cubuk">
+      <div class="donem" role="group" aria-label="Görünen dönem">
+        <button data-donem="1G" title="Son 1 gün (5 dakikalık)">1G</button><button data-donem="5G" title="Son 5 gün (15 dakikalık)">5G</button>
+        <button data-donem="1A" title="Son 1 ay (1 saatlik)">1A</button><button data-donem="3A" title="Son 3 ay (4 saatlik)">3A</button>
+        <button data-donem="6A" title="Son 6 ay (günlük)">6A</button><button data-donem="YB" title="Yılbaşından bu yana (günlük)">Bu sene</button>
+        <button data-donem="1Y" title="Son 1 yıl (günlük)">1Y</button><button data-donem="5Y" title="Son 5 yıl (haftalık)">5Y</button>
+        <button data-donem="T" title="Bütün geçmiş (haftalık)">Tümü</button>
+      </div>
+      <span id="altSaat" class="alt-saat" title="Bilgisayarın saati"></span>
+    </div>
     <!-- Yalnız telefonda görünür: grafik ile listeler arasında geçiş -->
     <nav class="alt-menu" aria-label="Bölümler">
       <button data-bolum="grafik" class="secili"><svg viewBox="0 0 20 20"><path d="M3 15l4-5 3 3 6-8" class="c"/></svg>Grafik</button>
@@ -329,6 +375,17 @@
       <h2>İndikatörler <small id="indSayac"></small></h2>
       <button id="indKapat" class="ikincil">Kapat</button>
     </div>
+    <div class="ind-yerlesik"><h3>Grafikte</h3><button id="akisInd" type="button" class="ind-yerlesik-dugme" title="Hacim yerine para akışı bölmesi (−100…+100)">Para akışı (akış)</button></div>
+    <h3 class="ind-baslik">Kodlarım</h3>
+      <section class="bolum kodlar ind-kodlar">
+        <div class="panel-bas">
+          <button id="kodlarDugme" class="bas-dugme" aria-expanded="false">Kodlarım · <b id="kodSayisi">0</b> <span class="ok"></span></button>
+          <button id="yumusakDugme" class="ikincil yumusak-dugme" type="button"></button>
+          <button id="yeniKod" class="ikincil">Yeni kod</button>
+        </div>
+        <ul id="kodListesi" class="kod-listesi"></ul>
+      </section>
+    <h3 class="ind-baslik">Hazır indikatörler</h3>
     <input id="indAra" spellcheck="false" autocomplete="off" placeholder="Ara: RSI, ortalama, hacim, kanal…" />
     <div id="indKategori" class="ind-kategori"></div>
     <ul id="indListe" class="ind-liste"></ul>
@@ -366,9 +423,11 @@
       <h2>Strateji testi <small id="stBaslik"></small></h2>
       <button id="stKapat" class="ikincil">Kapat</button>
     </div>
+    <div id="stAgent" class="st-agent"><div class="st-agent-ust"><b>🤖 Agent sistemleri</b><button id="stAgentKur" type="button" class="asil">Agent sistem kursun</button></div><p class="soluk-yazi">Agent bu grafiğin geçmişinde yedi kural ailesini farklı ayar ve çıkışlarla dener; ilk %70'te seçer, son %30'da (görmediği dönemde) sınar. Sınamayı geçen sistemler aşağıda; birine basınca aynı ayarlarla teste ve grafiğe aktarılır.</p><ol id="stAgentListe" class="st-agent-liste"></ol></div>
     <div class="st-ayar">
       <label class="genis">Giriş kuralı
         <select id="stKural">
+          <option value="agent">🤖 Agent'ın kurduğu sistem (yukarıdan seç)</option>
           <option value="oto">Otomatik analiz sinyali (şu anki ayarlarıyla)</option>
           <option value="formasyon">Formasyon kırılımı</option>
           <option value="rsi">RSI aşırı alım / satımdan dönüş</option>
