@@ -13,8 +13,8 @@
   <meta name="apple-mobile-web-app-title" content="Grafik" />
   <meta name="theme-color" content="#131722" />
   <script>document.documentElement.dataset.tema = localStorage.getItem(('%VITE_PAKET%' === '1' ? 'paket:' : '%VITE_DENEME%' === '1' ? ('%VITE_DENEME_ONEK%'.startsWith('%') ? 'deneme:' : '%VITE_DENEME_ONEK%') : '') + 'grafik.tema') || 'koyu';</script>
-  <script type="module" crossorigin src="./assets/index-CMWPq4Y5.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-FxufNZS8.css">
+  <script type="module" crossorigin src="./assets/index-Bua2P-wW.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-Dwf-RRzk.css">
 </head>
 <body>
   <div id="girisEkrani" class="giris-ekrani" hidden>
@@ -41,6 +41,7 @@
         <input id="sembol" class="sembol" value="AAPL" spellcheck="false" autocomplete="off" aria-label="Sembol ara" placeholder="Hisse, ETF, döviz, kripto" />
         <ul id="oneriler" class="oneriler" hidden></ul>
       </div>
+      <span id="ustFiyat" class="ust-fiyat" hidden title="Seçili sembolün son fiyatı ve günlük değişimi (canlı akış varsa her işlemde güncellenir)"><i id="ufNokta" class="ck-nokta"></i><b id="ufFiyat"></b><span id="ufDeg"></span></span>
       <button id="zilDugme" type="button" class="zil ust" title="Telegram bildirimi">🔕</button>
       <button id="favDugme" class="yildiz" aria-pressed="false" title="Favorilere ekle"><svg viewBox="0 0 20 20" width="18" height="18"><path d="M10 2.5l2.3 4.8 5.2.7-3.8 3.6.9 5.2L10 14.3l-4.6 2.5.9-5.2L2.5 8l5.2-.7z"/></svg></button>
       <button id="indDugme" class="ac-kapa" title="Hazır indikatör kütüphanesi">İndikatör</button>
