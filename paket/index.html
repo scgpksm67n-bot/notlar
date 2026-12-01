@@ -13,8 +13,8 @@
   <meta name="apple-mobile-web-app-title" content="Grafik" />
   <meta name="theme-color" content="#131722" />
   <script>document.documentElement.dataset.tema = localStorage.getItem('grafik.tema') || 'koyu';</script>
-  <script type="module" crossorigin src="./assets/index-C9FhHffE.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-B0rZGdM-.css">
+  <script type="module" crossorigin src="./assets/index-D_jZjePK.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-CzlKYzyM.css">
 </head>
 <body>
   <div id="girisEkrani" class="giris-ekrani" hidden>
@@ -343,11 +343,13 @@
     <div id="portToplam" class="st-ozet port-toplam"></div>
     <div class="port-kaydir">
       <table class="port-tablo">
-        <thead><tr><th>Varlık</th><th>Adet</th><th>Alış</th><th>Fiyat</th><th>Değer</th><th>Kâr / zarar</th><th></th></tr></thead>
+        <thead><tr><th>Varlık</th><th>Adet</th><th>Alış</th><th>Fiyat</th><th>Değer</th><th>Kâr / zarar</th><th>Stop</th><th>Hedef</th><th>Durum</th><th></th></tr></thead>
         <tbody id="portSatirlar"></tbody>
       </table>
     </div>
     <p id="portNot" class="soluk-yazi"></p>
+    <div class="port-olay-bas"><h3>Emir bildirimleri</h3><button id="portYenile" class="ikincil kucuk" type="button">Şimdi yeniden hesapla</button></div>
+    <ul id="portOlaylar" class="port-olaylar"></ul>
     <h3>Varlık ekle</h3>
     <form id="portForm" class="alarm-form">
       <label>Sembol <input id="portSembol" spellcheck="false" autocomplete="off" placeholder="BTCUSDT, AAPL, USD/TRY" /></label>
@@ -356,7 +358,7 @@
       <button class="asil">Ekle</button>
     </form>
     <div id="portHata" class="fav-uyari" hidden></div>
-    <p class="fav-aciklama">Aynı varlığı yeniden eklersen ortalama maliyet hesaplanır. Fiyatlar kriptoda canlı, ABD hissede Finnhub anahtarıyla canlı (yoksa birkaç dakikada bir). Toplamlar TL ve dolar olarak gösterilir; kur Binance USDT/TRY. Emtia ve endeksler eklenemez. Kayıtlar yalnız bu cihazda durur.</p>
+    <p class="fav-aciklama">Aynı varlığı yeniden eklersen ortalama maliyet hesaplanır. Fiyatlar kriptoda canlı, ABD hissede Finnhub anahtarıyla canlı (yoksa birkaç dakikada bir). Toplamlar TL ve dolar olarak gösterilir; kur Binance USDT/TRY. Emtia ve endeksler eklenemez. Kayıtlar yalnız bu cihazda durur.<br>Her varlık bir alış emri gibi izlenir: stop ve hedef günlük mumlarda formasyona (geçersiz seviyesi / hedef) ve tepe-dip yapısına (son dip, kırılım hedefi) göre konur, stop hiç aşağı çekilmez. Yapı sürdükçe stop yükselir, hedef görülünce kâra çekilir; yapı aşağı döner ya da formasyon bozulursa "ÇIK" uyarısı gelir. Stop ve hedef fiyat alarmı olarak da kurulur (Telegram bağlıysa sayfa kapalıyken de). Durum üzerine gelince gerekçe görünür. Yatırım tavsiyesi değildir.</p>
   </dialog>
 
   <dialog id="stPencere" class="st-pencere">
