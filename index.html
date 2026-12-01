@@ -2,6 +2,9 @@
 <html lang="tr">
 <head>
   <meta charset="utf-8" />
+  <!-- G3: betik ve bağlantı kaynakları sınırlı. 'unsafe-eval' Pine motoru (PineTS) için gerekli; TradingView betiği hiç
+       çalıştırılmaz, kutucuklar kendi adresinden çerçeve (tvKutu.js). Yeni bir veri kaynağı eklenirse connect-src'ye de eklenmeli. -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; font-src 'self' data:; connect-src 'self' https://*.supabase.co https://api.twelvedata.com https://data-api.binance.vision wss://data-stream.binance.vision https://fapi.binance.com wss://fstream.binance.com wss://ws.finnhub.io wss://stream.data.alpaca.markets https://api.telegram.org ws://localhost:*; frame-src https://*.tradingview.com https://*.tradingview-widget.com; worker-src 'self' blob:; object-src 'none'; base-uri 'self'" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <title>Grafik</title>
   <!-- Telefonda ana ekrana eklenince uygulama gibi tam ekran açılsın -->
@@ -12,9 +15,10 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="Grafik" />
   <meta name="theme-color" content="#131722" />
-  <script>document.documentElement.dataset.tema = localStorage.getItem('grafik.tema') || 'koyu';</script>
-  <script type="module" crossorigin src="./assets/index-LzsQNM6H.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-CzlKYzyM.css">
+  <script>document.documentElement.dataset.tema = localStorage.getItem(('%VITE_PAKET%' === '1' ? 'paket:' : '%VITE_DENEME%' === '1' ? 'deneme:' : '') + 'grafik.tema') || 'koyu';</script>
+  <!-- 5b: okunur yazı ve sade düzen (sade-v2, yapi), 5d: üç tema (tema.css); bu sırayla, style.css'ten sonra -->
+  <script type="module" crossorigin src="./assets/index-B8_yfHGD.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-Cln6t-49.css">
 </head>
 <body>
   <div id="girisEkrani" class="giris-ekrani" hidden>
@@ -64,8 +68,7 @@
       <select id="grafikTuru" class="grafik-turu" title="Grafik türü: mum, içi boş mum, Heikin Ashi, çubuk, çizgi, alan…" aria-label="Grafik türü"></select>
       <button id="hacimDugme" class="ac-kapa" aria-pressed="true" title="Para akışı (hacim yerine): −100…+100. Yeşil: para girişi, alıcılar baskın · Kırmızı: para çıkışı, satıcılar baskın. Son 20 mumda kapanışın mum içindeki yeri hacimle ağırlıklanır (hacim yoksa mum boyuyla).">Akış</button>
       <span id="fiyat" class="fiyat"></span>
-      <button id="temaDugme" class="ikincil sag" title="Açık / koyu tema" aria-label="Tema değiştir"></button>
-      <button id="anahtarDugme" class="ikincil" title="Anahtarlar, giriş, kişiler, yedek"><span class="uzun">🔑</span><span class="kisa">Anahtar</span></button>
+      <button id="anahtarDugme" class="ikincil sag" title="Ayarlar: görünüm (tema), giriş ve kişiler, veri anahtarları, yedek"><span class="uzun">⚙</span><span class="kisa">Ayarlar</span></button>
     </header>
     <nav class="araclar" id="araclar" aria-label="Çizim araçları">
       <button data-arac="sec" title="Seç ve taşı (Esc)"><svg viewBox="0 0 20 20"><path d="M5 3l10 7-4.5 1 2.5 5-2 1-2.5-5L5 15z"/></svg></button>
@@ -210,24 +213,27 @@
       </div>
     </section>
     <section id="stratejiSayfa" class="sinyal-sayfa strateji-sayfa" hidden>
-      <div class="sg-ust">
-        <h2>🧠 Stratejiler <small>bu uygulamaya özgü · günlük · yalnız alım</small></h2>
-        <button id="stHesapla2" class="asil">Şimdi tara</button>
+      <div class="st5-bas">
+        <h2>Stratejiler</h2><span id="stDurum2" class="st5-bilgi"></span>
+        <div class="st5-sag"><button id="stNasilDugme" type="button" class="st5-nasil-dugme">Nasıl çalışır? ▸</button><button id="stHesapla2" type="button" class="st5-tara">Şimdi tara</button></div>
       </div>
-      <p id="stDurum2" class="soluk-yazi sg-durum"></p>
-      <div id="stKartlar" class="st-kartlar"></div>
-      <p class="fav-aciklama">Üç strateji 15 yıllık günlük veride (55 varlık: büyük ABD hisseleri, endeks ve sektör ETF'leri, kaldıraçlı ETF'ler, Bitcoin, Ethereum, BIST'ten 3 pay, altın) sınandı. Ayarlar 2011–2018'de seçildi, 2019–2026'da hiç görmediği veride denendi ve aynı süre rastgele tutmakla karşılaştırıldı. Sinyal kapanışta oluşur, işlem ertesi açılışta; komisyon %0,2 düşüldü. Denenip elenen: "Akış Kırılımı" (sıkışma + para girişiyle kırılım) rastgeleden farksız çıktı, para akışı süzgeci bu üçüne katkı vermedi. Geçmiş sonuç geleceği garanti etmez; yatırım tavsiyesi değildir.</p>
+      <div id="stNasil" class="st5-nc" hidden><p><b>Bu uygulamaya özgü · günlük · yalnız alım.</b> <span id="stKapsam"></span></p>
+      <p>Üç strateji 15 yıllık günlük veride (55 varlık: büyük ABD hisseleri, endeks ve sektör ETF'leri, kaldıraçlı ETF'ler, Bitcoin, Ethereum, BIST'ten 3 pay, altın) sınandı. Ayarlar 2011–2018'de seçildi, 2019–2026'da hiç görmediği veride denendi ve aynı süre rastgele tutmakla karşılaştırıldı. Sinyal kapanışta oluşur, işlem ertesi açılışta; komisyon %0,2 düşüldü. Denenip elenen: "Akış Kırılımı" (sıkışma + para girişiyle kırılım) rastgeleden farksız çıktı, para akışı süzgeci bu üçüne katkı vermedi. Geçmiş sonuç geleceği garanti etmez; yatırım tavsiyesi değildir.</p></div>
+      <div id="stIsler" class="st5-isler"></div>
+      <div id="stKartlar" class="st5-kartlar"></div>
     </section>
     <section id="etfSayfa" class="sinyal-sayfa etf-sayfa" hidden>
-      <div class="sg-ust">
-        <h2>📊 ETF çiftleri <small>ABD · en çok 3x · yükseliş ↔ düşüş</small></h2>
+      <div class="st5-bas">
+        <h2>ETF çiftleri</h2><span class="st5-bilgi">ABD · en çok 3x · yükseliş ↔ düşüş</span>
+        <div class="st5-sag"><span id="etfDurum" class="st5-bilgi"></span><button id="etfHesapla" class="asil">Şimdi hesapla</button></div>
+      </div>
+      <div class="ek5-filtre">
         <div id="etfTurler" class="on-filtre"></div>
         <label class="etf-yalniz"><input type="checkbox" id="etfYalniz" /> Yalnız AL sinyali olanlar</label>
         <select id="etfSira" aria-label="Sıralama"><option value="liste">Liste sırası</option><option value="guc">En güçlü sinyal önce</option></select>
-        <button id="etfHesapla" class="asil">Şimdi hesapla</button>
       </div>
-      <p id="etfDurum" class="soluk-yazi sg-durum"></p>
-      <div id="etfListe" class="etf-liste"></div>
+      <div id="etfOzet" class="ek5-ozet"></div>
+      <div id="etfListe" class="etf-liste ek5-liste"></div>
       <p class="fav-aciklama">Her kartta bir çift: solda yükseliş (long), sağda düşüş (short) ETF'i. <b>Karar</b>, yükseliş ETF'inin dört zaman dilimindeki (1S, 4S, Gün, Hafta) yönü ve günlük AL/SAT motorundan çıkar: yön yukarıysa yükseliş ETF'i, aşağıysa düşüş ETF'i AL. Her dilimde bakılanlar: otomatik analiz (tepe-dip, trend, destek/direnç), 50'lik ortalama, MACD, RSI, para akışı, TD Sequential. Dilimin üstüne gelince ayrıntısı görünür. Günlük motor her ETF için ayrı (ETF'ler için optimize edilmiş ayar: RSI 50–70, stop 3 ATR en çok %20, hedef 3R). Kaldıraçlı ETF'ler günlük kaldıraçlıdır, uzun tutulunca değer kaybeder. ETF adına tıklayınca grafiği açılır. Yatırım tavsiyesi değildir.</p>
     </section>
     <section id="piyasaSayfa" class="sinyal-sayfa piyasa-sayfa" hidden>
@@ -276,6 +282,7 @@
       <button data-bolum="sinyal"><svg viewBox="0 0 20 20"><path d="M11 2L4 11h5l-1 7 7-9h-5z" class="c"/></svg>Sinyaller</button>
       <button data-bolum="oneri"><svg viewBox="0 0 20 20"><circle cx="10" cy="10" r="7.5" class="c"/><circle cx="10" cy="10" r="4" class="c"/><circle cx="10" cy="10" r="1" class="c"/></svg>AL/SAT</button>
       <button data-bolum="etf"><svg viewBox="0 0 20 20"><path d="M4 16V9M8 16V5M12 16v-5M16 16V3" class="c"/></svg>ETF</button>
+      <button data-bolum="strateji"><svg viewBox="0 0 20 20"><path d="M4 15l3-6 3 3 3-7 3 4" class="c"/><circle cx="4" cy="15" r="1.2" class="c"/></svg>Strateji</button>
       <button data-bolum="piyasa"><svg viewBox="0 0 20 20"><circle cx="10" cy="10" r="7.5" class="c"/><path d="M2.5 10h15M10 2.5c2.5 2.6 2.5 12.4 0 15M10 2.5c-2.5 2.6-2.5 12.4 0 15" class="c"/></svg>Piyasalar</button>
       <button data-bolum="kodlar"><svg viewBox="0 0 20 20"><path d="M7 5L2 10l5 5M13 5l5 5-5 5" class="c"/></svg>Kodlar</button>
     </nav>
@@ -497,8 +504,24 @@
   </dialog>
   <div id="alarmKutulari" class="alarm-kutulari"></div>
 
-  <dialog id="anahtarPencere">
-    <form method="dialog">
+  <!-- 5d · Ayarlar: Görünüm, Giriş ve kişiler, Veri anahtarları, Yedek (eski "Anahtar" penceresinin bütün içeriği) -->
+  <dialog id="anahtarPencere" class="ayar-pencere">
+    <form method="dialog" class="ayar-form">
+      <nav class="ayar-yan" aria-label="Ayar bölümleri"><h2>Ayarlar</h2>
+        <button type="button" data-ayar-bolum="gorunum" class="on">Görünüm</button>
+        <button type="button" data-ayar-bolum="giris">Giriş ve kişiler</button>
+        <button type="button" data-ayar-bolum="veri">Veri anahtarları</button>
+        <button type="button" data-ayar-bolum="yedek">Yedek</button>
+      </nav>
+      <div class="ayar-ic">
+      <section data-ayar="gorunum">
+        <h3>Tema</h3>
+        <p class="ayar-acik">Seçim bu tarayıcıda saklanır; grafik, tablolar ve TradingView kutuları birlikte değişir.</p>
+        <div class="ayar-temalar" id="temaSecim"><label class="ayar-tema"><input type="radio" name="tema" value="koyu" /><div class="ayar-ornek" data-tema="koyu"><div class="ayar-ust2"><i class="on"></i><i></i><i></i></div><svg viewBox="0 0 200 46" preserveAspectRatio="none" aria-hidden="true"><line x1="10" x2="10" y1="18" y2="40" stroke="var(--asagi)" stroke-width="1.2"/><rect x="6" y="24" width="8" height="10" fill="var(--asagi)" rx="1"/><line x1="24" x2="24" y1="14" y2="38" stroke="var(--yukari)" stroke-width="1.2"/><rect x="20" y="20" width="8" height="12" fill="var(--yukari)" rx="1"/><line x1="38" x2="38" y1="8" y2="30" stroke="var(--yukari)" stroke-width="1.2"/><rect x="34" y="14" width="8" height="10" fill="var(--yukari)" rx="1"/><line x1="52" x2="52" y1="10" y2="31" stroke="var(--asagi)" stroke-width="1.2"/><rect x="48" y="16" width="8" height="9" fill="var(--asagi)" rx="1"/><line x1="66" x2="66" y1="4" y2="28" stroke="var(--yukari)" stroke-width="1.2"/><rect x="62" y="10" width="8" height="12" fill="var(--yukari)" rx="1"/><line x1="80" x2="80" y1="2" y2="22" stroke="var(--yukari)" stroke-width="1.2"/><rect x="76" y="8" width="8" height="8" fill="var(--yukari)" rx="1"/><line x1="94" x2="94" y1="6" y2="28" stroke="var(--asagi)" stroke-width="1.2"/><rect x="90" y="12" width="8" height="10" fill="var(--asagi)" rx="1"/><line x1="108" x2="108" y1="1" y2="22" stroke="var(--yukari)" stroke-width="1.2"/><rect x="104" y="6" width="8" height="10" fill="var(--yukari)" rx="1"/><line x1="122" x2="122" y1="1" y2="18" stroke="var(--yukari)" stroke-width="1.2"/><rect x="118" y="4" width="8" height="8" fill="var(--yukari)" rx="1"/><line x1="136" x2="136" y1="2" y2="23" stroke="var(--asagi)" stroke-width="1.2"/><rect x="132" y="8" width="8" height="9" fill="var(--asagi)" rx="1"/><line x1="150" x2="150" y1="1" y2="19" stroke="var(--yukari)" stroke-width="1.2"/><rect x="146" y="5" width="8" height="8" fill="var(--yukari)" rx="1"/><line x1="164" x2="164" y1="1" y2="15" stroke="var(--yukari)" stroke-width="1.2"/><rect x="160" y="3" width="8" height="6" fill="var(--yukari)" rx="1"/><line x1="178" x2="178" y1="1" y2="19" stroke="var(--asagi)" stroke-width="1.2"/><rect x="174" y="6" width="8" height="7" fill="var(--asagi)" rx="1"/><line x1="192" x2="192" y1="1" y2="16" stroke="var(--yukari)" stroke-width="1.2"/><rect x="188" y="2" width="8" height="8" fill="var(--yukari)" rx="1"/></svg><div class="ayar-sat"><b>TQQQ</b><span class="yukari">+3,11%</span></div><div class="ayar-sat"><b>SQQQ</b><span class="asagi">−3,34%</span></div></div><div class="ayar-ad"><i class="ayar-yuv"></i><b>Koyu</b><span>kömür grisi</span></div></label><label class="ayar-tema"><input type="radio" name="tema" value="acik" /><div class="ayar-ornek" data-tema="acik"><div class="ayar-ust2"><i class="on"></i><i></i><i></i></div><svg viewBox="0 0 200 46" preserveAspectRatio="none" aria-hidden="true"><line x1="10" x2="10" y1="18" y2="40" stroke="var(--asagi)" stroke-width="1.2"/><rect x="6" y="24" width="8" height="10" fill="var(--asagi)" rx="1"/><line x1="24" x2="24" y1="14" y2="38" stroke="var(--yukari)" stroke-width="1.2"/><rect x="20" y="20" width="8" height="12" fill="var(--yukari)" rx="1"/><line x1="38" x2="38" y1="8" y2="30" stroke="var(--yukari)" stroke-width="1.2"/><rect x="34" y="14" width="8" height="10" fill="var(--yukari)" rx="1"/><line x1="52" x2="52" y1="10" y2="31" stroke="var(--asagi)" stroke-width="1.2"/><rect x="48" y="16" width="8" height="9" fill="var(--asagi)" rx="1"/><line x1="66" x2="66" y1="4" y2="28" stroke="var(--yukari)" stroke-width="1.2"/><rect x="62" y="10" width="8" height="12" fill="var(--yukari)" rx="1"/><line x1="80" x2="80" y1="2" y2="22" stroke="var(--yukari)" stroke-width="1.2"/><rect x="76" y="8" width="8" height="8" fill="var(--yukari)" rx="1"/><line x1="94" x2="94" y1="6" y2="28" stroke="var(--asagi)" stroke-width="1.2"/><rect x="90" y="12" width="8" height="10" fill="var(--asagi)" rx="1"/><line x1="108" x2="108" y1="1" y2="22" stroke="var(--yukari)" stroke-width="1.2"/><rect x="104" y="6" width="8" height="10" fill="var(--yukari)" rx="1"/><line x1="122" x2="122" y1="1" y2="18" stroke="var(--yukari)" stroke-width="1.2"/><rect x="118" y="4" width="8" height="8" fill="var(--yukari)" rx="1"/><line x1="136" x2="136" y1="2" y2="23" stroke="var(--asagi)" stroke-width="1.2"/><rect x="132" y="8" width="8" height="9" fill="var(--asagi)" rx="1"/><line x1="150" x2="150" y1="1" y2="19" stroke="var(--yukari)" stroke-width="1.2"/><rect x="146" y="5" width="8" height="8" fill="var(--yukari)" rx="1"/><line x1="164" x2="164" y1="1" y2="15" stroke="var(--yukari)" stroke-width="1.2"/><rect x="160" y="3" width="8" height="6" fill="var(--yukari)" rx="1"/><line x1="178" x2="178" y1="1" y2="19" stroke="var(--asagi)" stroke-width="1.2"/><rect x="174" y="6" width="8" height="7" fill="var(--asagi)" rx="1"/><line x1="192" x2="192" y1="1" y2="16" stroke="var(--yukari)" stroke-width="1.2"/><rect x="188" y="2" width="8" height="8" fill="var(--yukari)" rx="1"/></svg><div class="ayar-sat"><b>TQQQ</b><span class="yukari">+3,11%</span></div><div class="ayar-sat"><b>SQQQ</b><span class="asagi">−3,34%</span></div></div><div class="ayar-ad"><i class="ayar-yuv"></i><b>Açık</b><span>beyaz</span></div></label><label class="ayar-tema"><input type="radio" name="tema" value="lacivert" /><div class="ayar-ornek" data-tema="lacivert"><div class="ayar-ust2"><i class="on"></i><i></i><i></i></div><svg viewBox="0 0 200 46" preserveAspectRatio="none" aria-hidden="true"><line x1="10" x2="10" y1="18" y2="40" stroke="var(--asagi)" stroke-width="1.2"/><rect x="6" y="24" width="8" height="10" fill="var(--asagi)" rx="1"/><line x1="24" x2="24" y1="14" y2="38" stroke="var(--yukari)" stroke-width="1.2"/><rect x="20" y="20" width="8" height="12" fill="var(--yukari)" rx="1"/><line x1="38" x2="38" y1="8" y2="30" stroke="var(--yukari)" stroke-width="1.2"/><rect x="34" y="14" width="8" height="10" fill="var(--yukari)" rx="1"/><line x1="52" x2="52" y1="10" y2="31" stroke="var(--asagi)" stroke-width="1.2"/><rect x="48" y="16" width="8" height="9" fill="var(--asagi)" rx="1"/><line x1="66" x2="66" y1="4" y2="28" stroke="var(--yukari)" stroke-width="1.2"/><rect x="62" y="10" width="8" height="12" fill="var(--yukari)" rx="1"/><line x1="80" x2="80" y1="2" y2="22" stroke="var(--yukari)" stroke-width="1.2"/><rect x="76" y="8" width="8" height="8" fill="var(--yukari)" rx="1"/><line x1="94" x2="94" y1="6" y2="28" stroke="var(--asagi)" stroke-width="1.2"/><rect x="90" y="12" width="8" height="10" fill="var(--asagi)" rx="1"/><line x1="108" x2="108" y1="1" y2="22" stroke="var(--yukari)" stroke-width="1.2"/><rect x="104" y="6" width="8" height="10" fill="var(--yukari)" rx="1"/><line x1="122" x2="122" y1="1" y2="18" stroke="var(--yukari)" stroke-width="1.2"/><rect x="118" y="4" width="8" height="8" fill="var(--yukari)" rx="1"/><line x1="136" x2="136" y1="2" y2="23" stroke="var(--asagi)" stroke-width="1.2"/><rect x="132" y="8" width="8" height="9" fill="var(--asagi)" rx="1"/><line x1="150" x2="150" y1="1" y2="19" stroke="var(--yukari)" stroke-width="1.2"/><rect x="146" y="5" width="8" height="8" fill="var(--yukari)" rx="1"/><line x1="164" x2="164" y1="1" y2="15" stroke="var(--yukari)" stroke-width="1.2"/><rect x="160" y="3" width="8" height="6" fill="var(--yukari)" rx="1"/><line x1="178" x2="178" y1="1" y2="19" stroke="var(--asagi)" stroke-width="1.2"/><rect x="174" y="6" width="8" height="7" fill="var(--asagi)" rx="1"/><line x1="192" x2="192" y1="1" y2="16" stroke="var(--yukari)" stroke-width="1.2"/><rect x="188" y="2" width="8" height="8" fill="var(--yukari)" rx="1"/></svg><div class="ayar-sat"><b>TQQQ</b><span class="yukari">+3,11%</span></div><div class="ayar-sat"><b>SQQQ</b><span class="asagi">−3,34%</span></div></div><div class="ayar-ad"><i class="ayar-yuv"></i><b>Lacivert</b><span>koyu mavi</span></div></label></div>
+        <h3>Renkler</h3>
+        <label class="ayar-satir"><div><b>Yumuşak indikatör renkleri</b><span>Kapalıysa indikatörler kodlardaki asıl renkleriyle çizilir.</span></div><input type="checkbox" id="yumusakAyar" class="ayar-anahtar" /></label>
+      </section>
+      <section data-ayar="giris" hidden>
       <div id="sifreAlan" hidden>
         <h2>Giriş</h2>
         <p><span id="girenAd"></span> <button type="button" id="cikisYap" class="ikincil kucuk">Çıkış yap</button></p>
@@ -510,24 +533,31 @@
           <div id="kisiYeni" class="kisi-yeni" hidden><b id="kisiYeniMetin"></b> <button type="button" id="kisiKopyala" class="ikincil kucuk">Adresi ve şifreyi kopyala</button></div>
         </div>
       </div>
+        <p id="girisYok" class="ayar-acik" hidden>Bu sürümde giriş şifresi yok (sunucu bağlı değil).</p>
+      </section>
+      <section data-ayar="veri" hidden>
       <h2>Twelve Data anahtarı <small class="soluk-yazi">(artık gerekmiyor)</small></h2>
-      <p>ABD hisse, ETF, endeks ve döviz verisi artık sunucudan anahtarsız geliyor. Bu anahtar yalnız sunucuya ulaşılamazsa yedek olarak kullanılır; boş bırakabilirsin.</p>
+      <p>ABD hisse, ETF, endeks ve döviz verisi artık sunucudan anahtarsız geliyor. Bu anahtar yalnız sunucuya ulaşılamazsa yedek olarak kullanılır; boş bırakabilirsin. Telegram alarmları açıksa sayfa kapalıyken de kontrol yapılabilsin diye sunucuya gönderilir (yalnız değişince).</p>
       <input id="anahtar" spellcheck="false" autocomplete="off" />
       <h2>📡 Canlı veri: Alpaca <small class="soluk-yazi">(ücretsiz aracı kurum, önerilen)</small></h2>
-      <p>ABD hisse ve ETF'lerinin (SOXL, TQQQ, SPXL… dahil) fiyatı <b>her işlemde, saniye saniye</b> gelir: açık grafik, radar ve izleme listesi. alpaca.markets'te ücretsiz hesap aç (para yatırmak gerekmez) → panelde <b>Paper Trading</b> → sağda <b>API Keys</b> → <b>Generate New Keys</b>. Çıkan iki değeri aşağıya yapıştır. Ücretsiz planda en çok 30 sembol ve aynı anda tek sekme canlı akar; boş bırakırsan fiyatlar 30 saniyede bir gelir. Anahtarlar yalnız bu tarayıcıda saklanır.</p>
+      <p>ABD hisse ve ETF'lerinin (SOXL, TQQQ, SPXL… dahil) fiyatı <b>her işlemde, saniye saniye</b> gelir: açık grafik, radar ve izleme listesi. alpaca.markets'te ücretsiz hesap aç (para yatırmak gerekmez) → panelde <b>Paper Trading</b> → sağda <b>API Keys</b> → <b>Generate New Keys</b>. Çıkan iki değeri aşağıya yapıştır. <b class="uyari-yazi">Yalnız Paper Trading (sanal hesap) anahtarı gir: gerçek para hesabının anahtarıyla alım satım da yapılabilir, onu buraya koyma.</b> Ücretsiz planda en çok 30 sembol ve aynı anda tek sekme canlı akar; boş bırakırsan fiyatlar 30 saniyede bir gelir. Anahtarlar yalnız bu tarayıcıda saklanır.</p>
       <input id="alpacaId" spellcheck="false" autocomplete="off" placeholder="API Key ID (PK… ile başlar)" />
       <input id="alpacaGizli" type="password" spellcheck="false" autocomplete="off" placeholder="Secret Key" style="margin-top:6px" />
       <p id="alpacaDurum" class="soluk-yazi"></p>
       <h2>Finnhub anahtarı <small class="soluk-yazi">(isteğe bağlı, Alpaca yoksa)</small></h2>
-      <p>Alpaca yerine Finnhub da kullanılabilir. finnhub.io'da ücretsiz hesap açınca panelde "API Key" olarak görünür. Anahtar yalnız bu bilgisayarda saklanır.</p>
+      <p>Alpaca yerine Finnhub da kullanılabilir. finnhub.io'da ücretsiz hesap açınca panelde "API Key" olarak görünür. Anahtar bu bilgisayarda saklanır; Telegram alarmları açıksa sunucuya da gönderilir (yalnız değişince).</p>
       <input id="finnhubAnahtar" spellcheck="false" autocomplete="off" />
       <p id="finnhubDurum" class="soluk-yazi"></p>
+      </section>
+      <section data-ayar="yedek" hidden>
       <h2>Yedek</h2>
-      <p>İzleme listen, alarmların, kodların, çizimlerin ve ayarların tek bir dosyaya kaydedilir; başka bir adreste ya da bilgisayarda "Geri yükle" ile aynen gelir. (Anahtarlar ve şifre de dosyaya girer: dosyayı kimseyle paylaşma.)</p>
+      <p>İzleme listen, alarmların, kodların, çizimlerin ve ayarların tek bir dosyaya kaydedilir; başka bir adreste ya da bilgisayarda "Geri yükle" ile aynen gelir. (Şifre, oturum, veri anahtarları ve Telegram bağlantısı dosyaya girmez; geri yüklerken kodlar ayrıca listelenip onay istenir.)</p>
       <div class="yedek-dugmeler"><button type="button" id="yedekAl" class="ikincil">⬇ Yedekle (dosya indir)</button><button type="button" id="yedekYukle" class="ikincil">⬆ Geri yükle</button><input type="file" id="yedekDosya" accept=".json,application/json" hidden /></div>
+      </section>
       <div class="editor-alt">
         <button value="iptal" class="ikincil">Vazgeç</button>
         <button value="kaydet" class="asil">Kaydet</button>
+      </div>
       </div>
     </form>
   </dialog>
