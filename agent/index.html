@@ -13,8 +13,8 @@
   <meta name="apple-mobile-web-app-title" content="Grafik" />
   <meta name="theme-color" content="#131722" />
   <script>document.documentElement.dataset.tema = localStorage.getItem(('%VITE_PAKET%' === '1' ? 'paket:' : '1' === '1' ? ('agent:'.startsWith('%') ? 'deneme:' : 'agent:') : '') + 'grafik.tema') || 'koyu';</script>
-  <script type="module" crossorigin src="./assets/index-gfAE4nrY.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-AwEtrHzc.css">
+  <script type="module" crossorigin src="./assets/index-q-7KjvH4.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-D2RKMt0r.css">
 </head>
 <body>
   <div id="girisEkrani" class="giris-ekrani" hidden>
@@ -229,6 +229,7 @@
         <div id="agentOzet" class="ag-ozet"></div>
         <div id="agentKartlar" class="ag-kartlar"></div>
         <div id="agentBekle"></div>
+        <details id="agentKarne" class="ag-gecmis ag-karne-alan"></details>
         <details class="ag-gecmis"><summary>Son Agent bildirimleri</summary><ul id="agentOlaylar"></ul></details>
         <details class="ag-nasil"><summary>Agent nasıl çalışır?</summary><p>Agent izleme listendeki her varlık için yedi kural ailesini (trend kesişimi, zirve/dip kırılımı, aşırılıktan dönüş, tepe-dip yapısı, sessiz kırılım, para akışı dönüşü, ani kırılım) farklı parametreler ve çıkışlarla (stop, kazanç/risk, en çok gün) dener. Geçmişin ilk %70'inde en iyi olan ayarı seçer, son %30'unda (hiç görmediği dönemde) sınar; sınamada artıda kalmayan kuralı kullanmaz. Karar her gün kapanmış mumlarla verilir, işlem ertesi açılışta varsayılır; komisyon %0,2 düşülür. Olasılık sınama dönemindeki kazanma oranıdır; işlem sayısı azsa güven "düşük" yazar. Projeksiyon son iki yılın günlük oynaklığından 400 olası yol çizer (%10 / orta / %90), yönü yalnız Agent'ın kararından alır. Gün içinde canlı fiyat sert kırılım yaparsa hemen uyarır. ABD borsası kapalıyken (pasif zaman) kurallarını günde bir yeniden seçer. Agent işlem yapmaz; yatırım tavsiyesi değildir, kararı sen verirsin.</p></details>
       </div>
