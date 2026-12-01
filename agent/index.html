@@ -13,8 +13,8 @@
   <meta name="apple-mobile-web-app-title" content="Grafik" />
   <meta name="theme-color" content="#131722" />
   <script>document.documentElement.dataset.tema = localStorage.getItem(('%VITE_PAKET%' === '1' ? 'paket:' : '1' === '1' ? ('agent:'.startsWith('%') ? 'deneme:' : 'agent:') : '') + 'grafik.tema') || 'koyu';</script>
-  <script type="module" crossorigin src="./assets/index-BSUtJ7af.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-FxufNZS8.css">
+  <script type="module" crossorigin src="./assets/index-WCv1nxPI.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-CxThLH_p.css">
 </head>
 <body>
   <div id="girisEkrani" class="giris-ekrani" hidden>
@@ -41,6 +41,7 @@
         <input id="sembol" class="sembol" value="AAPL" spellcheck="false" autocomplete="off" aria-label="Sembol ara" placeholder="Hisse, ETF, döviz, kripto" />
         <ul id="oneriler" class="oneriler" hidden></ul>
       </div>
+      <span id="ustFiyat" class="ust-fiyat" hidden title="Seçili sembolün son fiyatı ve günlük değişimi (canlı akış varsa her işlemde güncellenir)"><i id="ufNokta" class="ck-nokta"></i><b id="ufFiyat"></b><span id="ufDeg"></span></span>
       <button id="zilDugme" type="button" class="zil ust" title="Telegram bildirimi">🔕</button>
       <button id="favDugme" class="yildiz" aria-pressed="false" title="Favorilere ekle"><svg viewBox="0 0 20 20" width="18" height="18"><path d="M10 2.5l2.3 4.8 5.2.7-3.8 3.6.9 5.2L10 14.3l-4.6 2.5.9-5.2L2.5 8l5.2-.7z"/></svg></button>
       <button id="indDugme" class="ac-kapa" title="Hazır indikatör kütüphanesi">İndikatör</button>
@@ -198,6 +199,7 @@
       <div id="agentAlan" class="agent-alan">
         <div class="sg-ust ag-ust">
           <h2>🤖 Agent <small>yalnız izleme listen · kendi kurallarını seçer · karar verir, sana ne yapacağını söyler</small></h2>
+          <button id="yenilikDugme" class="ikincil" type="button" title="Geliştirme ajanlarının yaptığı iyileştirmeler ve ölçümler">📰 Yenilikler</button>
           <button id="agentTara" class="asil" title="Kurallarını hemen yeniden seç ve karar ver (normalde ABD borsası kapalıyken günde bir yapar)">Şimdi öğren ve karar ver</button>
         </div>
         <p id="agentDurum" class="soluk-yazi sg-durum"></p>
