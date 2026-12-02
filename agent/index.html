@@ -13,7 +13,7 @@
   <meta name="apple-mobile-web-app-title" content="Grafik" />
   <meta name="theme-color" content="#131722" />
   <script>document.documentElement.dataset.tema = localStorage.getItem(('%VITE_PAKET%' === '1' ? 'paket:' : '1' === '1' ? ('agent:'.startsWith('%') ? 'deneme:' : 'agent:') : '') + 'grafik.tema') || 'koyu';</script>
-  <script type="module" crossorigin src="./assets/index-CpjLbDDC.js"></script>
+  <script type="module" crossorigin src="./assets/index-C4ajMnn7.js"></script>
   <link rel="stylesheet" crossorigin href="./assets/index-Dvwa2GZW.css">
 </head>
 <body>
@@ -207,6 +207,7 @@
         <div id="agentKartlar" class="ag-kartlar"></div>
         <div id="agentBekle"></div>
         <details id="agentKarne" class="ag-gecmis ag-karne-alan"></details>
+        <details id="smcAlan" class="ag-gecmis" open><summary id="smcBaslik">🔵🟠 SMC sinyalleri</summary><p class="soluk-yazi">İzleme listesindeki semboller 30dk (yalnız kripto), 1S, 4S, Gün ve Hafta dilimlerinde, her mum kapanışından sonra taranır. SMC + Elliott indikatörünün mavi (dibin altına sarkıp üstünde kapanış) ve turuncu (tepenin üstüne çıkıp altında kapanış) işaretlerinden yalnız Agent süzgecini geçenler (ana trend ve para akışı aynı yönde) burada listelenir ve anında bildirilir. Ölçümde bütün işaretlerin çoğu sahte çıktı; süzülenler hiçbir dilimde eksiye düşmedi, 4 saatlikte işlem başına +0,53R. Yatırım tavsiyesi değildir. <label><input type="checkbox" id="smcTaramaAcik"> Taramayı çalıştır</label></p><ul id="smcListe"></ul></details>
         <details class="ag-gecmis"><summary>Son Agent bildirimleri</summary><ul id="agentOlaylar"></ul></details>
         <details class="ag-nasil"><summary>Agent nasıl çalışır?</summary><p>Agent izleme listendeki her varlık için yedi kural ailesini (trend kesişimi, zirve/dip kırılımı, aşırılıktan dönüş, tepe-dip yapısı, sessiz kırılım, para akışı dönüşü, ani kırılım) farklı parametreler ve çıkışlarla (stop, kazanç/risk, en çok gün) dener. Geçmişin ilk %70'inde en iyi olan ayarı seçer, son %30'unda (hiç görmediği dönemde) sınar; sınamada artıda kalmayan kuralı kullanmaz. Karar her gün kapanmış mumlarla verilir, işlem ertesi açılışta varsayılır; komisyon %0,2 düşülür. Olasılık sınama dönemindeki kazanma oranıdır; işlem sayısı azsa güven "düşük" yazar. Projeksiyon son iki yılın günlük oynaklığından 400 olası yol çizer (%10 / orta / %90), yönü yalnız Agent'ın kararından alır. Gün içinde canlı fiyat sert kırılım yaparsa hemen uyarır. ABD borsası kapalıyken (pasif zaman) kurallarını günde bir yeniden seçer. Agent işlem yapmaz; yatırım tavsiyesi değildir, kararı sen verirsin.</p></details>
       </div>
