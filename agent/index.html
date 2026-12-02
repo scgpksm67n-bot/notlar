@@ -13,8 +13,8 @@
   <meta name="apple-mobile-web-app-title" content="Grafik" />
   <meta name="theme-color" content="#131722" />
   <script>document.documentElement.dataset.tema = localStorage.getItem(('%VITE_PAKET%' === '1' ? 'paket:' : '1' === '1' ? ('agent:'.startsWith('%') ? 'deneme:' : 'agent:') : '') + 'grafik.tema') || 'koyu';</script>
-  <script type="module" crossorigin src="./assets/index-DVjdCg7F.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-Dvwa2GZW.css">
+  <script type="module" crossorigin src="./assets/index-DZsZoSnU.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-BQAtUgwr.css">
 </head>
 <body>
   <div id="girisEkrani" class="giris-ekrani" hidden>
@@ -530,6 +530,13 @@
     <div id="alarmHata" class="fav-uyari" hidden></div>
     <h3>Kurulu alarmlar</h3>
     <ul id="alarmListe" class="alarm-liste"></ul>
+    <div id="pbBolum" class="pb-bolum">
+      <h3>📲 Telefon / bilgisayar bildirimi <small class="soluk-yazi">(Telegram gerekmez)</small></h3>
+      <p class="fav-aciklama">Uygulama kapalıyken de uyarılar bu cihaza bildirim olarak gelir. Her cihazda (telefon, bilgisayar) bir kez aç. iPhone'da önce Safari'de Paylaş → <b>Ana Ekrana Ekle</b> yap ve uygulamayı ana ekrandaki simgeden aç. Alarmlarının yanındaki <b>📱 Telefona</b> düğmesi hangilerinin gönderileceğini seçer.</p>
+      <div class="pb-dugmeler"><button type="button" id="pbAc" class="asil">🔔 Bu cihazda bildirimleri aç</button><button type="button" id="pbDene" class="ikincil kucuk" hidden>Deneme gönder</button><button type="button" id="pbKapat" class="ikincil kucuk" hidden>Bu cihazda kapat</button></div>
+      <div id="pbTurler" class="pb-turler"></div>
+      <p id="pbDurum" class="soluk-yazi"></p>
+    </div>
     <details class="tg-bolum">
       <summary>📱 Telegram: uygulama kapalıyken de haber al</summary>
       <div id="tgKur">
