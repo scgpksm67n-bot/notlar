@@ -16,8 +16,8 @@
   <meta name="apple-mobile-web-app-title" content="Grafik" />
   <meta name="theme-color" content="#131722" />
   <script>document.documentElement.dataset.tema = localStorage.getItem(('%VITE_PAKET%' === '1' ? 'paket:' : '%VITE_DENEME%' === '1' ? ('%VITE_DENEME_ONEK%'.startsWith('%') ? 'deneme:' : '%VITE_DENEME_ONEK%') : '') + 'grafik.tema') || 'koyu';</script>
-  <script type="module" crossorigin src="./assets/index-BmbFpKZc.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-DuTrzRku.css">
+  <script type="module" crossorigin src="./assets/index-otIP0mRR.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-D9hTORHt.css">
 </head>
 <body>
   <div id="girisEkrani" class="giris-ekrani" hidden>
@@ -417,6 +417,19 @@
     <p id="portNot" class="soluk-yazi"></p>
     <div class="port-olay-bas"><h3>Emir bildirimleri</h3><button id="portYenile" class="ikincil kucuk" type="button">Şimdi yeniden hesapla</button></div>
     <ul id="portOlaylar" class="port-olaylar"></ul>
+    <h3>📒 İşlem karnem</h3>
+    <div id="karneOzet" class="karne-ozet"></div>
+    <details class="karne-liste"><summary>Kapanan işlemler</summary><div id="karneListe"></div></details>
+    <h3>📐 Risk ayarı</h3>
+    <form id="riskForm" class="alarm-form risk-form">
+      <label>Bir işlemde en çok
+        <select id="riskTur"><option value="tutar">şu kadar kaybetmeye razıyım</option><option value="yuzde">sermayemin yüzdesi kadar</option></select></label>
+      <label><span id="riskDegerAd">Tutar</span> <input id="riskDeger" inputmode="decimal" autocomplete="off" placeholder="ör. 1000" /></label>
+      <label id="riskSermayeEt" hidden>Sermaye <input id="riskSermaye" inputmode="decimal" autocomplete="off" placeholder="ör. 100000" /></label>
+      <label>Para <select id="riskPara"><option value="TRY">TL</option><option value="USD">Dolar</option></select></label>
+      <button class="asil">Kaydet</button>
+    </form>
+    <p id="riskNot" class="soluk-yazi"></p>
     <h3>Varlık ekle</h3>
     <form id="portForm" class="alarm-form">
       <label>Sembol <input id="portSembol" spellcheck="false" autocomplete="off" placeholder="BTCUSDT, AAPL, USD/TRY" /></label>
@@ -425,7 +438,7 @@
       <button class="asil">Ekle</button>
     </form>
     <div id="portHata" class="fav-uyari" hidden></div>
-    <p class="fav-aciklama">Aynı varlığı yeniden eklersen ortalama maliyet hesaplanır. Fiyatlar kriptoda canlı, ABD hissede Finnhub anahtarıyla canlı (yoksa birkaç dakikada bir). Toplamlar TL ve dolar olarak gösterilir; kur Binance USDT/TRY. Emtia ve endeksler eklenemez. Kayıtlar yalnız bu cihazda durur.<br>Her varlık bir alış emri gibi izlenir: stop ve hedef günlük mumlarda formasyona (geçersiz seviyesi / hedef) ve tepe-dip yapısına (son dip, kırılım hedefi) göre konur, stop hiç aşağı çekilmez. Yapı sürdükçe stop yükselir, hedef görülünce kâra çekilir; yapı aşağı döner ya da formasyon bozulursa "ÇIK" uyarısı gelir. Stop ve hedef fiyat alarmı olarak da kurulur (Telegram bağlıysa sayfa kapalıyken de). Durum üzerine gelince gerekçe görünür. Yatırım tavsiyesi değildir.</p>
+    <p class="fav-aciklama">Aynı varlığı yeniden eklersen ortalama maliyet hesaplanır. Fiyatlar kriptoda canlı, ABD hissede Finnhub anahtarıyla canlı (yoksa birkaç dakikada bir). Toplamlar TL ve dolar olarak gösterilir; kur Binance USDT/TRY. Emtia ve endeksler eklenemez. Kayıtlar yalnız bu cihazda durur.<br>Her varlık bir alış emri gibi izlenir: stop ve hedef günlük mumlarda formasyona (geçersiz seviyesi / hedef) ve tepe-dip yapısına (son dip, kırılım hedefi) göre konur, stop hiç aşağı çekilmez. Yapı sürdükçe stop yükselir, hedef görülünce kâra çekilir; yapı aşağı döner ya da formasyon bozulursa "ÇIK" uyarısı gelir. Stop ve hedef fiyat alarmı olarak da kurulur (Telegram bağlıysa sayfa kapalıyken de). Durum üzerine gelince gerekçe görünür. Yatırım tavsiyesi değildir.<br>Karne: eklediğin her alış o anki Agent kararıyla kaydedilir; sattığında satırdaki "Sattım" düğmesine bas. × ile çıkarılan varlık karneye girmez. Risk ayarını yaparsan Agent "AL" dediğinde analiz kutusunda kaç adet alacağın yazar (adet = razı olduğun kayıp ÷ giriş ile stop arasındaki fark).</p>
   </dialog>
 
   <dialog id="stPencere" class="st-pencere">
