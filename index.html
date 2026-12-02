@@ -13,7 +13,7 @@
   <meta name="apple-mobile-web-app-title" content="Grafik" />
   <meta name="theme-color" content="#131722" />
   <script>document.documentElement.dataset.tema = localStorage.getItem(('%VITE_PAKET%' === '1' ? 'paket:' : '%VITE_DENEME%' === '1' ? ('%VITE_DENEME_ONEK%'.startsWith('%') ? 'deneme:' : '%VITE_DENEME_ONEK%') : '') + 'grafik.tema') || 'koyu';</script>
-  <script type="module" crossorigin src="./assets/index-f_0JMT-s.js"></script>
+  <script type="module" crossorigin src="./assets/index-C75bQRIf.js"></script>
   <link rel="stylesheet" crossorigin href="./assets/index-Dvwa2GZW.css">
 </head>
 <body>
@@ -290,7 +290,7 @@
       </div>
       <!-- Seçili sembolün ayrıntısı: ad, borsa, tür, büyük fiyat, değişim, piyasa durumu -->
       <section id="sembolAyrinti" class="bolum sembol-ayrinti" hidden></section>
-      <div class="kunye">Grafik altyapısı: <a href="https://www.tradingview.com/lightweight-charts/" target="_blank" rel="noopener">TradingView Lightweight Charts™</a> · Veri: Yahoo Finance, Binance, Alpaca (IEX), Finnhub, Twelve Data</div>
+      <div class="kunye">Grafik altyapısı: <a href="https://www.tradingview.com/lightweight-charts/" target="_blank" rel="noopener">TradingView Lightweight Charts™</a> · Veri: Yahoo Finance, Binance, Webull, Alpaca (IEX), Finnhub, Twelve Data</div>
     </aside>
     <!-- Masaüstü: sağdaki simge şeridi (sayfalar ve paneller) ve grafiğin altındaki zaman aralığı çubuğu -->
     <nav id="sagSerit" class="sag-serit" aria-label="Sayfalar">
@@ -575,6 +575,13 @@
       <h2>Twelve Data anahtarı <small class="soluk-yazi">(artık gerekmiyor)</small></h2>
       <p>ABD hisse, ETF, endeks ve döviz verisi artık sunucudan anahtarsız geliyor. Bu anahtar yalnız sunucuya ulaşılamazsa yedek olarak kullanılır; boş bırakabilirsin.</p>
       <input id="anahtar" spellcheck="false" autocomplete="off" />
+      <div id="webullAlan">
+      <h2>📡 Canlı veri: Webull <small class="soluk-yazi">(önce bu kullanılır)</small></h2>
+      <p>ABD hisse ve ETF fiyatları Webull'dan canlı gelir. Gerekenler: Webull hesabı, onaylanmış OpenAPI anahtarı (webull.com → Developer Console → API Keys) ve OpenAPI canlı fiyat aboneliği (Nasdaq Basic; telefondaki uygulama aboneliğinden ayrıdır). <b>App Secret sunucuda şifreli saklanır</b>, bu tarayıcıya geri gelmez. Hesabında iki adımlı onay açıksa ilk bağlantıda telefonundaki Webull uygulamasına bildirim gelir: Menü → Mesajlar → OpenAPI Bildirimleri → <b>Authorize</b>. Webull'u kaldırmak için App Key kutusunu boşaltıp kaydet.</p>
+      <input id="webullAnahtar" spellcheck="false" autocomplete="off" placeholder="App Key" />
+      <input id="webullGizli" type="password" spellcheck="false" autocomplete="new-password" placeholder="App Secret" style="margin-top:6px" />
+      <p id="webullDurum" class="soluk-yazi"></p>
+      </div>
       <h2>📡 Canlı veri: Alpaca <small class="soluk-yazi">(ücretsiz aracı kurum, önerilen)</small></h2>
       <p>ABD hisse ve ETF'lerinin (SOXL, TQQQ, SPXL… dahil) fiyatı <b>her işlemde, saniye saniye</b> gelir: açık grafik, radar ve izleme listesi. alpaca.markets'te ücretsiz hesap aç (para yatırmak gerekmez) → panelde <b>Paper Trading</b> → sağda <b>API Keys</b> → <b>Generate New Keys</b>. Çıkan iki değeri aşağıya yapıştır. Ücretsiz planda en çok 30 sembol ve aynı anda tek sekme canlı akar; boş bırakırsan fiyatlar 30 saniyede bir gelir. Anahtarlar yalnız bu tarayıcıda saklanır.</p>
       <input id="alpacaId" spellcheck="false" autocomplete="off" placeholder="API Key ID (PK… ile başlar)" />
