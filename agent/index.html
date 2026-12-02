@@ -2,6 +2,9 @@
 <html lang="tr">
 <head>
   <meta charset="utf-8" />
+  <!-- G3: betik ve bağlantı kaynakları sınırlı. 'unsafe-eval' Pine motoru (PineTS) için gerekli; TradingView betiği hiç
+       çalıştırılmaz, kutucuklar kendi adresinden çerçeve (tvKutu.js). Yeni bir veri kaynağı eklenirse connect-src'ye de eklenmeli. -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; font-src 'self' data:; connect-src 'self' https://*.supabase.co https://api.twelvedata.com https://data-api.binance.vision wss://data-stream.binance.vision https://fapi.binance.com wss://fstream.binance.com wss://ws.finnhub.io wss://stream.data.alpaca.markets wss://streamer.finance.yahoo.com wss://data-api.webull.com:8883 https://api.telegram.org ws://localhost:*; frame-src https://*.tradingview.com https://*.tradingview-widget.com; worker-src 'self' blob:; object-src 'none'; base-uri 'self'" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <title>Grafik</title>
   <!-- Telefonda ana ekrana eklenince uygulama gibi tam ekran açılsın -->
@@ -13,7 +16,7 @@
   <meta name="apple-mobile-web-app-title" content="Grafik" />
   <meta name="theme-color" content="#131722" />
   <script>document.documentElement.dataset.tema = localStorage.getItem(('%VITE_PAKET%' === '1' ? 'paket:' : '1' === '1' ? ('agent:'.startsWith('%') ? 'deneme:' : 'agent:') : '') + 'grafik.tema') || 'koyu';</script>
-  <script type="module" crossorigin src="./assets/index-DZsZoSnU.js"></script>
+  <script type="module" crossorigin src="./assets/index-C2IeI0fU.js"></script>
   <link rel="stylesheet" crossorigin href="./assets/index-BQAtUgwr.css">
 </head>
 <body>
@@ -580,7 +583,7 @@
         </div>
       </div>
       <h2>Twelve Data anahtarı <small class="soluk-yazi">(artık gerekmiyor)</small></h2>
-      <p>ABD hisse, ETF, endeks ve döviz verisi artık sunucudan anahtarsız geliyor. Bu anahtar yalnız sunucuya ulaşılamazsa yedek olarak kullanılır; boş bırakabilirsin.</p>
+      <p>ABD hisse, ETF, endeks ve döviz verisi artık sunucudan anahtarsız geliyor. Bu anahtar yalnız sunucuya ulaşılamazsa yedek olarak kullanılır; boş bırakabilirsin. Telegram alarmları açıksa sayfa kapalıyken de kontrol yapılabilsin diye sunucuya gönderilir (yalnız değişince).</p>
       <input id="anahtar" spellcheck="false" autocomplete="off" />
       <div id="webullAlan">
       <h2>📡 Canlı veri: Webull <small class="soluk-yazi">(önce bu kullanılır)</small></h2>
@@ -590,16 +593,16 @@
       <p id="webullDurum" class="soluk-yazi"></p>
       </div>
       <h2>📡 Canlı veri: Alpaca <small class="soluk-yazi">(ücretsiz aracı kurum, önerilen)</small></h2>
-      <p>ABD hisse ve ETF'lerinin (SOXL, TQQQ, SPXL… dahil) fiyatı <b>her işlemde, saniye saniye</b> gelir: açık grafik, radar ve izleme listesi. alpaca.markets'te ücretsiz hesap aç (para yatırmak gerekmez) → panelde <b>Paper Trading</b> → sağda <b>API Keys</b> → <b>Generate New Keys</b>. Çıkan iki değeri aşağıya yapıştır. Ücretsiz planda en çok 30 sembol ve aynı anda tek sekme canlı akar; boş bırakırsan fiyatlar 30 saniyede bir gelir. Anahtarlar yalnız bu tarayıcıda saklanır.</p>
+      <p>ABD hisse ve ETF'lerinin (SOXL, TQQQ, SPXL… dahil) fiyatı <b>her işlemde, saniye saniye</b> gelir: açık grafik, radar ve izleme listesi. alpaca.markets'te ücretsiz hesap aç (para yatırmak gerekmez) → panelde <b>Paper Trading</b> → sağda <b>API Keys</b> → <b>Generate New Keys</b>. Çıkan iki değeri aşağıya yapıştır. <b class="uyari-yazi">Yalnız Paper Trading (sanal hesap) anahtarı gir: gerçek para hesabının anahtarıyla alım satım da yapılabilir, onu buraya koyma.</b> Ücretsiz planda en çok 30 sembol ve aynı anda tek sekme canlı akar; boş bırakırsan fiyatlar 30 saniyede bir gelir. Anahtarlar yalnız bu tarayıcıda saklanır.</p>
       <input id="alpacaId" spellcheck="false" autocomplete="off" placeholder="API Key ID (PK… ile başlar)" />
       <input id="alpacaGizli" type="password" spellcheck="false" autocomplete="off" placeholder="Secret Key" style="margin-top:6px" />
       <p id="alpacaDurum" class="soluk-yazi"></p>
       <h2>Finnhub anahtarı <small class="soluk-yazi">(isteğe bağlı, Alpaca yoksa)</small></h2>
-      <p>Alpaca yerine Finnhub da kullanılabilir. finnhub.io'da ücretsiz hesap açınca panelde "API Key" olarak görünür. Anahtar yalnız bu bilgisayarda saklanır.</p>
+      <p>Alpaca yerine Finnhub da kullanılabilir. finnhub.io'da ücretsiz hesap açınca panelde "API Key" olarak görünür. Anahtar bu bilgisayarda saklanır; Telegram alarmları açıksa sunucuya da gönderilir (yalnız değişince).</p>
       <input id="finnhubAnahtar" spellcheck="false" autocomplete="off" />
       <p id="finnhubDurum" class="soluk-yazi"></p>
       <h2>Yedek</h2>
-      <p>İzleme listen, alarmların, kodların, çizimlerin ve ayarların tek bir dosyaya kaydedilir; başka bir adreste ya da bilgisayarda "Geri yükle" ile aynen gelir. (Anahtarlar ve şifre de dosyaya girer: dosyayı kimseyle paylaşma.)</p>
+      <p>İzleme listen, alarmların, kodların, çizimlerin ve ayarların tek bir dosyaya kaydedilir; başka bir adreste ya da bilgisayarda "Geri yükle" ile aynen gelir. (Şifre, oturum, veri anahtarları ve Telegram bağlantısı dosyaya girmez; geri yüklerken kodlar ayrıca listelenip onay istenir.)</p>
       <div class="yedek-dugmeler"><button type="button" id="yedekAl" class="ikincil">⬇ Yedekle (dosya indir)</button><button type="button" id="yedekYukle" class="ikincil">⬆ Geri yükle</button><input type="file" id="yedekDosya" accept=".json,application/json" hidden /></div>
       <div class="editor-alt">
         <button value="iptal" class="ikincil">Vazgeç</button>
