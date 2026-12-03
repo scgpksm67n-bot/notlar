@@ -16,8 +16,8 @@
   <meta name="apple-mobile-web-app-title" content="Grafik" />
   <meta name="theme-color" content="#131722" />
   <script>document.documentElement.dataset.tema = localStorage.getItem(('1' === '1' ? 'paket:' : '%VITE_DENEME%' === '1' ? ('%VITE_DENEME_ONEK%'.startsWith('%') ? 'deneme:' : '%VITE_DENEME_ONEK%') : '') + 'grafik.tema') || 'koyu';</script>
-  <script type="module" crossorigin src="./assets/index-BQlcRxhQ.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-D9hTORHt.css">
+  <script type="module" crossorigin src="./assets/index-CPxi1J3e.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-BZe8vptq.css">
 </head>
 <body>
   <div id="girisEkrani" class="giris-ekrani" hidden>
@@ -35,6 +35,7 @@
       <div class="sayfa-sekme" role="tablist" aria-label="Sayfa">
         <button data-sayfa="grafik" class="secili" title="Grafik">Grafik</button>
         <button data-sayfa="sinyal" hidden title="Sinyaller: al/sat şartı oluşan varlıklar">Sinyal <b id="sinyalRozet" class="rozet" hidden></b></button>
+        <button data-sayfa="sistem" title="Sistemim: çekirdek (S&amp;P 500 al-tut) + uydu (Zirve Sörfü, 20 ETF). Ölçülmüş, tek yol" aria-label="Sistemim"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></svg></button>
         <button data-sayfa="oneri" title="Büyük şirketler ve kriptolar için AL / AL TUT / BEKLE / SAT">AL/SAT</button>
         <button data-sayfa="etf" title="ABD'de işlem gören, en çok 3 kat kaldıraçlı yükseliş / düşüş ETF çiftleri">ETF</button>
         <button data-sayfa="strateji" class="agent-sekme" title="Agent: izleme listesi kararları, canlı karne ve stratejiler"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="5" cy="6" r="2"/><circle cx="5" cy="18" r="2"/><circle cx="19" cy="12" r="2"/><path d="M7 6h4l4 6M7 18h4l4-6M10 9l1 1M10 15l1-1"/></svg>Agent</button>
@@ -198,6 +199,26 @@
         </aside>
       </div>
     </section>
+    <section id="sistemSayfa" class="sinyal-sayfa sistem-sayfa" hidden>
+      <div class="sg-ust">
+        <h2>🧭 Sistemim <small>çekirdek + uydu · günlük kapanış</small></h2>
+        <label>Çekirdek payı <select id="ssOran" aria-label="Çekirdek payı"><option value="0.3">%30 (düşüş en az)</option><option value="0.5">%50</option><option value="0.7">%70 (getiri S&amp;P'ye en yakın)</option></select></label>
+        <button id="ssYenile" class="ikincil kucuk" type="button">Şimdi yeniden hesapla</button>
+      </div>
+      <div id="ssIcerik"></div>
+      <h3>Kurallar</h3>
+      <ul class="ss-kurallar">
+        <li><b>Çekirdek:</b> S&amp;P 500 fonu (SPY) al ve tut.</li>
+        <li><b>Uydu:</b> 20 geniş ETF'te (S&amp;P, Nasdaq, Russell, Dow, gelişmiş/gelişen ülkeler, uzun/orta tahvil, altın, gümüş, 9 sektör, gayrimenkul) en çok 5 pozisyon, eşit pay.</li>
+        <li><b>Giriş:</b> kapanış son 6 ayın (126 gün) en yükseğini aşar ve 3 ay öncesinden yüksekse ertesi açılışta al.</li>
+        <li><b>Çıkış:</b> kapanış son 100 günün en düşüğünün altına inerse ertesi açılışta sat. Stop yok, hedef yok: kazanan koşar.</li>
+        <li>Kaldıraçlı fon yok. Kısa vadeli sinyaller (TD, formasyon, tepe-dip) bu sistemde kullanılmaz.</li>
+        <li>Önce 3–6 ay işlem karnesinde sanal izle; canlı sonuç sınamadaki en kötü dönemden de kötüye giderse dur.</li>
+      </ul>
+      <h3>Ölçüm</h3>
+      <div id="ssOlcum"></div>
+      <p class="fav-aciklama">Portföy laboratuvarında ölçüldü: 100.000 sermaye, komisyon %0,1 + kayma %0,05 her yönde, sinyal kapanışta, işlem ertesi açılışta, temettüler dahil. Uydu ayarları yalnız 2008–2016 verisiyle seçildi, 2017 sonrası hiç bakılmadan sınandı. Geçmiş sonuç geleceği garanti etmez; yatırım tavsiyesi değildir. Hangi fonu ne oranda tutacağın senin kararın.</p>
+    </section>
     <section id="stratejiSayfa" class="sinyal-sayfa strateji-sayfa" hidden>
       <div id="agentAlan" class="agent-alan">
         <div class="sg-ust ag-ust">
@@ -305,6 +326,7 @@
       <button id="panelDugme" type="button" title="İzleme listesini gizle / göster"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
       <span class="serit-ayrac"></span>
       <button data-sayfa="sinyal" hidden title="Sinyaller"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M13 3L5 13h6l-1 8 8-10h-6z"/></svg><b id="sinyalRozet2" class="rozet" hidden></b></button>
+      <button data-sayfa="sistem" title="Sistemim"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></svg></button>
       <button data-sayfa="oneri" title="AL / SAT"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r="1"/></svg></button>
       <button data-sayfa="etf" title="ETF çiftleri"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19v-8M10 19V6M15 19v-5M20 19V4"/></svg></button>
       <button data-sayfa="strateji" title="Strateji ve Agent"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="8" width="14" height="11" rx="3"/><path d="M12 4v4M9 13h.01M15 13h.01M9.5 16h5"/></svg></button>
