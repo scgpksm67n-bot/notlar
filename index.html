@@ -16,8 +16,8 @@
   <meta name="apple-mobile-web-app-title" content="Grafik" />
   <meta name="theme-color" content="#131722" />
   <script>document.documentElement.dataset.tema = localStorage.getItem(('%VITE_PAKET%' === '1' ? 'paket:' : '%VITE_DENEME%' === '1' ? ('%VITE_DENEME_ONEK%'.startsWith('%') ? 'deneme:' : '%VITE_DENEME_ONEK%') : '') + 'grafik.tema') || 'koyu';</script>
-  <script type="module" crossorigin src="./assets/index-fksGuWv-.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-DPtWH5lO.css">
+  <script type="module" crossorigin src="./assets/index-B13tO-xV.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-5SYASoPI.css">
 </head>
 <body>
   <div id="girisEkrani" class="giris-ekrani" hidden>
@@ -345,7 +345,8 @@
         <button data-donem="T" title="Bütün geçmiş (haftalık)">Tümü</button>
       </div>
       <button id="logDugme" class="log-dugme" aria-pressed="true" title="Logaritmik fiyat ölçeği: aynı yüzde değişim grafikte aynı boyda görünür (TradingView'daki 'log' gibi)">log</button>
-      <span id="altSaat" class="alt-saat" title="Bilgisayarın saati"></span>
+      <button type="button" id="altSaat" class="alt-saat" title="Grafiğin saat dilimi: tıklayıp değiştir (eksen ve imleç bu saate göre)"></button>
+      <div id="saatMenu" class="tur-menu" hidden></div>
     </div>
     <!-- Yalnız telefonda görünür: grafik ile listeler arasında geçiş -->
     <nav class="alt-menu" aria-label="Bölümler">
