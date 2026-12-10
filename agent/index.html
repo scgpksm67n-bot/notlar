@@ -4,7 +4,7 @@
   <meta charset="utf-8" />
   <!-- G3: betik ve bağlantı kaynakları sınırlı. 'unsafe-eval' Pine motoru (PineTS) için gerekli; TradingView betiği hiç
        çalıştırılmaz, kutucuklar kendi adresinden çerçeve (tvKutu.js). Yeni bir veri kaynağı eklenirse connect-src'ye de eklenmeli. -->
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; font-src 'self' data:; connect-src 'self' https://*.supabase.co https://api.twelvedata.com https://data-api.binance.vision wss://data-stream.binance.vision https://fapi.binance.com wss://fstream.binance.com wss://ws.finnhub.io wss://stream.data.alpaca.markets wss://streamer.finance.yahoo.com https://api.telegram.org ws://localhost:*; frame-src https://*.tradingview.com https://*.tradingview-widget.com; worker-src 'self' blob:; object-src 'none'; base-uri 'self'" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; font-src 'self' data:; connect-src 'self' https://*.supabase.co https://www.sec.gov https://data.sec.gov https://api.twelvedata.com https://data-api.binance.vision wss://data-stream.binance.vision https://fapi.binance.com wss://fstream.binance.com wss://ws.finnhub.io wss://stream.data.alpaca.markets wss://streamer.finance.yahoo.com https://api.telegram.org ws://localhost:*; frame-src https://*.tradingview.com https://*.tradingview-widget.com; worker-src 'self' blob:; object-src 'none'; base-uri 'self'" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <title>Grafik</title>
   <!-- Telefonda ana ekrana eklenince uygulama gibi tam ekran açılsın -->
@@ -16,8 +16,8 @@
   <meta name="apple-mobile-web-app-title" content="Grafik" />
   <meta name="theme-color" content="#131722" />
   <script>document.documentElement.dataset.tema = localStorage.getItem(('%VITE_PAKET%' === '1' ? 'paket:' : '1' === '1' ? ('agent:'.startsWith('%') ? 'deneme:' : 'agent:') : '') + 'grafik.tema') || 'koyu';</script>
-  <script type="module" crossorigin src="./assets/index-BmRhX6pT.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-D07jK0XF.css">
+  <script type="module" crossorigin src="./assets/index-Bsd1cZTX.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-CF6XjNiq.css">
 </head>
 <body>
   <div id="girisEkrani" class="giris-ekrani" hidden>
@@ -194,6 +194,11 @@
       </form>
       <div id="onCiftler" class="on-ciftler" hidden></div>
       <p id="onDurum" class="soluk-yazi sg-durum"></p>
+      <p class="on-temel-not soluk-yazi">Bilgi; geçmiş ölçümde üstünlük göstermedi (<a id="onTemelRaporAc" href="#onTemelRapor">rapor</a>).</p>
+      <dialog id="onTemelRapor" aria-label="Tarama ölçüm denetimi">
+        <form method="dialog"><button class="ikincil kucuk" autofocus>Kapat</button></form>
+        <pre></pre>
+      </dialog>
       <div class="sg-govde-alan">
         <div id="onListe" class="on-liste" role="region" aria-label="AL/SAT kararları" tabindex="0"></div>
         <aside class="sg-yan">
