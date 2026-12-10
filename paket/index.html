@@ -16,8 +16,8 @@
   <meta name="apple-mobile-web-app-title" content="Grafik" />
   <meta name="theme-color" content="#131722" />
   <script>document.documentElement.dataset.tema = localStorage.getItem(('1' === '1' ? 'paket:' : '%VITE_DENEME%' === '1' ? ('%VITE_DENEME_ONEK%'.startsWith('%') ? 'deneme:' : '%VITE_DENEME_ONEK%') : '') + 'grafik.tema') || 'koyu';</script>
-  <script type="module" crossorigin src="./assets/index-CCm3ZX5G.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-BRDEBqvp.css">
+  <script type="module" crossorigin src="./assets/index-B7Y5lSRB.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-D07jK0XF.css">
 </head>
 <body>
   <div id="girisEkrani" class="giris-ekrani" hidden>
@@ -26,6 +26,7 @@
       <h1>Grafik</h1>
       <p>Bu uygulama yalnız izin verilen kişiler içindir. Sana verilen şifreyi gir.</p>
       <input id="girisSifre" type="password" autocomplete="current-password" placeholder="Şifre" spellcheck="false" />
+      <label class="giris-hatirla" title="Kapalıysa oturum bu sekme kapanınca biter. Başkalarının da kullandığı bilgisayarda kapat."><input id="girisHatirla" type="checkbox" checked /> Bu cihazda oturumu açık tut</label>
       <button id="girisDugme" class="asil">Giriş</button>
       <p id="girisHata" class="giris-hata"></p>
     </form>
@@ -194,7 +195,7 @@
       <div id="onCiftler" class="on-ciftler" hidden></div>
       <p id="onDurum" class="soluk-yazi sg-durum"></p>
       <div class="sg-govde-alan">
-        <div id="onListe" class="on-liste"></div>
+        <div id="onListe" class="on-liste" role="region" aria-label="AL/SAT kararları" tabindex="0"></div>
         <aside class="sg-yan">
           <h3>Son değişiklikler</h3>
           <ul id="onOlaylar" class="sg-gecmis on-olaylar"></ul>
@@ -220,7 +221,7 @@
       </ul>
       <h3>Ölçüm</h3>
       <div id="ssOlcum"></div>
-      <p class="fav-aciklama">Portföy laboratuvarında ölçüldü: 100.000 sermaye, komisyon %0,1 + kayma %0,05 her yönde, sinyal kapanışta, işlem ertesi açılışta, temettüler dahil. Uydu ayarları yalnız 2008–2016 verisiyle seçildi, 2017 sonrası hiç bakılmadan sınandı. Geçmiş sonuç geleceği garanti etmez; yatırım tavsiyesi değildir. Hangi fonu ne oranda tutacağın senin kararın.</p>
+      <p class="fav-aciklama">Portföy laboratuvarında ölçüldü: 100.000 sermaye, komisyon %0,1 + kayma %0,05 her yönde, sinyal kapanışta, işlem ertesi açılışta, temettüler dahil. Sharpe günlük kapanış getirilerinden hesaplanır. Düşüş hesabında aynı gün tutulan fonların gün içi dipleri birlikte alınır. Uydu ayarları yalnız 2008–2016 verisiyle seçildi, 2017 sonrası hiç bakılmadan sınandı. Geçmiş sonuç geleceği garanti etmez; yatırım tavsiyesi değildir. Hangi fonu ne oranda tutacağın senin kararın.</p>
     </section>
     <section id="stratejiSayfa" class="sinyal-sayfa strateji-sayfa" hidden>
       <div id="agentAlan" class="agent-alan">
@@ -510,7 +511,7 @@
       <h3>İşlemler (son 100)</h3>
       <ul id="stIslemler" class="st-islemler"></ul>
     </div>
-    <p class="fav-aciklama">Test açık grafiğin mumlarında yapılır; her mumda yalnız o ana kadarki veri kullanılır. Giriş sinyal mumunun kapanışından; aynı mumda stop ve hedefe değerse stop sayılır. Her işlemde sermayenin tamamı kullanılır, kaldıraç yok. Yatırım tavsiyesi değildir.</p>
+    <p class="fav-aciklama">Test açık grafiğin mumlarında yapılır; her mumda yalnız o ana kadarki veri kullanılır. Sinyalden sonraki açılışta işlem yapılır. Açılış bir seviyeyi geçmişse işlem açılış fiyatından gerçekleşir. Mum içinde iki seviyeye de değerse stop önce sayılır. Her işlemde sermayenin tamamı kullanılır, kaldıraç yok. Yatırım tavsiyesi değildir.</p>
   </dialog>
 
   <dialog id="alarmPencere" class="alarm-pencere">
