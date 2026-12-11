@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https://*.supabase.co https://data-api.binance.vision ws://localhost:*; object-src 'none'; base-uri 'self'" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Plan Defteri</title>
+  <meta name="theme-color" content="#131722" />
+  <script type="module" crossorigin src="./assets/plan-tKhi_lQU.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/plan-51kX70jo.css">
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="apple-touch-icon" href="../ikon-180.png" />
+  <link rel="icon" href="../ikon-192.png" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Plan Defteri" />
+</head>
+<body>
+  <header class="ust">
+    <div class="baslik"><b>Plan Defteri</b><span>Planını kur, gerçek ihtimalini gör, sonucunu deftere yaz.</span></div>
+    <nav>
+      <button id="sekmePlan" class="sekme secili" type="button">Plan kur</button>
+      <button id="sekmeDefter" class="sekme" type="button">Defter <span id="defterSayi"></span></button>
+    </nav>
+  </header>
+
+  <main id="planEkran" class="plan">
+    <section class="grafikAlan">
+      <div class="grafikUst">
+        <div class="arama">
+          <input id="varlik" autocomplete="off" spellcheck="false" placeholder="Varlık: AAPL, SPY, BTC…" />
+          <div id="oneriler" class="oneriler" hidden></div>
+        </div>
+        <div id="aralikSec" class="dugmeler"></div>
+        <span id="varlikAd" class="soluk"></span>
+      </div>
+      <div id="grafik" class="grafik"></div>
+      <div class="ipucu soluk">Çizgileri fare ile yukarı aşağı sürükleyebilirsin: <i class="r giris"></i>Giriş <i class="r stop"></i>Stop <i class="r hedef"></i>Hedef</div>
+    </section>
+
+    <aside class="panel">
+      <div id="durum" class="durum" hidden></div>
+      <form id="girisForm" class="kutu" hidden>
+        <b>Hisse verisi için giriş</b>
+        <p class="soluk">Hisse ve ETF fiyatları Grafik'in sunucusundan gelir. Grafik'teki şifrenle bir kez gir; kripto için gerekmez.</p>
+        <input id="girisSifre" type="password" autocomplete="current-password" placeholder="Şifre" />
+        <button type="submit">Gir</button>
+        <span id="girisHata" class="hata"></span>
+      </form>
+
+      <div class="kutu alanlar">
+        <label>Giriş <input id="fGiris" type="number" step="any" inputmode="decimal" /></label>
+        <label>Stop <input id="fStop" type="number" step="any" inputmode="decimal" /></label>
+        <label>Hedef <input id="fHedef" type="number" step="any" inputmode="decimal" /></label>
+        <label>Süre (mum)
+          <select id="fSure"></select>
+        </label>
+        <button id="sifirla" type="button" class="ince">Planı sıfırla</button>
+      </div>
+
+      <div id="sonucKutu" class="kutu sonuc"></div>
+
+      <div class="kutu">
+        <label>En çok kaybetmek istediğin tutar <input id="fRisk" type="number" step="any" min="0" inputmode="decimal" placeholder="ör. 1000" /></label>
+        <div id="adetSatir" class="adet"></div>
+      </div>
+
+      <div class="kutu">
+        <label>Neden bu plan? <span class="soluk">(isteğe bağlı, sonra dönüp okursun)</span>
+          <textarea id="fNot" rows="2" maxlength="300"></textarea></label>
+        <button id="deftereYaz" type="button" class="ana">Deftere yaz</button>
+        <span id="yazDurum" class="soluk"></span>
+      </div>
+      <p class="uyari">Yatırım tavsiyesi değildir. Oranlar fiyatın yönünü bilmez; yalnız hedef ve stop uzaklığından, süreden ve oynaklıktan hesaplanır.</p>
+    </aside>
+  </main>
+
+  <main id="defterEkran" class="defter" hidden>
+    <div id="karneKutu" class="kutu karne"></div>
+    <div id="defterListe"></div>
+  </main>
+
+</body>
+</html>
