@@ -16,8 +16,8 @@
   <meta name="apple-mobile-web-app-title" content="Grafik" />
   <meta name="theme-color" content="#131722" />
   <script>document.documentElement.dataset.tema = localStorage.getItem(('%VITE_PAKET%' === '1' ? 'paket:' : '1' === '1' ? ('agent:'.startsWith('%') ? 'deneme:' : 'agent:') : '') + 'grafik.tema') || 'koyu';</script>
-  <script type="module" crossorigin src="./assets/index-BWbILwPY.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-BIUB1VfP.css">
+  <script type="module" crossorigin src="./assets/index-BNYo7Sn4.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-BrmsTCF0.css">
 </head>
 <body>
   <div id="girisEkrani" class="giris-ekrani" hidden>
@@ -36,14 +36,15 @@
       <div class="sayfa-sekme" role="tablist" aria-label="Sayfa">
         <button data-sayfa="grafik" class="secili" title="Grafik">Grafik</button>
         <button data-sayfa="sinyal" hidden title="Sinyaller: al/sat şartı oluşan varlıklar">Sinyal <b id="sinyalRozet" class="rozet" hidden></b></button>
-        <button data-sayfa="sistem" title="Sistemim: çekirdek (S&amp;P 500 al-tut) + uydu (Zirve Sörfü, 20 ETF). Ölçülmüş, tek yol" aria-label="Sistemim"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></svg></button>
+        <button data-sayfa="sistem" title="Sistemim: çekirdek (S&amp;P 500 al-tut) + uydu (Zirve Sörfü, 20 ETF). Ölçülmüş, tek yol" class="jk-sekme-yazi" aria-label="Sistemim"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></svg>Sistemim<!-- Jack sürümü (tarama B21): simgenin yanında ad --></button>
         <button data-sayfa="oneri" title="Büyük şirketler ve kriptolar için AL / AL TUT / BEKLE / SAT">AL/SAT</button>
         <button data-sayfa="etf" title="ABD'de işlem gören, en çok 3 kat kaldıraçlı yükseliş / düşüş ETF çiftleri">ETF</button>
         <button data-sayfa="strateji" class="agent-sekme" title="Agent: izleme listesi kararları, canlı karne ve stratejiler"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="5" cy="6" r="2"/><circle cx="5" cy="18" r="2"/><circle cx="19" cy="12" r="2"/><path d="M7 6h4l4 6M7 18h4l4-6M10 9l1 1M10 15l1-1"/></svg>Agent</button>
-        <button data-sayfa="piyasa" title="Piyasalar: S&amp;P 500, Nasdaq, NYSE, BIST ve Binance'te işlem görenler">Piyasa</button>
+        <button data-sayfa="piyasa" title="Piyasalar: S&amp;P 500, Nasdaq, NYSE, BIST ve Binance'te işlem görenler">Piyasalar</button>
       </div>
       <div class="arama">
-        <input id="sembol" class="sembol" value="AAPL" spellcheck="false" autocomplete="off" aria-label="Sembol ara" placeholder="Hisse, ETF, döviz, kripto" />
+        <!-- Jack sürümü (tarama B3): lang="en", büyük harf "MİCRO" değil "MICRO" görünsün -->
+        <input id="sembol" class="sembol" lang="en" value="AAPL" spellcheck="false" autocomplete="off" aria-label="Sembol ara" placeholder="Hisse, ETF, döviz, kripto" />
         <ul id="oneriler" class="oneriler" hidden></ul>
       </div>
       <span id="ustFiyat" class="ust-fiyat" hidden title="Seçili sembolün son fiyatı ve günlük değişimi (canlı akış varsa her işlemde güncellenir)"><i id="ufNokta" class="ck-nokta"></i><b id="ufFiyat"></b><span id="ufDeg"></span></span>
@@ -69,7 +70,7 @@
       <div id="dalgaHarita" class="dalga-harita" hidden></div>
       <span id="hacimIsaret" class="hacim-isaret" hidden></span>
       <span id="ayDonumu" class="ay-donumu" hidden></span>
-      <button id="alarmDugme" class="ac-kapa alarm-dugme" title="Fiyat alarmları"><svg viewBox="0 0 20 20" width="15" height="15"><path d="M10 3a5 5 0 0 0-5 5v3l-1.5 3h13L15 11V8a5 5 0 0 0-5-5zM8 16a2 2 0 0 0 4 0" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg> Alarm <b id="alarmSayisi" class="rozet" hidden></b></button>
+      <button id="alarmDugme" class="ac-kapa alarm-dugme" title="Fiyat alarmları" hidden><svg viewBox="0 0 20 20" width="15" height="15"><path d="M10 3a5 5 0 0 0-5 5v3l-1.5 3h13L15 11V8a5 5 0 0 0-5-5zM8 16a2 2 0 0 0 4 0" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg> Alarm <b id="alarmSayisi" class="rozet" hidden></b></button>
       <button id="otoUst" class="ac-kapa" aria-pressed="true" title="Otomatik çizim ve hedefleme: trend çizgileri, Fibonacci, destek/direnç, yön, hedef ve stop">Analiz</button>
       <select id="grafikTuru" class="grafik-turu" title="Grafik türü: mum, içi boş mum, Heikin Ashi, çubuk, çizgi, alan…" aria-label="Grafik türü"></select>
       <button id="hacimDugme" class="ac-kapa" aria-pressed="true" title="Para akışı (hacim yerine): −100…+100. Yeşil: para girişi, alıcılar baskın · Kırmızı: para çıkışı, satıcılar baskın. Son 20 mumda kapanışın mum içindeki yeri hacimle ağırlıklanır (hacim yoksa mum boyuyla).">Akış</button>
@@ -164,7 +165,7 @@
       <div class="sg-ust">
         <h2>🎯 AL / SAT</h2>
         <div class="on-filtre">
-          <button data-on-filtre="hepsi">Hepsi <i></i></button><button data-on-filtre="AL" class="al">AL <i></i></button><button data-on-filtre="AL TUT" class="tut">AL TUT <i></i></button><button data-on-filtre="SAT" class="sat">SAT <i></i></button><button data-on-filtre="BEKLE">BEKLE <i></i></button>
+          <button data-on-filtre="hepsi">Hepsi <i></i></button><button data-on-filtre="AL" class="al">AL <i></i></button><button data-on-filtre="AL TUT" class="tut">AL TUT <i></i></button><button data-on-filtre="SAT" class="sat">SAT <i></i></button><button data-on-filtre="UZAK DUR" class="uzak" title="Pozisyon yokken düşüş trendi (Jack sürümü)">UZAK DUR <i></i></button><button data-on-filtre="BEKLE">BEKLE <i></i></button>
         </div>
         <button id="onSuzgecDugme" class="ikincil">⚙ Süzgeç ve kapsam</button>
         <button id="onHesapla" class="asil">Şimdi hesapla</button>
@@ -194,7 +195,6 @@
       </form>
       <div id="onCiftler" class="on-ciftler" hidden></div>
       <p id="onDurum" class="soluk-yazi sg-durum"></p>
-      <p class="on-temel-not soluk-yazi">Bilgi; geçmiş ölçümde üstünlük göstermedi (<a id="onTemelRaporAc" href="#onTemelRapor">rapor</a>).</p>
       <dialog id="onTemelRapor" aria-label="Tarama ölçüm denetimi">
         <form method="dialog"><button class="ikincil kucuk" autofocus>Kapat</button></form>
         <pre></pre>
@@ -204,34 +204,34 @@
         <aside class="sg-yan">
           <h3>Son değişiklikler</h3>
           <ul id="onOlaylar" class="sg-gecmis on-olaylar"></ul>
-          <p class="fav-aciklama"><b>AL:</b> bütün şartlar bugün (ya da dün) ilk kez birlikte sağlandı · <b>AL TUT:</b> pozisyon sürüyor, ne hedef ne stop geldi · <b>SAT:</b> stop, hedef (kâr al), tepe-dip yapısı aşağı döndü ya da 50 günlük ortalamanın altına inildi; pozisyon yokken düşüş trendi (uzak dur) · <b>BEKLE:</b> şartlar tamam değil. Günlük, kapanmış mumlarla hesaplanır; ABD ve BIST verisi 15 dk gecikmeli. "Geçmiş": aynı kurallarla son yıllarda bu varlıktaki işlemler (komisyon sonrası). <b>Yatırım tavsiyesi değildir.</b></p>
+          <!-- Jack sürümü: sözlük ve temel veri notu açılırda, tablo tam genişlik -->
+          <details class="jk-as-sozluk"><summary>Durumlar ne demek?</summary>
+            <p class="fav-aciklama"><b>AL:</b> bütün şartlar bugün (ya da dün) ilk kez birlikte sağlandı · <b>AL TUT:</b> pozisyon sürüyor, ne hedef ne stop geldi · <b>SAT:</b> stop, hedef (kâr al), tepe-dip yapısı aşağı döndü ya da 50 günlük ortalamanın altına inildi · <b>UZAK DUR:</b> pozisyon yokken düşüş trendi · <b>BEKLE:</b> şartlar tamam değil. Günlük, kapanmış mumlarla hesaplanır; ABD ve BIST verisi 15 dk gecikmeli. "Geçmiş": aynı kurallarla son yıllarda bu varlıktaki işlemler (komisyon sonrası). <b>Yatırım tavsiyesi değildir.</b></p>
+            <p class="on-temel-not soluk-yazi">Temel veri bilgi içindir; geçmiş ölçümde üstünlük göstermedi (<a id="onTemelRaporAc" href="#onTemelRapor">rapor</a>).</p>
+          </details>
         </aside>
       </div>
     </section>
-    <section id="sistemSayfa" class="sinyal-sayfa sistem-sayfa" hidden>
-      <div class="sg-ust">
-        <h2>🧭 Sistemim <small>çekirdek + uydu · günlük kapanış</small></h2>
-        <label>Çekirdek payı <select id="ssOran" aria-label="Çekirdek payı"><option value="0.3">%30 (düşüş en az)</option><option value="0.5">%50</option><option value="0.7">%70 (getiri S&amp;P'ye en yakın)</option></select></label>
-        <button id="ssYenile" class="ikincil kucuk" type="button">Şimdi yeniden hesapla</button>
+    <section id="sistemSayfa" class="sinyal-sayfa sistem-sayfa jks" hidden>
+      <!-- Jack sürümü (12-11): onaylı düzen; kartlar, kurallar ve ölçüm src/jack/sistemGorunum.js -->
+      <div class="jks-bas">
+        <div><h2>🧭 Sistemim</h2><p class="jks-e">S&amp;P 500'ü tutar; 20 ETF'te güçlenene kurala göre girip çıkar. Günlük kapanışla hesaplanır.</p></div>
+        <div class="jks-bas-sag">
+          <div class="jks-pay-satir"><span class="jks-e" id="ssPayAd">Çekirdek payı</span>
+            <div class="jks-pay" id="ssPayGrup" role="group" aria-labelledby="ssPayAd"><button type="button" data-oran="0.3" data-g="pay30" aria-pressed="false">%30<span>düşüş en az</span></button><button type="button" data-oran="0.5" data-g="pay50" aria-pressed="true">%50</button><button type="button" data-oran="0.7" data-g="pay70" aria-pressed="false">%70<span>S&amp;P'ye en yakın</span></button></div>
+            <select id="ssOran" aria-label="Çekirdek payı" hidden><option value="0.3">%30 (düşüş en az)</option><option value="0.5">%50</option><option value="0.7">%70 (getiri S&amp;P'ye en yakın)</option></select>
+          </div>
+          <button id="ssYenile" type="button" data-g="yenile">Yeniden hesapla</button>
+        </div>
       </div>
       <div id="ssIcerik"></div>
-      <h3>Kurallar</h3>
-      <ul class="ss-kurallar">
-        <li><b>Çekirdek:</b> S&amp;P 500 fonu (SPY) al ve tut.</li>
-        <li><b>Uydu:</b> 20 geniş ETF'te (S&amp;P, Nasdaq, Russell, Dow, gelişmiş/gelişen ülkeler, uzun/orta tahvil, altın, gümüş, 9 sektör, gayrimenkul) en çok 5 pozisyon, eşit pay.</li>
-        <li><b>Giriş:</b> kapanış son 6 ayın (126 gün) en yükseğini aşar ve 3 ay öncesinden yüksekse ertesi açılışta al.</li>
-        <li><b>Çıkış:</b> kapanış son 100 günün en düşüğünün altına inerse ertesi açılışta sat. Stop yok, hedef yok: kazanan koşar.</li>
-        <li>Kaldıraçlı fon yok. Kısa vadeli sinyaller (TD, formasyon, tepe-dip) bu sistemde kullanılmaz.</li>
-        <li>Önce 3–6 ay işlem karnesinde sanal izle; canlı sonuç sınamadaki en kötü dönemden de kötüye giderse dur.</li>
-      </ul>
-      <h3>Ölçüm</h3>
-      <div id="ssOlcum"></div>
-      <p class="fav-aciklama">Portföy laboratuvarında ölçüldü: 100.000 sermaye, komisyon %0,1 + kayma %0,05 her yönde, sinyal kapanışta, işlem ertesi açılışta, temettüler dahil. Sharpe günlük kapanış getirilerinden hesaplanır. Düşüş hesabında aynı gün tutulan fonların gün içi dipleri birlikte alınır. Uydu ayarları yalnız 2008–2016 verisiyle seçildi, 2017 sonrası hiç bakılmadan sınandı. Geçmiş sonuç geleceği garanti etmez; yatırım tavsiyesi değildir. Hangi fonu ne oranda tutacağın senin kararın.</p>
     </section>
     <section id="stratejiSayfa" class="sinyal-sayfa strateji-sayfa" hidden>
-      <div id="agentAlan" class="agent-alan">
+      <!-- Jack sürümü (12-11): Agent / Stratejiler iki sekme, src/jack/agentKart.js -->
+      <div class="jk-ag-sekmeler" role="tablist"><button type="button" role="tab" data-ag-sekme="agent" title="Yalnız izleme listen: Agent her varlık için kendi kurallarını seçer, karar verir, sana ne yapacağını söyler">🤖 Agent</button><button type="button" role="tab" data-ag-sekme="strateji" title="Bu uygulamaya özgü üç strateji · günlük · yalnız alım">🧠 Stratejiler</button></div>
+      <div id="agentAlan" class="agent-alan jk">
         <div class="sg-ust ag-ust">
-          <h2>🤖 Agent <small>yalnız izleme listen · kendi kurallarını seçer · karar verir, sana ne yapacağını söyler</small></h2>
+          <h2 title="Yalnız izleme listen: Agent her varlık için kendi kurallarını seçer, karar verir, sana ne yapacağını söyler">🤖 Agent <small>izleme listen</small></h2>
           <button id="yenilikDugme" class="ikincil" type="button" title="Geliştirme ajanlarının yaptığı iyileştirmeler ve ölçümler">📰 Yenilikler</button>
           <button id="agentTara" class="asil" title="Kurallarını hemen yeniden seç ve karar ver (normalde ABD borsası kapalıyken günde bir yapar)">Şimdi öğren ve karar ver</button>
         </div>
@@ -241,8 +241,9 @@
         <div id="agentBekle"></div>
         <details id="agentKarne" class="ag-gecmis ag-karne-alan"></details>
         <details class="ag-gecmis"><summary>Son Agent bildirimleri</summary><ul id="agentOlaylar"></ul></details>
-        <details class="ag-nasil"><summary>Agent nasıl çalışır?</summary><p>Agent izleme listendeki her varlık için yedi kural ailesini (trend kesişimi, zirve/dip kırılımı, aşırılıktan dönüş, tepe-dip yapısı, sessiz kırılım, para akışı dönüşü, ani kırılım) farklı parametreler ve çıkışlarla (stop, kazanç/risk, en çok gün) dener. Geçmişin ilk %70'inde en iyi olan ayarı seçer, son %30'unda (hiç görmediği dönemde) sınar; sınamada artıda kalmayan kuralı kullanmaz. Karar her gün kapanmış mumlarla verilir, işlem ertesi açılışta varsayılır; komisyon %0,2 düşülür. Olasılık sınama dönemindeki kazanma oranıdır; işlem sayısı azsa güven "düşük" yazar. Projeksiyon son iki yılın günlük oynaklığından 400 olası yol çizer (%10 / orta / %90), yönü yalnız Agent'ın kararından alır. Gün içinde canlı fiyat sert kırılım yaparsa hemen uyarır. ABD borsası kapalıyken (pasif zaman) kurallarını günde bir yeniden seçer. Agent işlem yapmaz; yatırım tavsiyesi değildir, kararı sen verirsin.</p></details>
+        <details class="ag-nasil"><summary>Agent nasıl çalışır?</summary><p>Agent izleme listendeki her varlık için yedi kural ailesini (trend kesişimi, zirve/dip kırılımı, aşırılıktan dönüş, tepe-dip yapısı, sessiz kırılım, para akışı dönüşü, ani kırılım) farklı parametreler ve çıkışlarla (stop, kazanç/risk, en çok gün) dener. Geçmişin ilk %70'inde en iyi olan ayarı seçer, son %30'unda (hiç görmediği dönemde) sınar; sınamada artıda kalmayan kuralı kullanmaz. Karar her gün kapanmış mumlarla verilir, işlem ertesi açılışta varsayılır; komisyon %0,2 düşülür. Sayfada Agent'ın kendi olasılığı yerine benzer kararların ölçülen kâr oranı yazar (kendi olasılığı ölçümde iyimser çıktı). Projeksiyon son iki yılın günlük oynaklığından 400 olası yol çizer (%10 / orta / %90); Agent'ın beklentisiyle kaydırılmaz. Gün içinde canlı fiyat sert kırılım yaparsa hemen uyarır. ABD borsası kapalıyken (pasif zaman) kurallarını günde bir yeniden seçer. Agent işlem yapmaz; yatırım tavsiyesi değildir, kararı sen verirsin.</p></details>
       </div>
+      <div class="jk-st-alan">
       <div class="sg-ust">
         <h2>🧠 Stratejiler <small>bu uygulamaya özgü · günlük · yalnız alım</small></h2>
         <button id="stHesapla2" class="asil">Şimdi tara</button>
@@ -254,34 +255,41 @@
         <button type="button" id="eskiSinyalAc" class="ikincil">Sinyal sayfasını aç</button>
       </details>
       <p class="fav-aciklama">Üç strateji 15 yıllık günlük veride (55 varlık: büyük ABD hisseleri, endeks ve sektör ETF'leri, kaldıraçlı ETF'ler, Bitcoin, Ethereum, BIST'ten 3 pay, altın) sınandı. Ayarlar 2011–2018'de seçildi, 2019–2026'da hiç görmediği veride denendi ve aynı süre rastgele tutmakla karşılaştırıldı. Sinyal kapanışta oluşur, işlem ertesi açılışta; komisyon %0,2 düşüldü. Denenip elenen: "Akış Kırılımı" (sıkışma + para girişiyle kırılım) rastgeleden farksız çıktı, para akışı süzgeci bu üçüne katkı vermedi. Geçmiş sonuç geleceği garanti etmez; yatırım tavsiyesi değildir.</p>
+      </div>
     </section>
-    <section id="etfSayfa" class="sinyal-sayfa etf-sayfa" hidden>
-      <div class="sg-ust">
-        <h2>📊 ETF çiftleri <small>ABD · en çok 3x · yükseliş ↔ düşüş</small></h2>
+    <section id="etfSayfa" class="sinyal-sayfa etf-sayfa jk" hidden>
+      <!-- Jack sürümü (12-11): özet + satırlı düzen, src/jack/etfTablo.js -->
+      <div class="jk-bas">
+        <h2>ETF çiftleri</h2>
+        <p id="etfDurum" class="jk-durum"></p>
+        <button id="etfHesapla">Şimdi hesapla</button>
+      </div>
+      <div id="etfOzet" class="jk-ozet bos"></div>
+      <div class="jk-araclar">
         <div id="etfTurler" class="on-filtre"></div>
         <label class="etf-yalniz"><input type="checkbox" id="etfYalniz" /> Yalnız AL sinyali olanlar</label>
         <select id="etfSira" aria-label="Sıralama"><option value="liste">Liste sırası</option><option value="guc">En güçlü sinyal önce</option></select>
-        <button id="etfHesapla" class="asil">Şimdi hesapla</button>
       </div>
-      <p id="etfDurum" class="soluk-yazi sg-durum"></p>
-      <div id="etfListe" class="etf-liste"></div>
-      <p class="fav-aciklama">Her kartta bir çift: solda yükseliş (long), sağda düşüş (short) ETF'i. <b>Karar</b>, yükseliş ETF'inin dört zaman dilimindeki (1S, 4S, Gün, Hafta) yönü ve günlük AL/SAT motorundan çıkar: yön yukarıysa yükseliş ETF'i, aşağıysa düşüş ETF'i AL. Her dilimde bakılanlar: otomatik analiz (tepe-dip, trend, destek/direnç), 50'lik ortalama, MACD, RSI, para akışı, TD Sequential. Dilimin üstüne gelince ayrıntısı görünür. Günlük motor her ETF için ayrı (ETF'ler için optimize edilmiş ayar: RSI 50–70, stop 3 ATR en çok %20, hedef 3R). Kaldıraçlı ETF'ler günlük kaldıraçlıdır, uzun tutulunca değer kaybeder. ETF adına tıklayınca grafiği açılır. Yatırım tavsiyesi değildir.</p>
+      <div id="etfListe"></div>
+      <details class="jk-aciklama"><summary>Karar nasıl çıkıyor?</summary><p>ABD'de işlem gören, en çok 3 kat kaldıraçlı yükseliş ve düşüş ETF çiftleri. Her satırda bir çift: yükseliş (long) ve düşüş (short) ETF'i; AL alan ETF'in yanında AL yazar, öbürü SAT. <b>Karar</b>, yükseliş ETF'inin dört zaman dilimindeki (1S, 4S, Gün, Hafta) yönü ve günlük AL/SAT motorundan çıkar: yön yukarıysa yükseliş ETF'i, aşağıysa düşüş ETF'i AL, öbürü SAT. Her dilimde bakılanlar: otomatik analiz (tepe-dip, trend, destek/direnç), 50'lik ortalama, MACD, RSI, para akışı, TD Sequential. Satıra tıklayınca dilimlerin ayrıntısı, günlük motor, göstergeler ve denge açılır. Günlük motor her ETF için ayrı (ETF'ler için optimize edilmiş ayar: RSI 50–70, stop 3 ATR en çok %20, hedef 3R). Plan çubuğunda sol uç stop, sağ uç hedef, ince çizgi giriş, dolu kutu bugünkü fiyat. Denge, kaldıraç matematiğinden gelen ayrı bir işarettir: karar trende, denge aşırılığa bakar. Kaldıraçlı ETF'ler günlük kaldıraçlıdır, uzun tutulunca değer kaybeder. ETF adına tıklayınca grafiği açılır. Yatırım tavsiyesi değildir.</p></details>
     </section>
-    <section id="piyasaSayfa" class="sinyal-sayfa piyasa-sayfa" hidden>
+    <section id="piyasaSayfa" class="sinyal-sayfa piyasa-sayfa jk" hidden>
+      <!-- Jack sürümü (12-11): pazarlar sekme, üstte özet (src/jack/piyasaOzet.js) -->
       <div class="pz-ust">
-        <h2>🌐 Piyasalar</h2>
-        <div id="pzAtla" class="pz-atla"></div>
+        <h2>Piyasalar</h2>
+        <div id="pzAtla" class="jk-sekmeler" role="tablist"></div>
         <input id="pzAra" type="search" placeholder="Sembol ya da şirket ara…" autocomplete="off" spellcheck="false" />
         <select id="pzSirala" title="Sıralama">
-          <option value="buyuk">En büyükler (piyasa değeri / hacim)</option>
+          <option value="buyuk" title="ABD'de piyasa değeri, BIST ve kriptoda işlem hacmi">En büyükler</option>
           <option value="artan">En çok yükselenler</option>
           <option value="azalan">En çok düşenler</option>
           <option value="harf">A → Z</option>
         </select>
       </div>
       <p id="pzDurum" class="soluk-yazi sg-durum"></p>
+      <div id="pzOzet" class="jk-pozet"></div>
       <div id="pzBolumler"></div>
-      <p class="fav-aciklama">Satıra tıklayınca grafiği açılır, ☆ ile izleme listene eklenir. ABD fiyatları Nasdaq'ın ücretsiz listesinden dakikada bir gelir (borsa kapalıyken son kapanış). BIST fiyat ve grafikleri Yahoo Finance'ten 15 dakika gecikmeli gelir. ABD ve BIST listeleri yalnız linkteki uygulamada gelir. Yatırım tavsiyesi değildir.</p>
+      <details class="jk-aciklama"><summary>Veri kaynağı</summary><p>Satıra tıklayınca grafiği açılır, ☆ ile izleme listene eklenir. ABD fiyatları Nasdaq'ın ücretsiz listesinden dakikada bir gelir (borsa kapalıyken son kapanış). BIST fiyat ve grafikleri Yahoo Finance'ten 15 dakika gecikmeli gelir. Kripto Binance'ten canlı gelir. ABD ve BIST listeleri yalnız linkteki uygulamada gelir. Haritada kutu büyüklüğü ABD'de piyasa değeri, BIST ve kriptoda işlem hacmi; renk günlük değişim. Yatırım tavsiyesi değildir.</p></details>
     </section>
     <aside class="panel">
       <section class="bolum favoriler">
@@ -361,7 +369,7 @@
     <nav class="alt-menu" aria-label="Bölümler">
       <button data-bolum="grafik" class="secili"><svg viewBox="0 0 20 20"><path d="M3 15l4-5 3 3 6-8" class="c"/></svg>Grafik</button>
       <button data-bolum="favoriler"><svg viewBox="0 0 20 20"><path d="M10 2.5l2.3 4.8 5.2.7-3.8 3.6.9 5.2L10 14.3l-4.6 2.5.9-5.2L2.5 8l5.2-.7z" class="c"/></svg>Favoriler</button>
-      <button data-bolum="sinyal"><svg viewBox="0 0 20 20"><path d="M11 2L4 11h5l-1 7 7-9h-5z" class="c"/></svg>Sinyaller</button>
+      <!-- Jack sürümü: Sinyaller menüden kalktı (masaüstünde de yok); yerine Agent --><button data-bolum="strateji"><svg viewBox="0 0 20 20"><circle cx="4.5" cy="5" r="1.7" class="c"/><circle cx="4.5" cy="15" r="1.7" class="c"/><circle cx="15.5" cy="10" r="1.7" class="c"/><path d="M6.2 5h3l4.6 5M6.2 15h3l4.6-5" class="c"/></svg>Agent</button>
       <button data-bolum="oneri"><svg viewBox="0 0 20 20"><circle cx="10" cy="10" r="7.5" class="c"/><circle cx="10" cy="10" r="4" class="c"/><circle cx="10" cy="10" r="1" class="c"/></svg>AL/SAT</button>
       <button data-bolum="etf"><svg viewBox="0 0 20 20"><path d="M4 16V9M8 16V5M12 16v-5M16 16V3" class="c"/></svg>ETF</button>
       <button data-bolum="piyasa"><svg viewBox="0 0 20 20"><circle cx="10" cy="10" r="7.5" class="c"/><path d="M2.5 10h15M10 2.5c2.5 2.6 2.5 12.4 0 15M10 2.5c-2.5 2.6-2.5 12.4 0 15" class="c"/></svg>Piyasalar</button>
@@ -409,7 +417,8 @@
     <div id="favHazir" class="fav-hazir"></div>
     <h3>Listen <button id="favTemizle" class="ikincil tehlike kucuk">Hepsini çıkar</button></h3>
     <div id="favMevcut" class="fav-mevcut"></div>
-    <p class="fav-aciklama"><b>Kripto</b> (Binance) saniye saniye canlıdır, grafiği açılır. <b>ABD hisse ve döviz</b> ücretsiz veri sınırı yüzünden birkaç dakikada bir güncellenir, grafiği açılır. <b>Emtia, endeks ve Avrupa gibi diğer borsalar</b> TradingView'ın ücretsiz fiyat kutucuğuyla gösterilir; bunların grafiği bu uygulamada açılmaz. <b>Borsa İstanbul</b> fiyatını hiçbir ücretsiz kaynak tarayıcıya vermiyor.</p>
+    <!-- Jack sürümü (tarama B15): not bugünkü kaynaklara göre güncellendi (BIST ve endeksler Yahoo'dan, emtia Binance vadelisiyle açılıyor) -->
+    <p class="fav-aciklama"><b>Kripto</b> (Binance) saniye saniye canlıdır, grafiği açılır. <b>ABD hisse, ETF ve döviz</b> grafiği açılır; fiyat canlı akıştan ya da birkaç dakikada bir gelir. <b>Endeksler</b> (S&amp;P 500, Nasdaq, BIST100…) ve <b>Borsa İstanbul</b> payları Yahoo'dan gelir, grafiği açılır; Borsa İstanbul 15 dakika gecikmelidir. <b>Altın, gümüş, petrol</b> Binance vadelisiyle canlıdır, grafiği açılır; gram altın bunlardan hesaplanır. TradingView kutucuğuyla gösterilen öteki borsaların grafiği bu uygulamada açılmaz.</p>
   </dialog>
 
   <dialog id="indPencere" class="ind-pencere">
@@ -628,42 +637,73 @@
   </dialog>
   <div id="alarmKutulari" class="alarm-kutulari"></div>
 
-  <dialog id="anahtarPencere">
+  <dialog id="anahtarPencere" class="jka" aria-labelledby="jkaBaslik">
+    <!-- Jack sürümü (12-11): onaylı düzen (satır + kendi formu); davranış src/jack/anahtarPencere.js. Kimlikler (id) eskisiyle aynı. -->
     <form method="dialog">
-      <div id="sifreAlan" hidden>
-        <h2>Giriş</h2>
-        <p><span id="girenAd"></span> <button type="button" id="cikisYap" class="ikincil kucuk">Çıkış yap</button></p>
-        <div id="kisiAlan" hidden>
-          <h2>👥 İzinli kişiler</h2>
-          <p>Eklediğin her kişiye sunucu ayrı bir şifre üretir (yalnız bir kez gösterilir; kopyalayıp kişiye ilet). Kişinin Telegram'ı, alarmları ve taraması kendine aittir; seninkileri göremez. Sildiğin kişinin şifresi hemen geçersiz olur.</p>
-          <ul id="kisiListe" class="kisi-liste"></ul>
-          <div class="kisi-ekle"><input id="kisiAd" placeholder="Ad (ör. Ayşe)" autocomplete="off" /><button type="button" id="kisiEkle" class="ikincil">+ Kişi ekle</button></div>
-          <div id="kisiYeni" class="kisi-yeni" hidden><b id="kisiYeniMetin"></b> <button type="button" id="kisiKopyala" class="ikincil kucuk">Adresi ve şifreyi kopyala</button></div>
-        </div>
+      <div class="jka-bas"><h2 id="jkaBaslik">Anahtar ve bağlantılar</h2><p class="jks-e">Fiyat verisi, giriş ve yedek burada.</p></div>
+      <div class="jka-govde">
+        <section class="jka-grup" data-g="durumlar"><h3>Veri</h3>
+          <div class="jka-satir" data-satir="alpaca">
+            <div class="jka-ust"><span class="jka-nokta"></span><div class="jka-ad"><div class="jka-adsat"><b>Alpaca</b><span id="alpacaDurum" class="jka-durum" data-g="durum-alpaca" aria-live="polite"></span></div><span class="ne"><span class="uzun">Canlı ABD hisse ve ETF fiyatı, saniye saniye</span><span class="kisa">Canlı ABD fiyatı, anında</span></span></div>
+              <div><button type="button" class="jka-eylem" data-ac="alpaca" data-g="ac-alpaca">Değiştir</button></div></div>
+            <div class="jka-form" hidden>
+              <ol><li>alpaca.markets'te ücretsiz hesap aç (para yatırmak gerekmez).</li><li>Panelde <b>Paper Trading</b> → sağda <b>API Keys</b> → <b>Generate New Keys</b>.</li><li>Çıkan iki değeri aşağıya yapıştır.</li></ol>
+              <div class="jka-uyari" id="jkaAkUyari" data-g="akUyari">Yalnız <b>Paper Trading</b> (sanal hesap, PK…) anahtarı gir. Gerçek para hesabının anahtarı (AK…) alım satım da yapabilir, onu buraya koyma.</div>
+              <label><span class="jks-e">API Key ID</span><input id="alpacaId" data-g="alpaca-1" spellcheck="false" autocomplete="off" placeholder="PK… ile başlar" /></label>
+              <label><span class="jks-e">Secret Key</span><input id="alpacaGizli" data-g="alpaca-2" type="password" spellcheck="false" autocomplete="off" placeholder="Secret Key" /></label>
+              <details><summary>Sınırlar ve saklama</summary><p>Fiyat her işlemde, saniye saniye gelir: açık grafik, radar ve izleme listesi (SOXL, TQQQ, SPXL… dahil); ABD borsası açıkken akar (15:30–22:00 TSİ). Ücretsiz planda en çok 30 sembol ve aynı anda tek sekme canlı akar; boş bırakırsan fiyatlar 30 saniyede bir gelir. Anahtarlar yalnız bu tarayıcıda saklanır.</p></details>
+              <div class="jka-dugmeler"><button type="button" data-vazgec>Vazgeç</button><button type="button" class="asil" data-kaydet="alpaca" data-g="kaydet-alpaca">Kaydet</button></div>
+            </div>
+          </div>
+          <div class="jka-satir">
+            <div class="jka-ust"><span class="jka-nokta ok"></span><div class="jka-ad"><div class="jka-adsat"><b>Sunucu ve Yahoo</b><span class="jka-durum ok">Anahtar gerekmez</span></div><span class="ne"><span class="uzun">Geçmiş veri ve yedek fiyat</span><span class="kisa">Geçmiş veri, yedek fiyat</span></span></div><div></div></div>
+          </div>
+          <h4 class="jka-alt-bas">Yedek kaynaklar · isteğe bağlı</h4>
+          <div class="jka-satir" data-satir="finnhub">
+            <div class="jka-ust"><span class="jka-nokta"></span><div class="jka-ad"><div class="jka-adsat"><b>Finnhub</b><span id="finnhubDurum" class="jka-durum" data-g="durum-finnhub" aria-live="polite"></span></div><span class="ne"><span class="uzun">Yedek canlı fiyat, Alpaca yoksa</span><span class="kisa">Yedek canlı fiyat</span></span></div>
+              <div><button type="button" class="jka-eylem" data-ac="finnhub" data-g="ac-finnhub">Ekle</button></div></div>
+            <div class="jka-form" hidden>
+              <p>finnhub.io'da ücretsiz hesap açınca panelde "API Key" olarak görünür.</p>
+              <label><span class="jks-e">Finnhub anahtarı</span><input id="finnhubAnahtar" data-g="finnhub-1" type="password" spellcheck="false" autocomplete="off" /></label>
+              <details><summary>Nerede saklanır</summary><p>Bu bilgisayarda. Telegram alarmları açıksa sunucuya da gönderilir (yalnız değişince). Canlı fiyat Alpaca ve Yahoo'dan geliyor; bu anahtar yalnız onlara ulaşılamazsa yedek olarak kullanılır. Girilmiş anahtar silinmez, çalışmaya devam eder.</p></details>
+              <div class="jka-dugmeler"><button type="button" data-vazgec>Vazgeç</button><button type="button" class="asil" data-kaydet="finnhub" data-g="kaydet-finnhub">Kaydet</button></div>
+            </div>
+          </div>
+          <div class="jka-satir" data-satir="twelve">
+            <div class="jka-ust"><span class="jka-nokta"></span><div class="jka-ad"><div class="jka-adsat"><b>Twelve Data</b><span id="twelveDurum" class="jka-durum" data-g="durum-twelve" aria-live="polite"></span></div><span class="ne"><span class="uzun">Yedek veri, sunucuya ulaşılamazsa</span><span class="kisa">Yedek veri</span></span></div>
+              <div><button type="button" class="jka-eylem" data-ac="twelve" data-g="ac-twelve">Ekle</button></div></div>
+            <div class="jka-form" hidden>
+              <p>ABD hisse, ETF, endeks ve döviz verisi artık sunucudan anahtarsız geliyor; boş bırakabilirsin.</p>
+              <label><span class="jks-e">Twelve Data anahtarı</span><input id="anahtar" data-g="twelve-1" type="password" spellcheck="false" autocomplete="off" /></label>
+              <details><summary>Nerede saklanır</summary><p>Bu tarayıcıda. Telegram alarmları açıksa sayfa kapalıyken de kontrol yapılabilsin diye sunucuya gönderilir (yalnız değişince). Girilmiş anahtar silinmez.</p></details>
+              <div class="jka-dugmeler"><button type="button" data-vazgec>Vazgeç</button><button type="button" class="asil" data-kaydet="twelve" data-g="kaydet-twelve">Kaydet</button></div>
+            </div>
+          </div>
+        </section>
+        <section class="jka-grup" id="sifreAlan" hidden><h3>Hesap</h3>
+          <div class="jka-satir" data-satir="kisi">
+            <div class="jka-ust"><span class="jka-nokta ok"></span><div class="jka-ad"><div class="jka-adsat"><b id="girenAd"></b><span class="jka-durum ok">Şifreyle açık</span></div><span class="ne" id="jkaKisiNe"></span></div>
+              <div><button type="button" class="jka-eylem" data-ac="kisi" data-g="ac-kisi" id="jkaKisiDugme">Kişileri yönet</button></div></div>
+            <div class="jka-form" hidden>
+              <div id="kisiAlan" hidden>
+                <ul id="kisiListe" class="kisi-liste"></ul>
+                <div class="kisi-ekle"><input id="kisiAd" data-g="kisi-1" placeholder="Yeni kişinin adı (ör. Ayşe)" autocomplete="off" /><button type="button" id="kisiEkle" data-g="kisiEkle">+ Kişi ekle</button></div>
+                <div id="kisiYeni" class="kisi-yeni jka-uyari" data-g="kisiYeni" hidden><span><b id="kisiYeniMetin"></b> · yalnız şimdi görünür</span> <button type="button" id="kisiKopyala">Adresi ve şifreyi kopyala</button></div>
+                <details><summary>Kişi eklemek nasıl çalışır</summary><p>Eklediğin her kişiye sunucu ayrı bir şifre üretir (yalnız bir kez gösterilir; kopyalayıp kişiye ilet). Kişinin Telegram'ı, alarmları ve taraması kendine aittir; seninkileri göremez. Sildiğin kişinin şifresi hemen geçersiz olur.</p></details>
+              </div>
+              <div class="jka-dugmeler" style="justify-content:space-between"><button type="button" id="cikisYap" data-g="cikis">Çıkış yap</button><button type="button" data-vazgec>Bitti</button></div>
+            </div>
+          </div>
+        </section>
+        <section class="jka-grup"><h3>Yedek</h3>
+          <div class="jka-satir">
+            <div class="jka-ust yedek"><span></span><div class="jka-ad"><b>Yedek dosyası</b><span class="ne"><span class="uzun">İzleme listesi, alarm, kod, çizim ve ayarlar</span><span class="kisa">Liste, alarm, kod, çizim, ayar</span></span></div>
+              <div class="jka-dugmeler"><button type="button" id="yedekAl" data-g="yedekAl">⬇ Yedekle</button><button type="button" id="yedekYukle">⬆ Geri yükle</button><input type="file" id="yedekDosya" accept=".json,application/json" hidden /></div></div>
+            <details class="jka-yedek-ac"><summary>Dosyaya neler girmez</summary><p>Şifre, oturum, veri anahtarları ve Telegram bağlantısı. Dosya izleme listeni, alarmlarını, kodlarını, çizimlerini ve ayarlarını taşır; başka bir adreste ya da bilgisayarda "Geri yükle" ile aynen gelir. Geri yüklerken kodlar ayrıca listelenip onay istenir.</p></details>
+          </div>
+        </section>
       </div>
-      <h2>📡 Canlı veri: Alpaca <small class="soluk-yazi">(ücretsiz aracı kurum, önerilen)</small></h2>
-      <p>ABD hisse ve ETF'lerinin (SOXL, TQQQ, SPXL… dahil) fiyatı <b>her işlemde, saniye saniye</b> gelir: açık grafik, radar ve izleme listesi. alpaca.markets'te ücretsiz hesap aç (para yatırmak gerekmez) → panelde <b>Paper Trading</b> → sağda <b>API Keys</b> → <b>Generate New Keys</b>. Çıkan iki değeri aşağıya yapıştır. <b class="uyari-yazi">Yalnız Paper Trading (sanal hesap) anahtarı gir: gerçek para hesabının anahtarıyla alım satım da yapılabilir, onu buraya koyma.</b> Ücretsiz planda en çok 30 sembol ve aynı anda tek sekme canlı akar; boş bırakırsan fiyatlar 30 saniyede bir gelir. Anahtarlar yalnız bu tarayıcıda saklanır.</p>
-      <input id="alpacaId" spellcheck="false" autocomplete="off" placeholder="API Key ID (PK… ile başlar)" />
-      <input id="alpacaGizli" type="password" spellcheck="false" autocomplete="off" placeholder="Secret Key" style="margin-top:6px" />
-      <p id="alpacaDurum" class="soluk-yazi"></p>
-      <details class="yedek-anahtarlar">
-        <summary>Yedek veri anahtarları (Twelve Data, Finnhub) <small class="soluk-yazi">— çoğu zaman gerekmez</small></summary>
-        <p class="fav-aciklama">Canlı fiyat Alpaca ve Yahoo'dan, geçmiş veri sunucudan anahtarsız geliyor. Bu iki anahtar yalnız onlara ulaşılamazsa yedek olarak kullanılır; girilmişlerse silinmez, çalışmaya devam eder.</p>
-      <h3>Twelve Data anahtarı <small class="soluk-yazi">(artık gerekmiyor)</small></h3>
-      <p>ABD hisse, ETF, endeks ve döviz verisi artık sunucudan anahtarsız geliyor. Bu anahtar yalnız sunucuya ulaşılamazsa yedek olarak kullanılır; boş bırakabilirsin. Telegram alarmları açıksa sayfa kapalıyken de kontrol yapılabilsin diye sunucuya gönderilir (yalnız değişince).</p>
-      <input id="anahtar" spellcheck="false" autocomplete="off" />
-      <h3>Finnhub anahtarı <small class="soluk-yazi">(isteğe bağlı, Alpaca yoksa)</small></h3>
-      <p>Alpaca yerine Finnhub da kullanılabilir. finnhub.io'da ücretsiz hesap açınca panelde "API Key" olarak görünür. Anahtar bu bilgisayarda saklanır; Telegram alarmları açıksa sunucuya da gönderilir (yalnız değişince).</p>
-      <input id="finnhubAnahtar" spellcheck="false" autocomplete="off" />
-      <p id="finnhubDurum" class="soluk-yazi"></p>
-      </details>
-      <h2>Yedek</h2>
-      <p>İzleme listen, alarmların, kodların, çizimlerin ve ayarların tek bir dosyaya kaydedilir; başka bir adreste ya da bilgisayarda "Geri yükle" ile aynen gelir. (Şifre, oturum, veri anahtarları ve Telegram bağlantısı dosyaya girmez; geri yüklerken kodlar ayrıca listelenip onay istenir.)</p>
-      <div class="yedek-dugmeler"><button type="button" id="yedekAl" class="ikincil">⬇ Yedekle (dosya indir)</button><button type="button" id="yedekYukle" class="ikincil">⬆ Geri yükle</button><input type="file" id="yedekDosya" accept=".json,application/json" hidden /></div>
-      <div class="editor-alt">
-        <button value="iptal" class="ikincil">Vazgeç</button>
-        <button value="kaydet" class="asil">Kaydet</button>
-      </div>
+      <div class="jka-alt"><span class="jka-kirli" id="jkaBilgi" aria-live="polite"></span><button value="kapat" data-g="kapat">Kapat</button></div>
     </form>
   </dialog>
 </body>
