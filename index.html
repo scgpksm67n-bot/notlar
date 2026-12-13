@@ -16,8 +16,8 @@
   <meta name="apple-mobile-web-app-title" content="Grafik" />
   <meta name="theme-color" content="#131722" />
   <script>document.documentElement.dataset.tema = localStorage.getItem(('%VITE_PAKET%' === '1' ? 'paket:' : '%VITE_DENEME%' === '1' ? ('%VITE_DENEME_ONEK%'.startsWith('%') ? 'deneme:' : '%VITE_DENEME_ONEK%') : '') + 'grafik.tema') || 'koyu';</script>
-  <script type="module" crossorigin src="./assets/index-a8e3rxuc.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-ByvtyF6P.css">
+  <script type="module" crossorigin src="./assets/index-DHMMQNfS.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-BxQNUPSn.css">
 </head>
 <body>
   <div id="girisEkrani" class="giris-ekrani" hidden>
@@ -218,6 +218,7 @@
       <div class="jks-bas">
         <div><h2>🧭 Sistemim</h2><p class="jks-e">S&amp;P 500'ü tutar; 20 ETF'te güçlenene kurala göre girip çıkar. Günlük kapanışla hesaplanır.</p></div>
         <div class="jks-bas-sag">
+          <button type="button" id="ssAnahtar" class="ikincil jk-tel-anahtar" title="Anahtarlar, giriş, kişiler, yedek">🔑 Anahtarlar</button><!-- Jack sürümü (12-12): telefonda Anahtar üst çubuktan buraya -->
           <div class="jks-pay-satir"><span class="jks-e" id="ssPayAd">Çekirdek payı</span>
             <div class="jks-pay" id="ssPayGrup" role="group" aria-labelledby="ssPayAd"><button type="button" data-oran="0.3" data-g="pay30" aria-pressed="false">%30<span>düşüş en az</span></button><button type="button" data-oran="0.5" data-g="pay50" aria-pressed="true">%50</button><button type="button" data-oran="0.7" data-g="pay70" aria-pressed="false">%70<span>S&amp;P'ye en yakın</span></button></div>
             <select id="ssOran" aria-label="Çekirdek payı" hidden><option value="0.3">%30 (düşüş en az)</option><option value="0.5">%50</option><option value="0.7">%70 (getiri S&amp;P'ye en yakın)</option></select>
