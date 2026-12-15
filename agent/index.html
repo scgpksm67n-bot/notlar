@@ -16,8 +16,8 @@
   <meta name="apple-mobile-web-app-title" content="Grafik" />
   <meta name="theme-color" content="#131722" />
   <script>document.documentElement.dataset.tema = localStorage.getItem(('%VITE_PAKET%' === '1' ? 'paket:' : '1' === '1' ? ('agent:'.startsWith('%') ? 'deneme:' : 'agent:') : '') + 'grafik.tema') || 'koyu';</script>
-  <script type="module" crossorigin src="./assets/index-B3UP06Aq.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-_lPUFxZa.css">
+  <script type="module" crossorigin src="./assets/index-Cg-gi8xw.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-BrNB37GU.css">
 </head>
 <body>
   <div id="girisEkrani" class="giris-ekrani" hidden>
@@ -35,7 +35,6 @@
     <header class="ust">
       <div class="sayfa-sekme" role="tablist" aria-label="Sayfa">
         <button data-sayfa="grafik" class="secili" title="Grafik">Grafik</button>
-        <button data-sayfa="sinyal" hidden title="Sinyaller: al/sat şartı oluşan varlıklar">Sinyal <b id="sinyalRozet" class="rozet" hidden></b></button>
         <button data-sayfa="sistem" title="Sistemim: çekirdek (S&amp;P 500 al-tut) + uydu (Zirve Sörfü, 20 ETF). Ölçülmüş, tek yol" class="jk-sekme-yazi" aria-label="Sistemim"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></svg>Sistemim<!-- Jack sürümü (tarama B21): simgenin yanında ad --></button>
         <button data-sayfa="oneri" title="Büyük şirketler ve kriptolar için AL / AL TUT / BEKLE / SAT">AL/SAT</button>
         <button data-sayfa="etf" title="ABD'de işlem gören, en çok 3 kat kaldıraçlı yükseliş / düşüş ETF çiftleri">ETF</button>
@@ -67,7 +66,6 @@
       <button id="portDugme" class="ac-kapa" title="Portföy: varlıkların, maliyetin ve anlık kâr/zararın">Portföy</button>
       <button id="stDugme" class="ac-kapa" title="Strateji testi: bir al/sat kuralını açık grafiğin geçmişinde komisyonla dener">Test</button>
       <span id="eoOzet" class="eo-ozet" hidden></span>
-      <div id="dalgaHarita" class="dalga-harita" hidden></div>
       <span id="hacimIsaret" class="hacim-isaret" hidden></span>
       <span id="ayDonumu" class="ay-donumu" hidden></span>
       <button id="alarmDugme" class="ac-kapa alarm-dugme" title="Fiyat alarmları" hidden><svg viewBox="0 0 20 20" width="15" height="15"><path d="M10 3a5 5 0 0 0-5 5v3l-1.5 3h13L15 11V8a5 5 0 0 0-5-5zM8 16a2 2 0 0 0 4 0" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg> Alarm <b id="alarmSayisi" class="rozet" hidden></b></button>
@@ -116,52 +114,6 @@
       </div>
     </main>
     <!-- 2. sayfa: Sinyaller (al/sat şartı oluşan varlıklar, gerekçeleriyle) -->
-    <section id="sinyalSayfa" class="sinyal-sayfa" hidden>
-      <div class="sg-ust">
-        <h2>⚡ Sinyaller <small><span id="sgSayi">0</span> aktif</small></h2>
-        <div class="sg-araliklar" role="group" aria-label="Zaman dilimleri (dokunarak kıs / aç)">
-          <button data-sg-aralik="30min">30dk</button><button data-sg-aralik="1h">1S</button><button data-sg-aralik="2h">2S</button>
-          <button data-sg-aralik="4h">4S</button><button data-sg-aralik="1day">Gün</button><button data-sg-aralik="1week">Hafta</button>
-        </div>
-        <select id="sgTur" title="Sinyal türü"><option value="hepsi">Bütün sinyaller</option><option value="yapi">Tepe-dip yapısı (YT/YD/AT/AD)</option><option value="oto">Otomatik analiz</option></select>
-        <select id="sgYon" title="Gösterilen sinyaller"><option value="hepsi">Al ve sat</option><option value="al">Yalnız AL</option><option value="sat">Yalnız SAT</option></select>
-        <select id="sgGuc" title="En az sinyal gücü (gösterim ve alarm)"><option value="20">Güç 20+</option><option value="40">Güç 40+</option><option value="60">Güç 60+</option><option value="80">Güç 80+</option></select>
-        <select id="sgKapsam" title="Taranan varlıklar">
-          <option value="genis">Geniş: favoriler + 50 kripto + emtia + 40 hisse</option>
-          <option value="cok">Çok geniş: + 100 kripto + 230 hisse</option>
-          <option value="favori">Yalnız izleme listem</option>
-        </select>
-        <button id="sgRejim" class="ac-kapa" title="Açıkken ana yöne (200 günlük ortalama; altcoinlerde Bitcoin) ters sinyaller gösterilmez ve alarm çalmaz">🧭 Ana yön filtresi</button>
-        <button id="sgSes" class="ac-kapa" title="Yeni sinyalde ses, bildirim ve Telegram">🔔 Sesli</button>
-        <button id="sgTelegram" class="ac-kapa">📱 Telegram</button>
-        <button id="sgTara" class="asil">Şimdi tara</button>
-      </div>
-      <p id="sgDurum" class="soluk-yazi sg-durum"></p>
-      <div class="sg-govde-alan">
-        <ul id="sgListe" class="sg-liste"></ul>
-        <aside class="sg-yan">
-          <h3>Son olaylar</h3>
-          <ul id="sgGecmis" class="sg-gecmis"></ul>
-          <p class="fav-aciklama">Sinyal: otomatik analiz o zaman diliminde güçlü bir yön görüyor ve bir üst zaman dilimi aynı yönde (kartın üstündeki ayarlar kullanılır). Yalnız kapanmış mumlara bakılır. 🧭 Ana yön filtresi açıkken 200 günlük ortalamaya (altcoinlerde Bitcoin'e) ters sinyaller gizlenir. Zaman dilimi düğmelerine dokunarak kısabilir/açabilirsin; 🔔 düğmesi alarmı susturur. Uygulama açıkken kendiliğinden tarar. <b>Yatırım tavsiyesi değildir</b>.</p>
-        </aside>
-      </div>
-      <section class="sg-karne-alan">
-        <div class="sg-karne-bas">
-          <h3>📊 Sinyal karnesi</h3>
-          <button id="sgKarneTest" class="ikincil" title="Taranan varlıkların (en çok 40) geçmişinde aynı kurallarla sinyalleri sınar; birkaç dakika sürer">Geçmişte dene</button>
-          <span id="sgKarneDurum" class="soluk-yazi"></span>
-        </div>
-        <p id="sgKarneOzet" class="soluk-yazi"></p>
-        <div id="sgKarne" class="sg-karne"></div>
-        <div class="sg-karne-bas sg-form-bas">
-          <h3>📐 Formasyon ölçümü</h3>
-          <button id="sgFormOlc" class="ikincil" title="Taranan varlıkların (en çok 20) 30dk, 1S, 4S, Gün ve Hafta grafiklerinde 17 formasyonu bulur ve kırılım sonrası sonuçlarını ölçer; birkaç dakika sürer">Formasyonları ölç (tüm zaman dilimleri)</button>
-          <span id="sgFormDurum" class="soluk-yazi"></span>
-        </div>
-        <div id="sgForm" class="sg-karne"></div>
-        <p class="fav-aciklama"><b>Canlı takip:</b> yeni oluşan her sinyal (filtreye takılanlar dahil) giriş, Hedef 1 ve Stop'uyla kaydedilir; sonraki taramalarda önce hedefe mi stopa mı gittiği işlenir, süre dolarsa o anki fiyattan kapanır. Uygulama açık kaldıkça dolar; gerçek sonuç budur. <b>Geçmiş testi:</b> aynı kurallar geçmiş mumlarda, her noktada yalnız o güne kadarki veriyle çalıştırılır. Rakamlar işlem başına ortalama getiridir, alım-satım komisyonu (%0,1 + %0,1) düşülmüştür. 20 işlemden az olan satırlar soluk: o kadar az veriyle sonuç şans olabilir. Bir satır iki sütunda da artıdaysa o tür sinyal umut verir; geçmişteki sonuç geleceği garanti etmez.</p>
-      </section>
-    </section>
     <section id="oneriSayfa" class="sinyal-sayfa oneri-sayfa" hidden>
       <div class="sg-ust">
         <h2>🎯 AL / SAT</h2>
@@ -253,10 +205,6 @@
       <p id="stDurum2" class="soluk-yazi sg-durum"></p>
       <div id="stKartlar" class="st-kartlar"></div>
       <section id="stWyckoff" class="st-wyckoff"></section>
-      <details class="ag-gecmis eski-sinyal"><summary>📜 Eski sinyal sayfası, sinyal karnesi ve formasyon ölçümü</summary>
-        <p class="fav-aciklama">Sinyaller sayfası ölçümde rastgele alımdan iyi çıkmadığı için (5.713 sinyalde ortalama +%0,04; "güçlü" dediği sinyaller daha kötü) menüden kaldırıldı. Sayfa, sinyal karnesi ve formasyon ölçümü burada duruyor; açtığında taramaya da yeniden başlar.</p>
-        <button type="button" id="eskiSinyalAc" class="ikincil">Sinyal sayfasını aç</button>
-      </details>
       <p class="fav-aciklama">Üç strateji 15 yıllık günlük veride (55 varlık: büyük ABD hisseleri, endeks ve sektör ETF'leri, kaldıraçlı ETF'ler, Bitcoin, Ethereum, BIST'ten 3 pay, altın) sınandı. Ayarlar 2011–2018'de seçildi, 2019–2026'da hiç görmediği veride denendi ve aynı süre rastgele tutmakla karşılaştırıldı. Sinyal kapanışta oluşur, işlem ertesi açılışta; komisyon %0,2 düşüldü. Denenip elenen: "Akış Kırılımı" (sıkışma + para girişiyle kırılım) rastgeleden farksız çıktı, para akışı süzgeci bu üçüne katkı vermedi. Geçmiş sonuç geleceği garanti etmez; yatırım tavsiyesi değildir.</p>
       </div>
     </section>
@@ -346,7 +294,6 @@
       <button data-sayfa="grafik" class="secili" title="Grafik ve izleme listesi"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 18l5-6 4 3 7-9"/><path d="M4 4v16h16"/></svg></button>
       <button id="panelDugme" type="button" title="İzleme listesini gizle / göster"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
       <span class="serit-ayrac"></span>
-      <button data-sayfa="sinyal" hidden title="Sinyaller"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M13 3L5 13h6l-1 8 8-10h-6z"/></svg><b id="sinyalRozet2" class="rozet" hidden></b></button>
       <button data-sayfa="sistem" title="Sistemim"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></svg></button>
       <button data-sayfa="oneri" title="AL / SAT"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r="1"/></svg></button>
       <button data-sayfa="etf" title="ETF çiftleri"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19v-8M10 19V6M15 19v-5M20 19V4"/></svg></button>
@@ -613,17 +560,6 @@
       </div>
       <p id="tgDurum" class="soluk-yazi"></p>
       <button id="tgKaldir" type="button" class="ikincil kucuk" hidden>Telegram bağlantısını kaldır</button>
-      <div class="tg-tarama">
-        <b>Saatlik tarama (uygulama kapalıyken de):</b>
-        <label><input type="checkbox" id="tgT_oneri" /> 🎯 AL / SAT listesindeki durum değişiklikleri</label>
-        <label><input type="checkbox" id="tgT_yapi" /> 📐 Tepe-dip (YT/YD/AT/AD) dönüşleri · günlük, AL/SAT listesi + izleme listem</label>
-        <b>Günlük raporlar (Türkiye saati):</b>
-        <label><input type="checkbox" id="tgR_izleme" /> 📋 İzleme listem: AL, AL TUT, ala hazır, sata hazır, SAT · <b>10:30 ve 15:30</b></label>
-        <label><input type="checkbox" id="tgR_evren" /> 🔎 Geniş tarama (S&P 500 + kripto ilk 100 + BIST 30): alım fırsatları, nedenleriyle · <b>15:00</b>, hafta içi</label>
-        <label><input type="checkbox" id="tgR_isabet" /> 🎯 Grafikteki parametrelerin isabet istatistikleri · <b>11:00</b></label>
-        <small class="soluk-yazi">Raporlarda piyasa havası (S&P, Nasdaq, VIX, dolar, faiz, altın, BTC) ve günün ekonomi haber başlıkları da yer alır. Hepsi kurallara dayalı otomatik özettir.</small>
-        <div><button type="button" id="tgRaporDene" class="ikincil kucuk">📨 İzleme raporunu şimdi gönder</button> <span id="tgRaporDurum" class="soluk-yazi"></span></div>
-      </div>
       <p class="fav-aciklama">Bağlanınca alarmlarındaki <b>📱</b> düğmesiyle hangilerinin Telegram'a gideceğini seçersin (yenileri kendiliğinden açık). Sunucu 5 dakikada bir bakar: fiyat alarmları ile RSI, EMA ve otomatik analiz alarmları çalışır; Pine kodu alarmları yalnız uygulama açıkken çalışır. Bot anahtarı bu cihazda saklanmaz, yalnız senin Netlify sitene kaydedilir; ABD hisse ve döviz alarmları için veri anahtarların da oraya gönderilir. Bu bölüm yalnız linkteki uygulamada çalışır.</p>
     </details>
     <p class="fav-aciklama">Alarm çalınca ses çıkar, ekranda kutu açılır, sekme başlığı yanıp söner; izin verirsen Windows bildirimi de gelir. Alarmlar <b>uygulama açıkken</b> çalışır (başka sekmedeyken de). Kripto saniye saniye, ABD hisse ve döviz dakikada bir kontrol edilir. Emtia ve endekslerin fiyatı TradingView kutucuğundan geldiği için onlara alarm kurulamaz. Grafikte sağ tıklayıp da o fiyata alarm kurabilirsin. <b>Koşul alarmları</b> yalnız kapanmış mumda kontrol edilir (mum içinde gidip gelen yanlış alarm çalmaz); kurulduğu andaki mum sayılmaz, sonraki kapanıştan itibaren izlenir. ABD hisse ve dövizde her kontrol 1 veri hakkı harcar, en sık 5 dakikada bir bakılır.</p>
