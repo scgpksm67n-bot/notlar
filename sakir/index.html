@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<title>Şakır</title>
+<meta name="description" content="Yapay zekâ öğretmenle sesli konuşarak dil pratiği.">
+<meta name="robots" content="noindex">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src https://api.anthropic.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+<meta name="theme-color" content="#0B6BCB">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-180.png">
+<meta name="apple-mobile-web-app-title" content="Şakır">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Gabarito:wght@600;700;800&display=swap">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<div class="beside" aria-hidden="true"><div id="bird"></div><p>Şakır</p></div>
+<div class="app" id="app">
+  <main id="view" tabindex="-1"><p class="boot">Şakır açılıyor…</p></main>
+  <nav id="tabs" hidden></nav>
+  <div id="sheet" hidden></div>
+  <div id="toast" role="status" aria-live="polite"></div>
+</div>
+<script src="ogretmen.js"></script>
+<script src="art.js"></script>
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
