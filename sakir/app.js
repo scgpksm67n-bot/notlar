@@ -35,9 +35,9 @@ const all = k => Object.entries(docs).filter(([, d]) => d && d.k === k).map(([id
 const talks = () => all('talk').sort((a, b) => b.at - a.at);
 const words = () => all('word').filter(w => w.lang === me().lang).sort((a, b) => b.at - a.at);
 
-/* ---------- Claude, ses ve mikrofon ---------- */
+/* ---------- Öğretmen, ses ve mikrofon ---------- */
 let sample = null, tts = null, dict = null;
-const use = n => window.claude?.use ? window.claude.use(n).catch(() => null) : Promise.resolve(null);
+const use = n => window.sakirAI?.use ? window.sakirAI.use(n).catch(() => null) : Promise.resolve(null);
 const sampleReady = use('sample').then(s => sample = s);
 use('tts').then(t => {
   tts = t;
@@ -89,7 +89,7 @@ async function say(text, slow, lang) {
 
 const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
 let srDead = false, dictDead = false;
-const canHear = () => (dict && !dictDead) || (SR && !srDead && !!window.claude);
+const canHear = () => (dict && !dictDead) || (SR && !srDead && !!window.sakirAI);
 const Mic = {
   on: false, text: '', part: '', onText: null, onDone: null, rec: null,
   start(onText, onDone, lang) {              // doğrudan dokunuştan çağrılır
@@ -229,16 +229,15 @@ Answer in exactly this format: first your spoken words, then a line with only --
 let waiting = null;
 function keySheet(topic) {
   waiting = topic || null; const has = sakirKey.has();
-  openSheet(`${head('Öğretmeni bağla')}<p>${has ? 'Anahtarın bu cihazda kayıtlı. Yenisini girersen eskisinin yerine geçer.' : 'Öğretmenin konuşabilmesi için bir kez Claude API anahtarı gerekir. Bu cihazda bir daha sorulmaz.'}</p>
-    <ul class="goals"><li>${I.ok}<span><a class="link" href="https://platform.claude.com/settings/keys" target="_blank" rel="noopener">Claude Console’da</a> hesap aç, biraz bakiye yükle.</span></li><li>${I.ok}<span>“Create key” ile anahtar oluştur ve kopyala.</span></li><li>${I.ok}<span>Aşağıya yapıştır.</span></li></ul>
-    <form data-f="key" style="display:grid;gap:12px"><input type="password" id="sakir-key" autocomplete="off" spellcheck="false" placeholder="sk-ant-…" aria-label="Claude API anahtarı"><p id="keynote" role="status" class="sm">Anahtar yalnız bu tarayıcıda saklanır, yalnız Anthropic’e gönderilir. Console’da aylık harcama sınırı koyman iyi olur.</p><button class="btn hot">Kaydet</button></form>`);
+  openSheet(`${head('Öğretmeni bağla')}<p>${has ? 'Anahtarın bu cihazda kayıtlı. Yenisini girersen eskisinin yerine geçer.' : 'Öğretmen Google’ın ücretsiz yapay zekâsıyla konuşur. Bir kez ücretsiz anahtar alman yeterli, kart istemez.'}</p>
+    <ul class="goals"><li>${I.ok}<span><a class="link" href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">Google AI Studio’yu aç</a>, Google hesabınla gir.</span></li><li>${I.ok}<span>“Create API key” ile anahtar oluştur, kopyala.</span></li><li>${I.ok}<span>Aşağıya yapıştır. Faturalandırmayı açma, böylece hep ücretsiz kalır.</span></li></ul>
+    <form data-f="key" style="display:grid;gap:12px"><input type="password" id="sakir-key" autocomplete="off" spellcheck="false" placeholder="Anahtarı yapıştır" aria-label="Google anahtarı"><p id="keynote" role="status" class="sm">Anahtar yalnız bu tarayıcıda saklanır. Ücretsiz kullanımda Google konuşmaları ürünlerini geliştirmek için kullanabilir, özel bilgilerini anlatma.</p><button class="btn hot">Kaydet</button></form>`);
 }
 async function saveKey() {
   const n = $('#keynote'), b = sheet.querySelector('.btn.hot'); n.textContent = 'Anahtar deneniyor…'; b.disabled = true;
   try { await sakirKey.save($('#sakir-key').value); closeSheet(); toast('Öğretmen bağlandı'); const t = waiting; waiting = null; if (t) startCall(t); }
-  catch (e) { n.textContent = e.code === 'keyform' ? 'Bu bir Claude API anahtarına benzemiyor. “sk-ant-” ile başlamalı.' : e.code === 'key' ? 'Anthropic bu anahtarı kabul etmedi. Yeniden kopyalayıp dene.' : e.code === 'offline' ? 'İnternete ulaşılamadı. Yeniden dene.' : 'Anahtar denenemedi. Biraz sonra yeniden dene.'; b.disabled = false; }
+  catch (e) { n.textContent = { keyform: 'Bu bir Google anahtarına benzemiyor. Yeniden kopyalayıp dene.', key: ERR.key, fresh: ERR.fresh, verify: ERR.verify, offline: ERR.offline }[e.code] || 'Anahtar denenemedi. Biraz sonra yeniden dene.'; b.disabled = false; }
 }
-const COST = [['claude-opus-5-6', 'En iyi'], ['claude-sonnet-5-6', 'Dengeli'], ['claude-haiku-5-5', 'En ucuz']];
 function startCall(topic) {
   closeSheet(); if (!sakirKey.has()) return keySheet(topic);
   C = { id: rid(), topic, tutor: me().tutor, lang: me().lang, level: me().level, at: Date.now(), sec: 0, last: Date.now(), msgs: [], done: [], typing: !canHear(), hints: false, draft: '' };
@@ -272,7 +271,7 @@ async function turn() {
     c.msgs.push(m); voice(m.t);
   } catch (e) {
     if (C !== c) return;
-    if (e?.code !== 'cancelled') { c.err = ERR[e?.code] || ERR.other; c.badKey = e?.code === 'key'; }
+    if (e?.code !== 'cancelled') { c.err = ERR[e?.code] || ERR.other; c.badKey = ['key', 'fresh', 'verify'].includes(e?.code); }
   }
   c.busy = false; c.stream = ''; keepLive(); renderLog(); renderTasks(); renderCtl();
 }
@@ -445,9 +444,9 @@ function settingsSheet() {
     <div><h3>Öğretmen</h3><div class="opts" style="margin-top:10px">${TUTORS.map(t => `<button class="opt" data-a="set" data-k="tutor" data-v="${t.id}" aria-pressed="${m.tutor === t.id}"><span class="face">${faceArt(t)}</span><span><b>${t.name}</b><span class="sm">${t.about}</span></span></button>`).join('')}</div></div>
     <div><h3>Dil</h3>${seg('lang', LANGS.map(l => [l.id, l.tr]))}</div><div><h3>Seviye</h3>${seg('level', LEVELS.map(l => [l.id, l.id]))}</div><div><h3>Amaç</h3>${seg('aim', AIMS.map(a => [a.id, a.tr]))}</div>
     <div><h3>Günlük hedef</h3>${seg('goal', [5, 10, 15, 20, 30].map(n => [n, n + ' dakika']))}</div><div><h3>Konuşma hızı</h3>${seg('calm', [['', 'Normal'], ['1', 'Daha yavaş']])}</div><div><h3>Ses</h3>${seg('voice', [['', 'Kendiliğinden'], ...deviceVoices(langOf(m.lang)).slice(0, 8).map(v => [esc(v.voiceURI), esc(v.name.replace(/^(Microsoft|Google) |Online|\(Natural\)| - .*$/g, '').trim())])])}</div>
-    <div><h3>Öğretmenin aklı</h3><div class="seg">${COST.map(([v, n]) => `<button data-a="model" data-v="${v}" aria-pressed="${sakirKey.model() === v}">${n}</button>`).join('')}</div><p class="sm" style="margin:8px 0 10px">Ücret, konuştukça Claude Console bakiyenden düşer.</p><div class="two"><button class="btn alt" data-a="key">${sakirKey.has() ? 'Anahtarı değiştir' : 'Anahtar gir'}</button>${sakirKey.has() ? '<button class="btn alt" data-a="keydel">Anahtarı sil</button>' : ''}</div></div>
+    <div><h3>Öğretmenin aklı</h3><p class="sm" style="margin:4px 0 10px">Google’ın ücretsiz yapay zekâsı. Günlük bir hakkı var, dolarsa ertesi gün yenilenir.</p><div class="two"><button class="btn alt" data-a="key">${sakirKey.has() ? 'Anahtarı değiştir' : 'Anahtar gir'}</button>${sakirKey.has() ? '<button class="btn alt" data-a="keydel">Anahtarı sil</button>' : ''}</div></div>
     <div><h3>Öğretmenin hakkında bildikleri</h3>${mem.length ? `<div class="list">${mem.map((x, i) => `<div><span class="grow">${esc(x)}</span><button data-a="mdel" data-v="${i}" aria-label="Unut" style="color:var(--soft);width:44px;display:grid;place-items:center">${I.bin}</button></div>`).join('')}</div>` : '<p class="sm">Henüz bir şey yok. Konuştukça hobilerin, planların gibi şeyleri hatırlar; istediğini buradan unutturursun.</p>'}</div>
-    <p class="sm">Öğretmenler yapay zekâdır ve yanılabilir. Konuşmaların yalnız bu cihazda saklanır.</p>`);
+    <p class="sm">Öğretmenler yapay zekâdır ve yanılabilir. Kayıtların bu cihazda durur. Cevap verebilmesi için söylediklerin Google’a gider.</p>`);
   sheet.firstChild.scrollTop = at;
 }
 
@@ -459,7 +458,7 @@ const A = {
   tab: d => { R = null; sumNow = null; go(d.v); }, cat: d => { cat = d.v; viewTopics(); },
   close: closeSheet, topic: d => topicSheet(topicOf(d.v)), start: d => startCall(topicOf(d.v)), free: () => startCall(FREE),
   own: () => { openSheet(`${head('Kendi konun')}<form data-f="own" style="display:grid;gap:14px"><textarea id="sakir-own" rows="4" aria-label="Konu" placeholder="Örneğin: Ev sahibimle kira artışını konuşuyorum, o çok inatçı."></textarea><button class="btn hot">${I.mic} Konuşmaya başla</button></form>`); $('#sakir-own').focus(); },
-  settings: settingsSheet, key: () => keySheet(), keydel: () => { sakirKey.clear(); settingsSheet(); toast('Anahtar bu cihazdan silindi'); }, model: d => { sakirKey.setModel(d.v); settingsSheet(); },
+  settings: settingsSheet, key: () => keySheet(), keydel: () => { sakirKey.clear(); settingsSheet(); toast('Anahtar bu cihazdan silindi'); },
   set: d => { setMe({ [d.k]: d.k === 'goal' ? +d.v : d.v }); if (d.k === 'tutor') setMe({ voice: '' }); settingsSheet(); go(tab); if (d.k === 'voice') say(langOf(me().lang).hi); },
   mdel: d => { const m = [...arr(me().memory)]; m.splice(+d.v, 1); setMe({ memory: m }); settingsSheet(); },
   setlevel: d => { setMe({ level: d.v }); toast(`Seviyen ${d.v} oldu`); viewSum(sumNow); },
