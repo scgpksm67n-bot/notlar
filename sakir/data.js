@@ -58,14 +58,13 @@ const TOPICS = [
 const FREE = { id: 'serbest', cat: 'gunluk', lv: 'A1', scene: null, t: 'Serbest sohbet', d: 'Konu yok, canın ne isterse.', role: 'A relaxed free chat. Start from something you remember about the learner if you know anything, otherwise ask how their day is going.', g: [] };
 
 const ERR = {
-  key: 'Anahtar yok ya da Anthropic kabul etmedi.',
-  credit: 'Claude Console bakiyen bitmiş. Bakiye yükleyip yeniden dene.',
+  key: 'Google bu anahtarı kabul etmedi. Yeniden kopyalayıp gir.',
+  fresh: 'Yeni anahtarın açılması bir dakika sürebilir. Biraz bekleyip yeniden dene.',
+  verify: 'Google bu anahtara izin vermedi. AI Studio’da projenin doğrulama isteyip istemediğine bak.',
+  rate_limited: 'Ücretsiz hakkın şimdilik doldu. Birkaç dakika bekle. Yine olmazsa günlük hak bitmiştir, yarın yenilenir.',
+  busy: 'Google şu an yoğun. Biraz sonra yeniden dene.',
   offline: 'İnternete ulaşılamadı. Yeniden dene.',
-  not_granted: 'Öğretmenin konuşabilmesi için Claude iznine gerek var. Sayfayı yenileyip izin ver.',
-  sampling_disabled: 'Bu hesapta Claude kullanımı kapalı.',
-  rate_limited: 'Çok sık istek gitti. Biraz bekleyip yeniden dene.',
-  session_expired: 'Oturumun kapanmış. Claude’a yeniden giriş yap.',
   refused: 'Öğretmen bu cümleye cevap vermedi. Başka türlü söylemeyi dene.',
-  none: 'Öğretmene buradan ulaşılamıyor. Sayfayı Claude hesabınla aç.',
+  none: 'Öğretmene ulaşılamıyor. Sayfayı yenile.',
   other: 'Bağlantı koptu. Yeniden dene.',
 };
